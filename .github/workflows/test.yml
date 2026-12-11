@@ -1,0 +1,28 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  simulator:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Mechanics checks (engine v2)
+        run: npm test
+      - name: Fog day on engine v2 reproduces the saved results
+        working-directory: studies/02-sfo-storm-2024
+        run: |
+          node sim/run_study.js fog2023 ../01-sfo-fog-2023/data/build/case.json --mc 30 --no-calibrate --out /tmp/fog-v2
+          node -e '
+            const a = require("/tmp/fog-v2/results_full.json"), b = require("./data/build/results_fog2023_v2.json");
+            for (const s of ["rbs", "weighted", "wcap", "optimal"]) {
+              const x = Math.round(a.mc[s].vsToday.paxH.mean), y = Math.round(b.mc[s].vsToday.paxH.mean);
+              console.log(s, x, y);
+              if (x !== y) { console.error("mismatch for " + s); process.exit(1); }
+            }'

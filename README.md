@@ -1,8 +1,14 @@
 # Who Lands First?
 
+[![tests](https://github.com/Shoeyoung25/atc-slot-allocation/actions/workflows/test.yml/badge.svg)](https://github.com/Shoeyoung25/atc-slot-allocation/actions/workflows/test.yml)
+[![code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![reports: CC BY 4.0](https://img.shields.io/badge/reports-CC%20BY%204.0-lightgrey.svg)](LICENSE-docs.md)
+
 **Arrival-slot allocation in FAA ground delay programs.** When bad weather cuts an airport's arrival rate, the FAA holds flights at their origins and hands out landing slots in scheduled order. This project asks whether ranking held flights by who is hurt most by waiting (connections at risk, knock-on to later flights, passengers on board) would do better, and replays real San Francisco days flight by flight to find out.
 
 Shuyang (Shu) Fei · University of Illinois Urbana-Champaign · 2026
+
+**Site with reports and interactive replays:** <https://shoeyoung25.github.io/atc-slot-allocation/>
 
 ## Findings
 
@@ -53,9 +59,12 @@ Each study is self-contained: data, simulator, parameters, figures, report and w
 studies/
   01-sfo-fog-2023/      study 1: data, simulator v1, figures, report, process record
   02-sfo-storm-2024/    study 2: simulator v2, analysis pipeline, results, figures, report
+pages/                  landing page of the project site (GitHub Pages)
+.github/workflows/      tests on every push; site deployment
 package.json            Node dependency for the report builders (docx) and shortcuts
 requirements.txt        Python dependencies for case builders and figures
 CITATION.cff            how to cite
+LICENSE, LICENSE-docs.md
 ```
 
 ## Run it
@@ -78,3 +87,11 @@ One airport, two days. Itineraries are modelled from ticket shares, not observed
 ## Data sources
 
 BTS TranStats (On-Time Reporting, T-100 Segment, DB1B Market) · FAA ATCSCC advisories · Iowa Environmental Mesonet (METARs) · FAA economic values for delay costs. Full lists with links are in each report.
+
+## How this was made
+
+The research question, the weighted rule and the direction of each study are Shu's. The data work, simulators, analysis and reports were built with Claude (Anthropic) as an AI collaborator; study 1's [process record](studies/01-sfo-fog-2023/report/How%20This%20Was%20Built%20-%20process%20record.pdf) and both work logs (`journal.tsv`) show how.
+
+## License and citation
+
+Code: [MIT](LICENSE). Reports, figures and text: [CC BY 4.0](LICENSE-docs.md). Public data from BTS and the FAA is in the public domain. To cite, use [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button).

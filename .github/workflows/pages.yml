@@ -1,0 +1,40 @@
+# Publishes the interactive pages to GitHub Pages.
+# One-time setup once the repository is public: Settings > Pages > Source: GitHub Actions.
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["pages/**", "studies/*/sim/dist/**", "studies/*/report/*.pdf", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble the site
+        run: |
+          mkdir -p _site/fog-2023 _site/engine-v2 _site/reports
+          cp pages/index.html _site/
+          cp studies/01-sfo-fog-2023/sim/dist/* _site/fog-2023/
+          cp studies/02-sfo-storm-2024/sim/dist/* _site/engine-v2/
+          cp "studies/01-sfo-fog-2023/report/Who Lands First - SFO GDP slot study.pdf" _site/reports/who-lands-first-fog-2023.pdf
+          cp "studies/01-sfo-fog-2023/report/How This Was Built - process record.pdf" _site/reports/how-this-was-built.pdf
+          cp "studies/02-sfo-storm-2024/report/Who Lands First in a Storm - SFO 21 Nov 2024.pdf" _site/reports/who-lands-first-storm-2024.pdf
+          cp studies/02-sfo-storm-2024/figures/fig10_fogstorm.png _site/
+      - uses: actions/upload-pages-artifact@v3
+      - id: deployment
+        uses: actions/deploy-pages@v4

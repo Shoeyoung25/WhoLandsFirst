@@ -9,6 +9,7 @@ authors:
     affiliation: "University of Illinois Urbana-Champaign"
 date-released: 2026-12-11
 version: "1.0.0"
+license: MIT
 repository-code: "https://github.com/Shoeyoung25/atc-slot-allocation"
 keywords:
   - air traffic management
