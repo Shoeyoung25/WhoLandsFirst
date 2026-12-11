@@ -1,6 +1,6 @@
-# Delay Triage: Who Should Land First When Weather Slows an Airport?
+# Who Lands First When Weather Slows an Airport?
 
-[![tests](https://github.com/Shoeyoung25/WeatherDelayStudy/actions/workflows/test.yml/badge.svg)](https://github.com/Shoeyoung25/WeatherDelayStudy/actions/workflows/test.yml)
+[![tests](https://github.com/Shoeyoung25/WhoLandsFirst/actions/workflows/test.yml/badge.svg)](https://github.com/Shoeyoung25/WhoLandsFirst/actions/workflows/test.yml)
 [![code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![reports: CC BY 4.0](https://img.shields.io/badge/reports-CC%20BY%204.0-lightgrey.svg)](LICENSE-docs.md)
 
@@ -8,7 +8,7 @@ When bad weather cuts an airport's arrival rate, the FAA holds flights at their 
 
 Shu · 2026
 
-**Site with reports and interactive replays:** <https://shoeyoung25.github.io/WeatherDelayStudy/>
+**Site with reports and interactive replays:** <https://shoeyoung25.github.io/WhoLandsFirst/>
 
 ## Findings
 
