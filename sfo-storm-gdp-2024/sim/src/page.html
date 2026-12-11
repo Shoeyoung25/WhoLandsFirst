@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who lands first? SFO ground delay program simulator</title>
+<meta name="claude:search" content="An interactive, data-driven simulation of real ground delay programs at San Francisco airport: the 21 November 2024 bomb cyclone storm day and the 26 September 2023 fog morning. Replays every flight under five arrival-slot rules (ration by schedule, today's practice with airline swaps, Shu's weighted passenger priority, weighted with a fairness cap, and a cost-optimal benchmark) with revisions, ground stops, compression, diversions, seat-limited rebooking and Monte Carlo uncertainty. Also called an air traffic flow management or slot allocation simulator.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE an ops tool a traffic manager or analyst would trust
+   IDEA an aeronautical sectional chart: paper ground, chart blue, chart magenta for control
+   COLOUR chart paper and ink; magenta = Shu's rule, blue = optimal, slate = today's practice
+   TYPE IBM Plex Sans for text, Plex Mono for times and flight numbers */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf5,#0e1317);--panel:light-dark(#ffffff,#151c21);--ink:light-dark(#14202b,#e6ebee);--muted:light-dark(#5b6873,#97a4ad);
+--rule:light-dark(#dcdccf,#2a343b);--land:light-dark(#efe8d4,#1c252b);--state:light-dark(#d9cfb3,#2b363d);--water:light-dark(#e3edf2,#0f1a21);
+--rbs:light-dark(#9aa3ab,#6c767e);--today:light-dark(#3d4a55,#c3ccd2);--w:light-dark(#b3126a,#f06aaf);--wcap:light-dark(#d9701b,#f2a65e);--opt:light-dark(#1d5fa6,#6aa8ec);
+--storm:light-dark(rgba(60,90,130,.30),rgba(120,160,210,.22));--gs:light-dark(#b4441b,#f08a5d);
+--good:light-dark(#1f7a4d,#5fcf95);--bad:light-dark(#b4441b,#f08a5d);--chip:light-dark(#f1efe6,#1d262c);--obs:light-dark(#1f7a4d,#5fcf95)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:18px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1360px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:6px 0 8px;font-weight:700;max-width:26ch;text-wrap:balance}
+h2{font-size:19px;margin:0 0 10px;letter-spacing:-.01em}
+h3{font-size:15px;margin:0 0 4px}
+.lede{color:var(--muted);max-width:80ch;margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end}
+.heads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.head{border-top:3px solid var(--w);padding-top:6px}
+.head b{display:block;font-size:clamp(22px,2.6vw,32px);line-height:1.1;font-variant-numeric:tabular-nums}
+.head span{color:var(--muted);font-size:13px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-block:1px solid var(--rule)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:none;color:var(--ink);font:inherit;font-size:14px;padding:8px 11px;cursor:pointer;min-height:40px;display:flex;gap:6px;align-items:center}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed=true]{background:var(--chip);font-weight:600}
+.sw{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.btn{border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:8px;font:inherit;font-size:14px;padding:8px 12px;cursor:pointer;min-height:40px}
+.btn:hover,.seg button:hover{background:var(--chip)}
+.clock{font-size:22px;font-weight:500;font-variant-numeric:tabular-nums;min-width:5.6em}
+.scrub{flex:1 1 240px;display:flex;align-items:center;gap:10px}
+input[type=range]{width:100%;accent-color:var(--w);min-height:32px}
+select{font:inherit;font-size:14px;padding:8px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);min-height:40px}
+.main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px}
+.fig{position:relative;height:clamp(420px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--water);border:1px solid var(--rule)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.legend{position:absolute;left:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;background:color-mix(in srgb,var(--panel) 88%,transparent);padding:6px 10px;border-radius:8px;max-width:calc(100% - 24px)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.status{position:absolute;right:12px;top:10px;font-size:13px;background:color-mix(in srgb,var(--panel) 92%,transparent);padding:8px 10px;border-radius:8px;max-width:300px}
+.status .gs{color:var(--gs);font-weight:600}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;font-size:13px;color:var(--muted);vertical-align:bottom}
+.kpi td:first-child{white-space:normal;color:var(--muted);min-width:14em}
+.kpi td.sub{padding-left:22px}
+.evpanel{max-height:clamp(420px,62vh,640px);overflow:auto}
+.cur{background:var(--chip)}
+.delta{font-size:12px;display:block}
+.up{color:var(--bad)}.down{color:var(--good)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+.chart{position:relative;height:300px}
+.chart.small{height:220px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:12px "IBM Plex Sans",sans-serif;fill:var(--muted);paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.sl{display:grid;grid-template-columns:10em minmax(0,1fr) 3.2em;gap:8px;align-items:center;margin:6px 0}
+.sl label{font-size:14px}.sl output{text-align:right;font-variant-numeric:tabular-nums}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.scroll{overflow-x:auto}
+.ft tr{cursor:pointer}.ft tr:hover td{background:var(--chip)}
+.ft tr.sel td{background:color-mix(in srgb,var(--w) 12%,var(--panel))}
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:12px;margin-top:12px}
+.story div{border-top:3px solid var(--today);padding-top:6px;font-size:14px}
+.events li{margin:5px 0}.events time{font-family:"IBM Plex Mono",monospace;margin-right:8px;color:var(--muted)}
+.events li.past{color:var(--ink)}.events li.future{color:var(--muted);opacity:.75}
+details summary{cursor:pointer;font-weight:600}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:14px;margin-top:10px;font-size:14px}
+.tag{font-size:12px;padding:1px 6px;border-radius:5px;background:var(--chip);color:var(--muted)}
+.range{display:block;font-size:12px;color:var(--muted)}
+@media(max-width:960px){.top,.main,.grid2{grid-template-columns:minmax(0,1fr)}.fig{height:420px}.evpanel{max-height:340px}}
+@media(max-width:600px){.heads{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 5px}.status{font-size:12px;max-width:64%;top:6px;right:6px;padding:6px 8px}.legend{font-size:12px;left:6px;bottom:6px;gap:2px 10px}.fig{height:440px}.sl{grid-template-columns:8em minmax(0,1fr) 3em}}
+@media(prefers-reduced-motion:reduce){.bar{backdrop-filter:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div>
+    <div class="mono" id="kicker" style="color:var(--muted);font-size:13px"></div>
+    <h1 id="headline">Who should land first when a storm shuts half of SFO?</h1>
+    <p class="lede" id="lede">Loading the flights…</p>
+  </div>
+  <div class="heads" id="heads"></div>
+</div></header>
+
+<div class="band bar"><div class="wrap">
+  <div class="seg" role="group" aria-label="Case" id="caseSeg"></div>
+  <div class="seg" role="group" aria-label="Slot rule" id="schemeSeg"></div>
+  <button class="btn" id="play" aria-label="Play">▶ Play</button>
+  <select id="speed" aria-label="Playback speed"><option value="3">3 min/s</option><option value="8" selected>8 min/s</option><option value="20">20 min/s</option></select>
+  <div class="scrub"><span class="clock mono" id="clock">05:00</span><input type="range" id="t" min="300" max="1560" step="1" value="300" aria-label="Time of day"></div>
+</div></div>
+
+<main>
+<section class="band"><div class="wrap main">
+  <div class="fig" id="mapBox"><canvas id="map"></canvas>
+    <div class="status" id="status"></div>
+    <div class="legend"><span><i id="lgHeld"></i>held at origin (ring = planes)</span><span><i style="background:var(--ink)"></i>airborne to SFO</span><span><i style="background:var(--bad)"></i>holding over the Bay</span><span><i style="background:none;border:2px solid var(--bad)"></i>diverted</span></div>
+  </div>
+  <div class="panel evpanel"><h2>The day, as it happened</h2><ul class="events" id="events" style="padding-left:18px;margin:0"></ul></div>
+</div></section>
+
+<section class="band"><div class="wrap panel">
+  <h2>Outcome of the whole day</h2>
+  <div class="scroll"><table class="kpi" id="kpi"></table></div>
+  <p class="note" id="kpiNote"></p>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div class="panel">
+    <h2 id="chartTitle">SFO landings every 15 minutes</h2>
+    <div class="chart" id="chart"></div>
+    <p class="note">Bars: landings in the model under the selected rule. Grey line: runway capacity the weather allowed. Dashed magenta: program rate as issued and revised. Green dots: real wheels-on times of the same flights from BTS. Ticks along the top: advisories.</p>
+  </div>
+  <div class="panel">
+    <h2>Shu's weights</h2>
+    <div id="sliders"></div>
+    <div class="presets">
+      <button class="btn" data-p="shu">Shu's ranking</button>
+      <button class="btn" data-p="pax">Passengers only</button>
+      <button class="btn" data-p="conn">Connections only</button>
+      <button class="btn" data-p="flat">Schedule only</button>
+    </div>
+    <p class="note">Each slot goes to the eligible flight with the highest score: weight × feature, features scaled 0 to 1. Time waited grows the schedule term. The fairness cap stops the capped rule from putting any flight more than that many minutes behind where today's practice would land it. Tick a flight below to mark it special.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div class="panel">
+    <h2>Across simulated versions of the day</h2>
+    <div class="scroll"><table id="mc"></table></div>
+    <p class="note" id="mcNote"></p>
+  </div>
+  <div class="panel">
+    <h2>Model against the real day</h2>
+    <div class="scroll"><table id="valid"></table></div>
+    <div class="chart small" id="vchart"></div>
+    <p class="note">Today's practice in the model against what BTS recorded for the same flights. Bars: real SFO landings per hour (reporting carriers); line: model.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap panel">
+  <h2 id="ftTitle">Flights the program held</h2>
+  <p class="note" style="margin-top:-4px">Click a row for its story. Delay = minutes the program added past the earliest it could land. Sorted by how much Shu's rule changes it against today's practice.</p>
+  <div class="scroll"><table class="ft" id="ft"></table></div>
+  <div id="story"></div>
+</div></section>
+
+<section class="band"><div class="wrap panel"><details open><summary>How the model works</summary><div class="rules" id="rules"></div></details></div></section>
+</main>
+
+<script>
+/*PARAMS*/
+</script>
+<script>
+/*ENGINE*/
+</script>
+<script>
+/*CASES*/
+</script>
+<script>
+{
+const E = window.GDPSim, GP = window.GDPParams;
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString("en-US");
+const hhmm = m => { m = Math.round(m); const d = Math.floor(m / 1440), mm = ((m % 1440) + 1440) % 1440; return String(Math.floor(mm / 60)).padStart(2, "0") + ":" + String(mm % 60).padStart(2, "0") + (d > 0 ? "+1" : d < 0 ? "−1" : ""); };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const SCH = ["rbs", "today", "weighted", "wcap", "optimal"];
+const NAMES = { rbs: "Schedule order", today: "Today's practice", weighted: "Shu's weighted", wcap: "Shu + fairness cap", optimal: "Cost-optimal" };
+const VAR = { rbs: "--rbs", today: "--today", weighted: "--w", wcap: "--wcap", optimal: "--opt" };
+const probe = document.createElement("span"); probe.style.display = "none"; document.body.appendChild(probe);
+const css = v => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };
+const CASES = window.GDPCases;   // { id: { meta, url } }
+let CID = null, CASE = null, RESF = null, S = null, RES = {}, scheme = "weighted", T = 300, playing = false, special = new Set(), selFlight = null;
+let P = JSON.parse(JSON.stringify(GP.PARAMS));
+const W0 = Object.assign({}, P.weighted.weights);
+const SLIDERS = [["special", "Special flights", 0, 5, 0.1], ["connections", "Connections at risk", 0, 3, 0.05], ["downstream", "Later legs", 0, 3, 0.05], ["passengers", "Passengers on board", 0, 3, 0.05], ["schedule", "Time already waited", 0, 3, 0.05]];
+const PRESETS = { shu: W0, pax: { special: 3, connections: 0, downstream: 0, passengers: 1, schedule: 0 }, conn: { special: 3, connections: 1, downstream: 0, passengers: 0, schedule: 0 }, flat: { special: 0, connections: 0, downstream: 0, passengers: 0, schedule: 1 } };
+
+function runAll(which) { for (const s of which) { try { RES[s] = E.run(CASE, P, S, s, { special }); } catch (e) { console.error(e); } } }
+const avg = a => a.reduce((x, y) => x + y, 0) / Math.max(1, a.length);
+
+/* ---------- header ---------- */
+function heads() {
+  const a = RES.today.metrics, b = RES[scheme === "today" || scheme === "rbs" ? "weighted" : scheme].metrics;
+  const who = scheme === "today" || scheme === "rbs" ? "weighted" : scheme;
+  const ph = (a.paxMin - b.paxMin) / 60, mc = a.misconnectPax - b.misconnectPax, dc = a.cost.total - b.cost.total;
+  const line = (v, more, less) => [((v >= 0 ? "" : "+") + fmt(Math.abs(v))), v >= 0 ? less : more];
+  $("heads").innerHTML = [
+    line(ph, `more passenger-hours with ${NAMES[who]}`, `passenger-hours saved by ${NAMES[who]} vs today`),
+    line(mc, "more missed connections", "fewer missed connections"),
+    [(dc >= 0 ? "$" : "+$") + fmt(Math.abs(dc / 1000)) + "k", dc >= 0 ? "lower cost of delay" : "higher cost of delay"],
+  ].map(([v, l]) => `<div class="head" style="border-color:${css(VAR[who])}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+}
+
+/* ---------- scoreboard ---------- */
+function kpi() {
+  const M = s => RES[s].metrics;
+  const rows = [
+    ["Passenger delay, hours", s => M(s).paxMin / 60, 0],
+    ["of which connecting passengers", s => M(s).paxMinConnect / 60, 0],
+    ["of which passengers of cancelled flights", s => M(s).paxMinCancelled / 60, 0],
+    ["of which later legs of the same planes", s => M(s).paxMinDownstream / 60, 0],
+    ["Missed connections", s => M(s).misconnectPax, 0],
+    ["Stranded overnight", s => M(s).strandedPax, 0],
+    ["Diversions", s => M(s).diverted, 0],
+    ["Airborne holding, plane-hours", s => M(s).airborneHoldMin / 60, 1],
+    ["Held flights: average program delay, min", s => avg(RES[s].controlled.map(f => f.gdpDelay)), 0],
+    ["Held flights: worst program delay, min", s => Math.max(0, ...RES[s].controlled.map(f => f.gdpDelay)), 0],
+    ["Total cost of delay, $k", s => M(s).cost.total / 1000, 0],
+  ];
+  const nf = (v, dp) => v.toFixed(dp).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  let h = `<tr><th></th>${SCH.map(s => `<th class="${s === scheme ? "cur" : ""}"><span class="sw" style="background:var(${VAR[s]})"></span> ${NAMES[s]}</th>`).join("")}</tr>`;
+  for (const [label, f, dp] of rows) {
+    const base = f("today");
+    h += `<tr><td class="${label.startsWith("of which") ? "sub" : ""}">${esc(label)}</td>` + SCH.map(s => {
+      const v = f(s), d = v - base;
+      const dl = s === "today" || Math.abs(d) < (dp ? 0.05 : 0.5) ? "" : `<span class="delta ${d < 0 ? "down" : "up"}">${d > 0 ? "+" : "−"}${nf(Math.abs(d), dp)}</span>`;
+      return `<td class="${s === scheme ? "cur" : ""}">${nf(v, dp)}${dl}</td>`;
+    }).join("") + "</tr>";
+  }
+  $("kpi").innerHTML = h;
+  $("kpiNote").textContent = "One run of the day with no random variation; deltas against today's practice. Passenger delay counts every traveller on every SFO flight and on the later legs of the same aircraft, at their final destination, including rebooked and stranded passengers. Passenger and connection counts are estimates built on real seat and load data.";
+}
+
+/* ---------- Monte Carlo and validation (precomputed by sim/analyze.js) ---------- */
+function mc() {
+  const R = RESF; if (!R || !R.mc) { $("mc").innerHTML = ""; $("mcNote").textContent = "Precomputed ranges not available for this case."; return; }
+  const sg = (x, money) => { const n = Math.round(x), a = fmt(Math.abs(n)); return (n < 0 ? "−" : n > 0 ? "+" : "") + (money ? "$" + a + "k" : a); };
+  const row = (s) => { const v = R.mc[s].vsToday; const r = (k, money) => { const sc = money ? 1000 : 1; return `${sg(v[k].mean / sc, money)}<span class="range">${sg(v[k].p5 / sc, money)} to ${sg(v[k].p95 / sc, money)}</span>`; };
+    return `<tr><td><span class="sw" style="background:var(${VAR[s]})"></span> ${NAMES[s]}</td><td>${r("paxH")}</td><td>${r("misconnect")}</td><td>${r("cost", true)}</td><td>${Math.round(v.paxH.shareBetter * 100)}%</td></tr>`; };
+  $("mc").innerHTML = `<tr><th>Against today's practice</th><th>Passenger-hours</th><th>Missed connections</th><th>Cost of delay</th><th>Days better</th></tr>` + ["rbs", "weighted", "wcap", "optimal"].map(row).join("");
+  $("mcNote").textContent = `${R.nMonteCarlo} versions of the same day, each with its own random en-route and taxi times, EDCT compliance within ±5 min and runway rates varying every 15 minutes. Every rule sees the same version of the day, so the difference is the rule alone. Mean, with the 5th to 95th percentile below. Base values use the default weights; the sliders do not change this table.`;
+}
+function valid() {
+  const V = RESF && RESF.validation; if (!V) { $("valid").innerHTML = ""; $("vchart").innerHTML = ""; return; }
+  const r = (l, a, b, dp = 0) => `<tr><td>${l}</td><td>${a == null ? "–" : (+a).toFixed(dp)}</td><td>${b == null ? "–" : (+b).toFixed(dp)}</td></tr>`;
+  $("valid").innerHTML = `<tr><th></th><th>Real day</th><th>Model</th></tr>` +
+    r("SFO arrivals, mean minutes late", V.arrDelay.obs.mean, V.arrDelay.sim.mean, 1) + r("SFO arrivals, median minutes late", V.arrDelay.obs.p50, V.arrDelay.sim.p50) +
+    r("SFO arrivals, 90th percentile", V.arrDelay.obs.p90, V.arrDelay.sim.p90) + r("Held flights, mean departure delay", V.controlledDepDelay.obs, V.controlledDepDelay.sim, 1) +
+    r("SFO departures, mean departure delay", V.hubDepDelay.obs, V.hubDepDelay.sim, 1) + r("Diversions of SFO arrivals", V.divertedCoreObs, V.divertedSim);
+  const box = $("vchart"), Wd = box.clientWidth || 400, H = box.clientHeight || 220, m = { l: 30, r: 8, t: 10, b: 22 };
+  const hs = Object.keys(V.wheelsOnByHour.obs).map(Number).filter(h => h * 60 >= S.window.from - 60 && h * 60 <= S.window.to);
+  if (!hs.length) return;
+  const h0 = Math.min(...hs), h1 = Math.max(...hs), mx = Math.max(1, ...hs.map(h => Math.max(V.wheelsOnByHour.obs[h] || 0, V.wheelsOnByHour.sim[h] || 0)));
+  const X = h => m.l + (h - h0) / Math.max(1, h1 - h0 + 1) * (Wd - m.l - m.r), Y = v => H - m.b - v / mx * (H - m.t - m.b), bw = (X(h0 + 1) - X(h0)) * .7;
+  let s = `<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Landings per hour, real and model">`;
+  for (const v of [0, Math.round(mx / 2), mx]) s += `<line x1="${m.l}" x2="${Wd - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css("--rule")}"/><text x="${m.l - 5}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+  for (let h = h0; h <= h1; h++) { const v = V.wheelsOnByHour.obs[h] || 0; s += `<rect x="${X(h)}" y="${Y(v)}" width="${bw}" height="${Y(0) - Y(v)}" fill="${css("--obs")}" opacity=".55"/>`; }
+  let p = ""; for (let h = h0; h <= h1; h++) p += (p ? "L" : "M") + (X(h) + bw / 2) + "," + Y(V.wheelsOnByHour.sim[h] || 0);
+  s += `<path d="${p}" fill="none" stroke="${css("--today")}" stroke-width="2"/>`;
+  for (let h = h0; h <= h1; h += Wd < 480 ? 4 : 2) s += `<text x="${X(h) + bw / 2}" y="${H - 5}" text-anchor="middle">${hhmm(h * 60)}</text>`;
+  box.innerHTML = s + "</svg>";
+}
+
+/* ---------- map ---------- */
+const cv = $("map"), cx = cv.getContext("2d");
+let base = null, geoScale = 1, ox = 0, oy = 0, nationP, statesP, originSet = new Set();
+function layout() {
+  const box = $("mapBox"), dpr = window.devicePixelRatio || 1, w = box.clientWidth, h = box.clientHeight;
+  cv.width = w * dpr; cv.height = h * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const view = w < 600 ? { x0: -40, y0: 80, x1: 560, y1: 520 } : { x0: -60, y0: 40, x1: 900, y1: 560 };
+  geoScale = Math.min(w / (view.x1 - view.x0), h / (view.y1 - view.y0));
+  ox = (w - (view.x1 - view.x0) * geoScale) / 2 - view.x0 * geoScale; oy = (h - (view.y1 - view.y0) * geoScale) / 2 - view.y0 * geoScale;
+  base = document.createElement("canvas"); base.width = cv.width; base.height = cv.height;
+  const b = base.getContext("2d"); b.setTransform(dpr, 0, 0, dpr, 0, 0);
+  b.fillStyle = css("--water"); b.fillRect(0, 0, w, h);
+  b.save(); b.translate(ox, oy); b.scale(geoScale, geoScale); b.fillStyle = css("--land"); b.fill(nationP); b.strokeStyle = css("--state"); b.lineWidth = 0.8 / geoScale; b.stroke(statesP); b.restore();
+  b.strokeStyle = css("--rule"); b.lineWidth = 1; const H0 = xy("SFO");
+  for (const code of originSet) { const p = xy(code); if (!p) continue; b.beginPath(); b.moveTo(p[0], p[1]); b.lineTo(H0[0], H0[1]); b.stroke(); }
+  b.font = "12px IBM Plex Sans, sans-serif"; b.fillStyle = css("--muted");
+  for (const code of ["SEA", "PDX", "LAX", "SAN", "LAS", "PHX", "DEN", "SLC", "BOI", "ORD", "DFW", "IAH", "ATL", "EWR", "IAD", "BOS"]) { const p = xy(code); if (p) { b.beginPath(); b.arc(p[0], p[1], 2, 0, 7); b.fill(); b.fillText(code, p[0] + 5, p[1] - 4); } }
+  draw();
+}
+const xy = code => { const a = CASE.airports[code]; return a && a.xy ? [ox + a.xy[0] * geoScale, oy + a.xy[1] * geoScale] : null; };
+function stateAt(f, t) {
+  const r = f.r; if (!r || f.cxl) return null;
+  if (r.gate == null || t < r.gate) return (f.wasControlled && r.ready != null && t >= Math.min(r.ready, f.s_dep) && (r.gate == null || t < r.gate)) ? "held" : null;
+  if (r.off == null || t < r.off) return "taxi";
+  if (r.fix == null || t < r.fix) return "air";
+  if (r.diverted && r.on != null && t < r.on && t >= r.fix + P.diversion.maxHoldMin) return "diverted";
+  if (r.on == null || t < r.on) return "circle";
+  if (t < r.on + 3) return "landed";
+  return null;
+}
+function tmiState(t) {
+  let prog = null, gs = null, cnx = false;
+  for (const e of S.tmi) { if (e.t > t) break; if (e.type === "gdp") { prog = e; cnx = false; gs = null; } else if (e.type === "gs") gs = e; else if (e.type === "cnx") { cnx = true; } }
+  if (gs && t >= gs.end) gs = null;
+  return { prog, gs, cnx };
+}
+function draw() {
+  if (!base || !RES[scheme] || !base.width || !base.height) return;
+  const w = cv.clientWidth, h = cv.clientHeight; cx.drawImage(base, 0, 0, w, h);
+  const R = RES[scheme], H0 = xy("SFO"), col = css(VAR[scheme]);
+  const seg = E.segmentAt(S.capacity.arrival, T), full = Math.max(...S.capacity.arrival.map(s => s.rate));
+  const sev = 1 - seg.rate / Math.max(full, 54);
+  if (sev > 0.2) { const g = cx.createRadialGradient(H0[0], H0[1], 4, H0[0], H0[1], 40 + 80 * sev); g.addColorStop(0, css("--storm")); g.addColorStop(1, "rgba(0,0,0,0)"); cx.fillStyle = g; cx.beginPath(); cx.arc(H0[0], H0[1], 40 + 80 * sev, 0, 7); cx.fill(); }
+  const held = new Map(); let nAir = 0, nCirc = 0, nHeld = 0, nDiv = 0;
+  const ink = css("--ink"), bad = css("--bad");
+  for (const f of R.ctx.F) {
+    if (f.dst !== "SFO" || !f.core) continue;
+    const st = stateAt(f, T); if (!st) continue;
+    const o = xy(f.org);
+    if (st === "held") { if (o) held.set(f.org, (held.get(f.org) || 0) + 1); nHeld++; continue; }
+    if (st === "taxi") continue;
+    if (st === "air" && o) { const k = Math.min(1, Math.max(0, (T - f.r.off) / Math.max(1, f.r.fix - f.r.off))); cx.fillStyle = f.wasControlled ? col : ink; cx.beginPath(); cx.arc(o[0] + (H0[0] - o[0]) * k, o[1] + (H0[1] - o[1]) * k, f.wasControlled ? 3.2 : 2.3, 0, 7); cx.fill(); nAir++; }
+    else if (st === "circle") { const a = (f.id * 2.399 + T * 0.35) % (Math.PI * 2), rr = 16 + (f.id % 5) * 4; cx.fillStyle = bad; cx.beginPath(); cx.arc(H0[0] + Math.cos(a) * rr, H0[1] + Math.sin(a) * rr * 0.7, 2.8, 0, 7); cx.fill(); nCirc++; }
+    else if (st === "diverted") { const a = (f.id * 1.7) % (Math.PI * 2); cx.strokeStyle = bad; cx.lineWidth = 2; cx.beginPath(); cx.arc(H0[0] + 26 + Math.cos(a) * 8, H0[1] + 14 + Math.sin(a) * 8, 3.5, 0, 7); cx.stroke(); cx.lineWidth = 1; nDiv++; }
+    else if (st === "landed") { cx.strokeStyle = col; cx.globalAlpha = 1 - (T - f.r.on) / 3; cx.beginPath(); cx.arc(H0[0], H0[1], 6 + (T - f.r.on) * 4, 0, 7); cx.stroke(); cx.globalAlpha = 1; }
+  }
+  for (const [code, n] of held) { const p = xy(code); if (!p) continue; cx.strokeStyle = col; cx.lineWidth = 2; cx.fillStyle = col; cx.beginPath(); cx.arc(p[0], p[1], 4 + Math.sqrt(n) * 4, 0, 7); cx.globalAlpha = .15; cx.fill(); cx.globalAlpha = 1; cx.stroke(); cx.lineWidth = 1; if (n > 1) { cx.font = "600 12px IBM Plex Sans"; cx.fillText(String(n), p[0] + 7 + Math.sqrt(n) * 4, p[1] + 4); } }
+  cx.fillStyle = ink; cx.beginPath(); cx.arc(H0[0], H0[1], 4, 0, 7); cx.fill(); cx.font = "600 13px IBM Plex Sans"; cx.fillText("SFO", H0[0] + 8, H0[1] + 18);
+  // wind arrow at SFO from the last report
+  let ob = null; for (const o of S.weather.obs) if (o.t <= T) ob = o;
+  if (ob && ob.dir != null && ob.kt) { const a = (ob.dir - 90) * Math.PI / 180, L = 10 + ob.kt; const x0 = H0[0] + Math.cos(a) * L * 1.6, y0 = H0[1] + Math.sin(a) * L * 1.6; cx.strokeStyle = css("--opt"); cx.lineWidth = 2; cx.beginPath(); cx.moveTo(x0, y0); cx.lineTo(H0[0] + Math.cos(a) * 8, H0[1] + Math.sin(a) * 8); cx.stroke(); cx.lineWidth = 1; }
+  const st = tmiState(T), pr = st.prog && !st.cnx ? E.rateAt(st.prog.rates, T) : null;
+  const progTxt = !st.prog ? "no program yet" : st.cnx ? "program cancelled" : T < st.prog.start ? `issued, starts ${hhmm(st.prog.start)}` : `${pr}/h · ${esc(st.prog.label)}`;
+  const wind = ob ? (ob.dir != null ? `${String(Math.round(ob.dir)).padStart(3, "0")}° ${ob.kt} kt${ob.gust ? " gust " + ob.gust : ""}` : "") : "";
+  $("status").innerHTML = `<b class="mono">${hhmm(T)} ${esc(S.tz)}</b>${ob && ob.raw ? `<br><span class="mono" style="font-size:12px">${esc(ob.raw)}</span>` : ob ? `<br>Ceiling ${ob.ceiling >= 99999 ? "none" : fmt(ob.ceiling) + " ft"}` : ""}${wind ? `<br>Wind ${esc(wind)}` : ""}<br>Runways: ${esc(seg.config || "")}, ${Math.round(seg.rate)}/h<br>Program: ${progTxt}${st.gs ? `<br><span class="gs">Ground stop until ${hhmm(st.gs.end)}</span>` : ""}<br><span style="color:${col}">● ${nHeld} held at origin</span> · ${nAir} airborne · <span style="color:${bad}">${nCirc} holding</span>${nDiv ? ` · ${nDiv} diverted` : ""}`;
+  $("clock").textContent = hhmm(T);
+}
+
+/* ---------- chart ---------- */
+function chart() {
+  const box = $("chart"), Wd = box.clientWidth, H = box.clientHeight, m = { l: 34, r: 12, t: 20, b: 26 };
+  const t0 = S.window.from, t1 = S.window.to, bin = 15, R = RES[scheme];
+  const land = {}; for (const L of R.sim.landings) { const k = Math.floor(L.t / bin) * bin; land[k] = (land[k] || 0) + 1; }
+  const obs = {}; for (const f of CASE.flights) if (f.dst === "SFO" && f.core && !f.cxl && f.a_arr != null) { const k = Math.floor((f.a_arr - (f.taxi_in || 7)) / bin) * bin; obs[k] = (obs[k] || 0) + 1; }
+  const mx = Math.max(16, ...Object.values(land), ...Object.values(obs)) + 2;
+  const X = t => m.l + (t - t0) / (t1 - t0) * (Wd - m.l - m.r), Y = v => H - m.b - v / mx * (H - m.t - m.b);
+  const col = css(VAR[scheme]);
+  let s = `<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Landings per 15 minutes">`;
+  for (const v of [0, 5, 10, 15, 20].filter(v => v <= mx)) s += `<line x1="${m.l}" x2="${Wd - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css("--rule")}"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+  const bw = Math.max(1, (X(t0 + bin) - X(t0)) * 0.78);
+  for (let t = Math.floor(t0 / bin) * bin; t < t1; t += bin) { const v = land[t] || 0; s += `<rect x="${X(t) + .5}" y="${Y(v)}" width="${bw}" height="${Y(0) - Y(v)}" fill="${col}" opacity=".8"/>`; }
+  let path = ""; for (let t = t0; t <= t1; t += 5) path += (path ? "L" : "M") + X(t).toFixed(1) + "," + Y(E.rateAt(S.capacity.arrival, t) / 4).toFixed(1);
+  s += `<path d="${path}" fill="none" stroke="${css("--muted")}" stroke-width="2"/>`;
+  // program rate as in force at each time
+  let pp = ""; for (let t = t0; t <= t1; t += 5) { const st = tmiState(t); const r = st.prog && !st.cnx && t >= st.prog.start && t <= st.prog.end ? E.rateAt(st.prog.rates, t) : (st.gs ? 0 : null); if (r == null) { pp += " "; continue; } pp += (pp && !pp.endsWith(" ") ? "L" : "M") + X(t).toFixed(1) + "," + Y(r / 4).toFixed(1); }
+  s += `<path d="${pp.replace(/ +/g, "")}" fill="none" stroke="${css("--w")}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  for (let t = Math.floor(t0 / bin) * bin; t < t1; t += bin) { const v = obs[t]; if (v) s += `<circle cx="${X(t) + bw / 2}" cy="${Y(v)}" r="2.4" fill="${css("--obs")}"/>`; }
+  for (const e of S.tmi) if (e.t >= t0 && e.t <= t1) s += `<line x1="${X(e.t)}" x2="${X(e.t)}" y1="${m.t - 8}" y2="${m.t}" stroke="${e.type === "gs" ? css("--gs") : css("--w")}" stroke-width="2"/>`;
+  const st = tmiState(T); if (st.gs) s += `<rect x="${X(st.gs.start)}" y="${m.t}" width="${X(st.gs.end) - X(st.gs.start)}" height="${H - m.t - m.b}" fill="${css("--gs")}" opacity=".08"/>`;
+  const step = (t1 - t0) > 900 ? (Wd < 520 ? 240 : 120) : (Wd < 520 ? 120 : 60);
+  for (let t = Math.ceil(t0 / step) * step; t <= t1; t += step) s += `<text x="${X(t)}" y="${H - 6}" text-anchor="middle">${hhmm(t)}</text>`;
+  s += `<line x1="${X(T)}" x2="${X(T)}" y1="${m.t}" y2="${H - m.b}" stroke="${css("--ink")}" stroke-dasharray="3 3"/></svg>`;
+  box.innerHTML = s;
+  $("chartTitle").textContent = `SFO landings every 15 minutes, ${NAMES[scheme]}`;
+}
+
+/* ---------- weights ---------- */
+function sliders() {
+  $("sliders").innerHTML = SLIDERS.map(([k, l, a, b, st]) => `<div class="sl"><label for="w_${k}">${l}</label><input type="range" id="w_${k}" min="${a}" max="${b}" step="${st}" value="${P.weighted.weights[k]}"><output id="o_${k}">${(+P.weighted.weights[k]).toFixed(2)}</output></div>`).join("") +
+    `<div class="sl"><label for="w_cap">Fairness cap, min</label><input type="range" id="w_cap" min="0" max="240" step="5" value="${P.weighted.fairnessCapMin}"><output id="o_cap">${P.weighted.fairnessCapMin}</output></div>`;
+  for (const [k] of SLIDERS) $("w_" + k).addEventListener("input", e => { P.weighted.weights[k] = +e.target.value; $("o_" + k).textContent = (+e.target.value).toFixed(2); rerun(); });
+  $("w_cap").addEventListener("input", e => { P.weighted.fairnessCapMin = +e.target.value; $("o_cap").textContent = e.target.value; rerun(["wcap"]); });
+}
+let rt = null;
+function rerun(which) { clearTimeout(rt); rt = setTimeout(() => { runAll(which || ["weighted", "wcap"]); refresh(); }, 150); }
+
+/* ---------- table ---------- */
+function table() {
+  const T0 = RES.today, Wt = RES.weighted, Xc = RES.wcap, O = RES.optimal;
+  const ids = new Set(); for (const s of SCH) for (const f of RES[s].controlled) ids.add(f.id);
+  const rows = [...ids].map(id => { const g = r => r.ctx.byId.get(id); return { f: g(T0), d0: g(T0).gdpDelay, d1: g(Wt).gdpDelay, d2: g(Xc).gdpDelay, d3: g(O).gdpDelay }; })
+    .sort((a, b) => (a.d1 - a.d0) - (b.d1 - b.d0));
+  $("ftTitle").textContent = `The ${rows.length} flights the program held, and what each rule did to them`;
+  const cell = (d, base) => { const x = d - base; return `${Math.round(d)}${Math.abs(x) < 0.5 ? "" : ` <span class="delta ${x < 0 ? "down" : "up"}" style="display:inline">${x > 0 ? "+" : "−"}${Math.abs(Math.round(x))}</span>`}`; };
+  let h = `<tr><th>Flight</th><th>From</th><th>Sched. arr</th><th>Pax</th><th>Connecting</th><th>Later legs</th><th>Today</th><th>Shu</th><th>Shu + cap</th><th>Optimal</th><th>Real dep. delay</th><th>Special</th></tr>`;
+  for (const r of rows.slice(0, 400)) {
+    const f = r.f;
+    h += `<tr data-id="${f.id}" class="${selFlight === f.id ? "sel" : ""}"><td class="mono">${esc(f.fn)}</td><td>${esc(f.org)}</td><td class="mono">${hhmm(f.s_arr)}</td><td>${f.pax}</td><td>${Math.round(f.connPax || 0)}</td><td>${f.downstream.length}</td><td>${Math.round(r.d0)}</td><td>${cell(r.d1, r.d0)}</td><td>${cell(r.d2, r.d0)}</td><td>${cell(r.d3, r.d0)}</td><td>${f.cxl ? "cancelled" : f.a_dep != null ? Math.round(f.a_dep - f.s_dep) : "–"}</td><td><input type="checkbox" aria-label="Mark ${esc(f.fn)} special" data-sp="${f.id}" ${special.has(f.id) ? "checked" : ""}></td></tr>`;
+  }
+  $("ft").innerHTML = h;
+}
+$("ft").addEventListener("click", e => {
+  const sp = e.target.closest("input[data-sp]");
+  if (sp) { const id = +sp.dataset.sp; sp.checked ? special.add(id) : special.delete(id); runAll(["weighted", "wcap"]); refresh(); return; }
+  const tr = e.target.closest("tr[data-id]"); if (!tr) return; selFlight = +tr.dataset.id; story(); table();
+});
+function story() {
+  if (selFlight == null) { $("story").innerHTML = ""; return; }
+  const parts = ["today", "weighted", "wcap", "optimal"].map(s => {
+    const f = RES[s].ctx.byId.get(selFlight), r = f.r, mis = RES[s].metrics.misByFlight[selFlight] || 0;
+    if (f.cxl) return `<div style="border-color:var(${VAR[s]})"><b>${NAMES[s]}</b><br>Cancelled by the airline</div>`;
+    const late = r.in != null ? Math.max(0, r.in - f.s_arr) : null;
+    return `<div style="border-color:var(${VAR[s]})"><b>${NAMES[s]}</b><br>Slot ${f.cta != null ? hhmm(f.cta) : "–"} · EDCT ${f.edct != null ? hhmm(f.edct) : "released"}<br>Slot changes: ${f.ctaHistory.length}<br>Pushed back ${r.gate != null ? hhmm(r.gate) : "–"}${r.released ? " (released)" : ""}<br>${r.diverted ? "Diverted, then " : ""}landed ${r.on != null ? hhmm(r.on) : "–"}<br>${late != null ? Math.round(late) + " min late" : ""} · ${Math.round(mis)} missed connections</div>`;
+  });
+  const f = RES.today.ctx.byId.get(selFlight);
+  $("story").innerHTML = `<p class="note" style="margin-top:14px"><b class="mono">${esc(f.fn)}</b> ${esc(f.org)} to SFO, ${esc(f.tail || "")}, ${f.seats} seats, about ${f.pax} on board, about ${Math.round(f.connPax || 0)} connecting. Scheduled ${hhmm(f.s_dep)} to ${hhmm(f.s_arr)} (${esc(S.tz)}). Real day: ${f.cxl ? "cancelled" : `pushed back ${f.a_dep != null ? hhmm(f.a_dep) : "n/a"}, at gate ${f.a_arr != null ? hhmm(f.a_arr) : "n/a"}${f.div ? ", diverted" : ""}`}.</p><div class="story">${parts.join("")}</div>`;
+}
+
+/* ---------- events and rules ---------- */
+function events() {
+  const ev = (CASES[CID].events || []).concat(S.tmi.map(e => [e.t, e.label]));
+  ev.sort((a, b) => a[0] - b[0]);
+  $("events").innerHTML = ev.map(([t, s]) => `<li class="${t <= T ? "past" : "future"}"><time>${hhmm(t)}</time>${esc(s)}</li>`).join("");
+  $("events").querySelectorAll("li").forEach(li => { li.style.fontWeight = ""; });
+  const past = $("events").querySelectorAll("li.past"); if (past.length) past[past.length - 1].style.fontWeight = "600";
+}
+function rules() {
+  const k = P.connections, v = P.costs, cap = S.capacity.arrival;
+  const caps = cap.map(c => `${hhmm(c.from)} ${c.config || ""} ${Math.round(c.rate)}/h`).join("; ");
+  $("rules").innerHTML = `
+<div><h3>Runways</h3>Realised arrival rate: ${esc(caps)}. Departures ${E.rateAt(S.capacity.departure, 720)}/h. Every 15 minutes the realised rate varies by about ±${Math.round(P.noise.capacityCV * 100)}% in the simulated versions of the day.</div>
+<div><h3>The program as it happened</h3>Each advisory is replayed at its real time: issue, revisions, ground stop, re-issue, cancellation. Each one re-plans only flights not yet in the air, from what was known then. Every ${S.compression.everyMin || "–"} min, compression moves flights up into slots freed by cancellations or late aircraft; nobody is moved later. Cancellations become known ${P.airline.cancelLeadMin} min before departure.</div>
+<div><h3>Schedule order</h3>Ration by schedule: held flights in order of scheduled arrival, each taking the earliest slot it can reach.</div>
+<div><h3>Today's practice</h3>Schedule order, then each airline reorders its own flights inside its own slots to cut its own cost (slot substitution), plus compression. This is the fair baseline: airlines already protect their connections inside their own slots.</div>
+<div><h3>Shu's weighted rule</h3>One queue across all airlines. Each slot, in time order, goes to the eligible flight with the highest score: special flight, connections at risk, later legs of the plane, passengers on board, time waited.</div>
+<div><h3>Shu + fairness cap</h3>The weighted rule, but no flight lands more than ${P.weighted.fairnessCapMin} min after the slot today's practice would give it.</div>
+<div><h3>Cost-optimal</h3>Exact minimum expected cost assignment (Hungarian algorithm) at every planning event, using passenger time at $${v.paxValuePerHour}/h, airline ground cost, missed connections and knock-on delay. It is optimal for the plan, not for the weather that then happens.</div>
+<div><h3>Flying</h3>EDCT is a wheels-off time; aircraft take off within ±${P.gdp.edctWindowMin} min of it. Taxi and en-route times come from each flight's own BTS record or its route, with random spread. Planes hold over the Bay when the runway queue backs up; after ${P.diversion.maxHoldMin} min of holding they divert, refuel and come back ${P.diversion.groundMin + P.diversion.returnFlightMin} min later.</div>
+<div><h3>Passengers</h3>Seats and load factors per route from BTS T-100 where loaded. A connection is missed under ${k.misconnectBelowMin} min. Missed-connection and cancelled-flight passengers are rebooked only onto empty seats on later flights of the same airline, earliest disrupted first; if none are left that day they are stranded overnight.</div>`;
+}
+
+function refresh() { heads(); kpi(); table(); story(); chart(); draw(); }
+function setScheme(s) { scheme = s; for (const x of $("schemeSeg").children) x.setAttribute("aria-pressed", x.dataset.s === s); $("lgHeld").style.background = `var(${VAR[s]})`; refresh(); }
+$("schemeSeg").innerHTML = SCH.map(s => `<button data-s="${s}" aria-pressed="${s === scheme}"><span class="sw" style="background:var(${VAR[s]})"></span>${NAMES[s]}</button>`).join("");
+$("schemeSeg").addEventListener("click", e => { const b = e.target.closest("button[data-s]"); if (b) setScheme(b.dataset.s); });
+$("t").addEventListener("input", e => { T = +e.target.value; draw(); chart(); events(); });
+document.querySelectorAll("[data-p]").forEach(b => b.addEventListener("click", () => { Object.assign(P.weighted.weights, PRESETS[b.dataset.p]); for (const [k] of SLIDERS) { $("w_" + k).value = P.weighted.weights[k]; $("o_" + k).textContent = (+P.weighted.weights[k]).toFixed(2); } runAll(["weighted", "wcap"]); refresh(); }));
+let last = 0;
+function tick(ts) { if (!playing) return; if (last) { T += (ts - last) / 1000 * +$("speed").value; if (T >= S.window.to) { T = S.window.to; playing = false; $("play").textContent = "▶ Play"; } $("t").value = T; draw(); chart(); } last = ts; requestAnimationFrame(tick); }
+$("play").addEventListener("click", () => { playing = !playing; $("play").textContent = playing ? "❚❚ Pause" : "▶ Play"; last = 0; if (playing) { if (T >= S.window.to) T = S.window.from; requestAnimationFrame(tick); } });
+
+async function load(id) {
+  CID = id; const c = CASES[id];
+  for (const x of $("caseSeg").children) x.setAttribute("aria-pressed", x.dataset.c === id);
+  $("lede").textContent = "Loading the flights…";
+  const data = await (await fetch(c.url)).json();
+  CASE = data.case; RESF = data.results || null; S = JSON.parse(JSON.stringify(GP.SCENARIOS[c.scenario]));
+  if (CASE.weather && CASE.weather.length) S.weather.obs = CASE.weather;
+  if (data.capacity) S.capacity = data.capacity;
+  if (data.background) S.background = data.background;
+  P = JSON.parse(JSON.stringify(GP.PARAMS)); Object.assign(P.weighted.weights, W0); special = new Set(); selFlight = null;
+  nationP = new Path2D(CASE.geo.nation); statesP = new Path2D(CASE.geo.states);
+  originSet = new Set(); for (const f of CASE.flights) if (f.dst === "SFO" && f.core) originSet.add(f.org);
+  $("kicker").textContent = c.kicker; $("headline").textContent = c.headline; $("lede").textContent = c.lede;
+  $("t").min = S.window.from; $("t").max = S.window.to; T = c.startT || S.window.from; $("t").value = T;
+  RES = {}; runAll(SCH);
+  sliders(); events(); rules(); mc(); valid(); setScheme(scheme); layout();
+}
+$("caseSeg").innerHTML = Object.entries(CASES).map(([id, c]) => `<button data-c="${id}" aria-pressed="false">${esc(c.label)}</button>`).join("");
+$("caseSeg").addEventListener("click", e => { const b = e.target.closest("button[data-c]"); if (b && b.dataset.c !== CID) load(b.dataset.c).catch(err => { $("lede").textContent = "Could not load: " + err; }); });
+const ro = new ResizeObserver(() => { if (CASE) { layout(); chart(); valid(); } }); ro.observe($("mapBox")); ro.observe($("chart"));
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => { if (CASE) { layout(); chart(); valid(); } });
+load(Object.keys(CASES)[0]).catch(err => { $("lede").textContent = "Could not load the flight data: " + err; });
+}
+</script>
+</body>
+</html>
