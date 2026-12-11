@@ -77,7 +77,7 @@ C.push(new Paragraph({ spacing: { before: 600, after: 120 }, children: [run("RES
 C.push(new Paragraph({ spacing: { after: 160 }, children: [run("Who Lands First?", { size: 60, bold: true, color: NAVY })] }));
 C.push(new Paragraph({ spacing: { after: 240 }, border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: MAG, space: 8 } },
   children: [run("Re-ranking arrival slots in a real San Francisco fog ground delay program: today's first-scheduled rule against a weighted passenger priority", { size: 28, color: "33393F" })] }));
-C.push(para([b("Author: "), run("Shu Fei, with analysis and simulation by Claude")]));
+C.push(para([b("Author: "), run("Shu, with analysis and simulation by Claude")]));
 C.push(para([b("Case: "), run("San Francisco International (SFO), Tuesday 26 September 2023, marine stratus ground delay program, 08:30 to 11:13 PDT")]));
 C.push(para([b("Companion: "), run("interactive simulation (artifact \"SFO fog day simulator\") and a process log")]));
 C.push(para([run("Tags used throughout: ", { color: MUTED, size: 19 }), run("[H: source]", { color: BLUE, size: 19 }), run(" hard data read from a cited source; ", { color: MUTED, size: 19 }), run("[E: reasoning]", { color: MAG, size: 19 }), run(" estimate, assumption or model output.", { color: MUTED, size: 19 })]));
@@ -320,7 +320,7 @@ C.push(table(["Module", "Parameter", "Value", "Tag"], [
 
 // ---------- document ----------
 const doc = new Document({
-  creator: "Shu Fei", title: "Who Lands First?", description: "SFO GDP slot allocation study",
+  creator: "Shu", title: "Who Lands First?", description: "SFO GDP slot allocation study",
   styles: {
     default: { document: { run: { font: FONT, size: 22, color: "1D252C" } } },
     paragraphStyles: [

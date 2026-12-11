@@ -1,10 +1,10 @@
 # License for reports, figures and text
 
-Copyright (c) 2026 Shuyang Fei
+Copyright (c) 2026 Shu
 
 The reports (`studies/*/report/*.pdf`, `*.docx`), figures (`studies/*/figures/`), READMEs and work logs are licensed under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)**: <https://creativecommons.org/licenses/by/4.0/>.
 
-You may share and adapt them for any purpose, provided you credit "Shuyang Fei, Who Lands First? (2026)", link to the license, and say whether you made changes.
+You may share and adapt them for any purpose, provided you credit "Shu, Who Lands First? (2026)", link to the license, and say whether you made changes.
 
 Source code is under the MIT License in [`LICENSE`](LICENSE).
 

@@ -6,7 +6,7 @@
 
 **Arrival-slot allocation in FAA ground delay programs.** When bad weather cuts an airport's arrival rate, the FAA holds flights at their origins and hands out landing slots in scheduled order. This project asks whether ranking held flights by who is hurt most by waiting (connections at risk, knock-on to later flights, passengers on board) would do better, and replays real San Francisco days flight by flight to find out.
 
-Shuyang (Shu) Fei · University of Illinois Urbana-Champaign · 2026
+Shu · 2026
 
 **Site with reports and interactive replays:** <https://shoeyoung25.github.io/atc-slot-allocation/>
 
