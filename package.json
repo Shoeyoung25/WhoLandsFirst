@@ -1,8 +1,8 @@
 {
-  "name": "weatherdelaystudy",
+  "name": "wholandsfirst",
   "version": "1.0.0",
   "private": true,
-  "description": "Delay Triage: who should land first when weather slows an airport? Arrival-slot allocation in FAA ground delay programs: a weighted passenger priority against today's practice, replayed on real SFO days.",
+  "description": "Who lands first when weather slows an airport? Arrival-slot allocation in FAA ground delay programs: a weighted passenger priority against today's practice, replayed on real SFO days.",
   "license": "MIT",
   "engines": { "node": ">=18" },
   "scripts": {
