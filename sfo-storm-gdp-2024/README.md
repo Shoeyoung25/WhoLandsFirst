@@ -2,7 +2,18 @@
 
 A flight-by-flight replay of the worst day of the November 2024 bomb cyclone at San Francisco, under five arrival-slot rules, on a rebuilt and much more realistic engine (v2).
 
-> **Status (11 Dec 2026):** engine v2, case builder, calibration, analysis and page are built and tested, using the 2023 fog day as a test bed. The 2024 flight data has been downloaded and filtered in the browser on Shu's laptop. Moving it into the workspace needs Shu's OK to save the file to a folder on his computer. Results for the storm day go here once that's done.
+> **Status (11 Dec 2026):** done. Storm-day results are in `data/build/results.json` and the report `report/Who Lands First in a Storm - SFO 21 Nov 2024.docx`. They use real BTS seats (T-100, Nov 2024) and real ticket connections (DB1B, Q4 2024). All BTS data was downloaded and processed inside a browser on Shu's laptop. Only results came back; no files were saved there.
+
+## Storm-day results (100 simulated days, change against today's practice)
+
+| | Passenger-hours | Missed connections | Stranded overnight | Days better |
+|---|---|---|---|---|
+| Schedule order only | +18,310 (+14,088 to +21,965) | −130 | +3 | 0% |
+| **Shu's weighted** | **−12,379 (−16,440 to −9,108), −4.9%** | −134 | −78 | 100% |
+| Shu + 60-min cap | −10,382 (−14,083 to −7,222) | −83 | −18 | 100% |
+| Cost-optimal | −26,215 (−30,146 to −22,354) | +40 | −54 | 100% |
+
+Catch: the aging term stops growing after 2 h, so in a 17-hour program small regional flights get starved. Alaska's held flights wait 192 min on average instead of 65, and its passengers' delay roughly doubles. The cap more than halves that loss and keeps 84% of the saving.
 
 ## Why this day
 

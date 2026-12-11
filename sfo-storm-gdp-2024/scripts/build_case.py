@@ -37,6 +37,8 @@ EPOCH = datetime(Y, M, D, 0, 0, tzinfo=TZ)
 ARR_WIN = (0, 26 * 60)        # core: SFO arrivals scheduled 00:00 to 02:00 next day
 DEP_WIN = (5 * 60, 24 * 60)   # core: SFO departures scheduled 05:00 to 24:00
 AP = airportsdata.load("IATA")
+# airports missing from airportsdata
+AP.setdefault("PBI", {"name": "Palm Beach International Airport", "city": "West Palm Beach", "subd": "Florida", "country": "US", "lat": 26.6832, "lon": -80.0956, "tz": "America/New_York"})
 LF_FALLBACK = 0.835
 
 STATE = {"Alabama": "AL", "Alaska": "AK", "Arizona": "AZ", "Arkansas": "AR", "California": "CA", "Colorado": "CO", "Connecticut": "CT",

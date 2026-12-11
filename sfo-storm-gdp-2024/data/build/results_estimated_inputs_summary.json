@@ -1,0 +1,5 @@
+{"note":"Storm 21 Nov 2024, run with estimated seats (default x 0.835) and estimated connection shares; superseded by results.json (T-100 seats, DB1B connections). Deterministic base and 100-run Monte Carlo vs today's practice.",
+ "base_paxH":{"rbs":334018,"today":310967,"weighted":296169,"wcap":300023,"optimal":284415},
+ "base_misconnect":{"rbs":5915,"today":5277,"weighted":4568,"wcap":5036,"optimal":4913},
+ "mc_vsToday_paxH":{"rbs":[20096,16010,24014,0.0],"weighted":[-16455,-20562,-12810,1.0],"wcap":[-12984,-16398,-9188,1.0],"optimal":[-25599,-29949,-21888,1.0]},
+ "mc_vsToday_cols":["mean","p5","p95","shareBetter"]}

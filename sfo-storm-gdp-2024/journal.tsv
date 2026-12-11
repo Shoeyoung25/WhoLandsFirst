@@ -14,3 +14,6 @@ time_ct	kind	event
 12:35	test	12 mechanics checks pass; found and fixed compression pushing flights later (now move-up only; owned slots kept first; just-due flights frozen)
 12:45	build	Case builder for BTS 2024 format (smoke-tested on the 2023 files), calibration tool, analysis runner, page with both cases
 12:55	result	Fog day on v2: against today's practice (with airline swaps) Shu's rule saves about 100 passenger-hours, not 580; wins on 83% of simulated days
+2026-12-11	Real data	T-100 Nov 2024 seats/LF on 8,531 of 8,534 legs; DB1B 2024Q4 connection shares (UA 22.7%, AS 4.6%, others <4%); recalibrated rates 26/23/28/30, bg 7
+2026-12-11	Results	MC 100: weighted -12,379 pax-h (-4.9%), cap -10,382, optimal -26,215; starvation of small flights under capped aging; compression adds holding when advised rate > realised rate
+2026-12-11	Report	Who Lands First in a Storm (20 pages, 10 figures) built by report/build_report.js from scripts/figures.py
