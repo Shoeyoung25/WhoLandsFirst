@@ -260,7 +260,7 @@ const J = fs.readFileSync("journal.tsv", "utf8").trim().split("\n").slice(1).map
 C.push(table(["Time", "Lane", "Event"], J.map(([t, k, e]) => [t, lane[k] || k, e]), [800, 1000, 7560], { size: 17 }));
 
 const doc = new Document({
-  creator: "Shu Fei", title: "How This Was Built", description: "Process record for the SFO GDP slot study",
+  creator: "Shu", title: "How This Was Built", description: "Process record for the SFO GDP slot study",
   styles: {
     default: { document: { run: { font: FONT, size: 22, color: "1D252C" } } },
     paragraphStyles: [

@@ -3,10 +3,7 @@ message: "If you use this work, please cite it as below."
 title: "Who Lands First? Arrival-slot allocation in FAA ground delay programs"
 abstract: "Flight-by-flight replays of two real San Francisco ground delay programs (fog, 26 September 2023; storm, 21 November 2024) comparing the FAA's ration by schedule, today's practice with airline slot swaps and compression, a weighted passenger priority, a fairness-capped version, and an exact cost-optimal benchmark."
 authors:
-  - family-names: Fei
-    given-names: Shuyang
-    alias: Shu
-    affiliation: "University of Illinois Urbana-Champaign"
+  - name: Shu
 date-released: 2026-12-11
 version: "1.0.0"
 license: MIT
