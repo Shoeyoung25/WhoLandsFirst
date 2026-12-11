@@ -47,7 +47,7 @@ def fig_day():
     a1.plot(t, kt, "-o", color=C["ink"], ms=3, lw=1.2, label="wind, kt")
     a1.plot(t, gust, "^", color=C["weighted"], ms=4, label="gust, kt")
     a1.set_ylim(0, 40); a1.grid(axis="y", color=C["grid"]); a1.legend(frameon=False, fontsize=8, ncol=3, loc="upper left")
-    a1.set_title("South-east gales and rain all day; the program ran from 07:00 to 23:51")
+    a1.set_title("Gales and rain all day; the program ran 07:00 to 23:51")
     hrs = sorted(int(h) for h in V if int(h) >= 5)
     a2.bar([h * 60 + 3 for h in hrs], [V[str(h)] for h in hrs], width=54, align="edge", color="#c4c9ce", label="real landings per hour (airlines in the data)")
     # program rate as advised
@@ -86,7 +86,7 @@ def fig_state():
     ax.plot(rows[:, 0], rows[:, 2], color=C["ink"], lw=1, label="en route to SFO")
     gs_span(ax); xaxis(ax); ax.set_ylabel("SFO-bound flights"); ax.grid(axis="y", color=C["grid"])
     ax.legend(frameon=False, fontsize=8.5, ncol=3, loc="upper center", bbox_to_anchor=(.5, -.14))
-    ax.set_title("Most of the queue waited at the origin airports; up to 17 flights at once held near SFO")
+    ax.set_title("Most of the queue waited on the ground; up to 17 planes circled near SFO")
     save(fig, "fig3_state.png")
 
 
@@ -107,7 +107,7 @@ def fig_compare():
         ax.set_title(title, fontsize=10); ax.tick_params(axis="x", labelsize=8); ax.grid(axis="x", color=C["grid"])
         lim = max(abs(G(s, k)[q]) * sc for s in keys for q in ("p5", "p95")) * 1.15
         ax.set_xlim(-lim, lim)
-    fig.suptitle("Change against current practice, 100 simulated versions of the storm day (bar: average; line: 5 to 95%)", x=0.01, ha="left", fontweight="bold", fontsize=11.5)
+    fig.suptitle("Change against current practice, 100 simulated versions of the day", x=0.01, ha="left", fontweight="bold", fontsize=11.5)
     fig.tight_layout(); save(fig, "fig4_compare.png")
 
 
@@ -236,6 +236,6 @@ def eqs():
 
 if __name__ == "__main__":
     import os; os.makedirs(OUT, exist_ok=True)
-    for f in [fig_day, fig_landings, fig_state, fig_compare, fig_fair, fig_airlines, fig_sens, fig_cf, fig_valid, fig_fogstorm, eqs]:
+    for f in [fig_day, fig_landings, fig_state, fig_compare, fig_fair, fig_airlines, fig_cf, fig_valid, fig_fogstorm, eqs]:
         f()
     print("ok")

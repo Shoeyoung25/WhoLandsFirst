@@ -2,7 +2,7 @@
 
 A flight-by-flight replay of one of San Francisco's two worst delay days of 2024 under five arrival-slot rules. It runs on a rebuilt simulator (engine v2), calibrated to the real day and fed with real seat counts and real ticket connections.
 
-**Read the report:** [PDF](report/Who%20Lands%20First%20in%20a%20Storm%20-%20SFO%2021%20Nov%202024.pdf) · [Word](report/Who%20Lands%20First%20in%20a%20Storm%20-%20SFO%2021%20Nov%202024.docx) (21 pages, 10 figures)
+**Read the report:** [PDF](report/Who%20Lands%20First%20in%20a%20Storm%20-%20SFO%2021%20Nov%202024.pdf) · [Word](report/Who%20Lands%20First%20in%20a%20Storm%20-%20SFO%2021%20Nov%202024.docx) (18 pages, 9 figures)
 
 ## Result
 
@@ -28,7 +28,7 @@ Change in passenger-hours (every passenger's lateness at their final destination
 |---|---|
 | Cause | Atmospheric river and south-east gales; arrivals forced onto runway 19 |
 | Program | 28/h from 07:00, cut to 22/h at 14:00 on a single runway, re-issued at 19:34, cancelled 23:51 |
-| Ground stop | 18:43 to 20:15, every departure to SFO from the four western centres |
+| Ground stop | 18:43 to 20:15, departures to SFO from the Los Angeles, Salt Lake City, Oakland and Seattle control regions |
 | FAA average delay | 172 min at issue, 205 after re-issue |
 | Flights | 878 SFO flights, 367 held by the program; 8,534 legs flown by the 811 aircraft involved |
 
@@ -37,15 +37,15 @@ Change in passenger-hours (every passenger's lateness at their final destination
 | Study 1 (v1) | Study 2 (v2) |
 |---|---|
 | Program planned once | Every FAA advisory replayed at its real time; each re-plans only flights still on the ground |
-| Cancelled flights simply absent | Cancellations known 2 h ahead; compression every 30 min refills freed slots, never moves anyone later |
+| Cancelled flights simply absent | Cancellations known 2 h ahead; compression every 30 min moves flights earlier only |
 | Baseline = schedule order | Baseline = current practice: schedule order + airline slot swaps + compression |
 | | New rule: Shu's weighted with a 60-min fairness cap |
-| Wheels-off exactly at the EDCT | EDCT compliance window ±5 min |
-| Fixed runway rate | Realised rate per runway configuration, calibrated; varies in Monte Carlo runs |
-| Unlimited airborne holding | Divert after 50 min holding, back 95 min later |
-| Misconnect = fixed penalty | Rebooking onto real empty seats on later flights; otherwise stranded overnight |
+| Flights leave exactly at their assigned time | Flights leave within 5 min either way |
+| Fixed runway rate | Runway rate fitted to the real day, with random variation |
+| Unlimited circling | Divert after 50 min circling, back 95 min later |
+| Missed connection = fixed penalty | Rebooked onto real empty seats, else overnight |
 | Estimated seats and connections | T-100 seats and load factors; DB1B ticket-based connections |
-| One run | 100 runs with common random numbers |
+| One run | 100 simulated versions; every rule sees the same ones |
 
 ## Data
 
@@ -108,9 +108,9 @@ The fog rerun reproduces `results_fog2023_v2.json` exactly. The browser pipeline
 
 - One day at one airport.
 - Itineraries are modelled from quarterly ticket shares; international connections are missing.
-- Airline swaps are stylised (each airline minimises its own expected cost); cancellations are replayed, not decided by the model, so the longest holds would in reality become cancellations.
+- Airline swaps are simplified (each airline minimises its own expected cost). Cancellations are replayed, not decided by the model; in reality the longest holds would likely be cancelled.
 - Calibration is a local search, so the start point matters; it is recorded in `params.js`.
 - Departure delays at SFO are about 14 min too low and diversions too rare.
 - Single flights scatter by about 80 min against reality; flight stories are illustrative.
 
-Full source list: Section 13 of the report.
+Full source list: Section 14 of the report.

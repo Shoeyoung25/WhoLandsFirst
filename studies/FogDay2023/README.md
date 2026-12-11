@@ -1,6 +1,6 @@
 # Study 1: SFO fog day, 26 September 2023
 
-A flight-by-flight replay of a real San Francisco ground delay program under three slot allocation rules: ration by schedule, Shu's weighted priority, and an exact cost-optimal benchmark. This is the first study, on simulator v1.
+A flight-by-flight replay of a real San Francisco ground delay program under three rules: schedule order, Shu's weighted priority and an exact cost-optimal benchmark. First study, simulator v1.
 
 **Read the report:** [PDF](report/Who%20Lands%20First%20-%20SFO%20GDP%20slot%20study.pdf) · [Word](report/Who%20Lands%20First%20-%20SFO%20GDP%20slot%20study.docx) (16 pages) · How it was built: [PDF](report/How%20This%20Was%20Built%20-%20process%20record.pdf) · [Word](report/How%20This%20Was%20Built%20-%20process%20record.docx)
 
@@ -8,7 +8,7 @@ A flight-by-flight replay of a real San Francisco ground delay program under thr
 
 ## Result (v1, against schedule order alone)
 
-On the real day, the weighted rule cut the delay caused by the fog by about a quarter, at the cost of fairness to small regional flights. These are model outputs, calibrated to the real day:
+Against schedule order, the weighted rule cut the delay the fog caused by about a quarter, at a fairness cost to small regional flights (model outputs, calibrated to the real day):
 
 | Caused by the fog day | Schedule order | Weighted | Cost-optimal |
 |---|---|---|---|
@@ -18,8 +18,8 @@ On the real day, the weighted rule cut the delay caused by the fog by about a qu
 | Worst held flight, min | 51 | 81 | 72 |
 
 - The weighted rule captures about 95% of the cost-optimal saving (580 of 607 passenger-hours).
-- Average ground delay is unchanged (19.9 min): the rule changes who waits, not how much waiting there is.
-- The bigger lever on this day was the program's length. An ideal airborne queue would have cost about 500 passenger-hours, and the program as run cost 2,301.
+- Average ground delay is unchanged (19.9 min): the rule changes who waits, not how much.
+- The bigger lever was the program's length: an ideal airborne queue would have cost about 500 passenger-hours, the program as run 2,301.
 
 **Calibration check (schedule order):** held flights' mean departure delay is 27.0 min modelled against 27.7 real; SFO arrivals 07:00 to 13:00 average 7.2 min modelled against 7.1 real.
 

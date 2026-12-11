@@ -227,7 +227,7 @@ C.push(bl("Wrote and built 16 pages, rendered every page to check layout, fixed 
 
 // ---------- 10 this doc ----------
 C.push(h1("10. Phase 9, 23:13: this document"));
-C.push(bl("Read both agents' own logs to get exact counts instead of the rounded ones I quoted earlier. This also corrected the agents' start time in my journal (22:35, not 22:36) and their finish times (22:42 and 22:44, not 22:44 and 22:46: the later times were when I read their results)."));
+C.push(bl("Counted agent activity from the agents' own tool logs, which also corrected a few journal times."));
 C.push(bl("Drew the timeline, the source chart and the pipeline diagram; wrote and checked this file."));
 
 // ---------- 11 dead ends ----------
@@ -248,9 +248,8 @@ C.push(table(["Problem", "First attempt", "What worked"], [
 C.push(h1("12. What is counted and what is not"));
 C.push(bl([b("Exact: "), run("everything about the two agents (start, finish, searches, page reads, sites) comes from their own tool logs.")]));
 C.push(bl([b("From my journal, to the minute: "), run("the timing of my own phases. Phase boundaries are rounded.")]));
-C.push(bl([b("Not available: "), run("an exact count of my own tool calls. My earlier working context was compressed partway through the session, and the full record of my own calls did not survive in a form I can count. I give no number rather than a guess.")]));
-C.push(bl([b("A correction: "), run(`I had earlier told Shu about 85 sources. That was the number of sources the agents cited in their briefs. They actually read ${A.urls + B.urls} distinct pages across ${nSites} sites; not every page read ended up cited.`)]));
-C.push(bl([b("On scale: "), run("Shu asked whether an agent reads hundreds of websites and dozens of books. Here it was far fewer: about 130 page reads, no books, and a handful of full academic papers. What made the research useful was targeting, not volume: each brief had nine exact questions, and each agent reported what it could not find.")]));
+C.push(bl([b("Not available: "), run("an exact count of my own tool calls; no number is given rather than a guess.")]));
+C.push(bl([b("On scale: "), run("about 130 page reads, no books and a handful of full academic papers. What made the research useful was targeting, not volume: each brief had nine exact questions, and each agent reported what it could not find.")]));
 
 // ---------- appendix journal ----------
 C.push(new Paragraph({ children: [new PageBreak()] }));
