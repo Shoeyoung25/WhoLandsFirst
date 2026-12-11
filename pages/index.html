@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Lands First? Arrival slots in FAA ground delay programs</title>
+<meta name="description" content="Flight-by-flight replays of real San Francisco ground delay programs: does ranking held flights by who is hurt most beat first-scheduled, first-served?">
+<style>
+  :root { --ink:#1d252c; --muted:#5b6873; --navy:#1f3a5f; --mag:#b3126a; --rule:#dfe2e5; --tint:#f4f5f7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Calibri, Carlito, sans-serif; color: var(--ink); background: #fff; }
+  main { max-width: 860px; margin: 0 auto; padding: 56px 24px 72px; }
+  .kicker { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+  h1 { font-size: 44px; line-height: 1.1; margin: 0 0 14px; color: var(--navy); }
+  .lede { font-size: 20px; color: #33393f; margin: 0 0 8px; max-width: 700px; }
+  .by { color: var(--muted); font-size: 15px; margin: 0 0 36px; padding-bottom: 22px; border-bottom: 2px solid var(--mag); }
+  h2 { font-size: 22px; color: var(--navy); margin: 40px 0 14px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .stat { background: var(--tint); border-radius: 10px; padding: 16px 18px; }
+  .stat b { display: block; font-size: 30px; line-height: 1.1; color: var(--mag); }
+  .stat span { font-size: 14px; color: var(--muted); }
+  ol { padding-left: 22px; } li { margin: 0 0 10px; }
+  img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 8px; margin: 8px 0 4px; }
+  .cap { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .links { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .links a { display: block; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 10px; color: var(--ink); text-decoration: none; }
+  .links a:hover { border-color: var(--mag); }
+  .links a b { display: block; color: var(--navy); }
+  .links a span { font-size: 14px; color: var(--muted); }
+  footer { margin-top: 48px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 16px; }
+  footer a { color: var(--muted); }
+  @media (max-width: 640px) { h1 { font-size: 34px; } .stats, .links { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Research project · 2026</p>
+  <h1>Who Lands First?</h1>
+  <p class="lede">When weather cuts an airport's arrival rate, the FAA holds flights at their origins and hands out landing slots in scheduled order. Would ranking flights by who is hurt most by waiting do better? Two real San Francisco days, replayed flight by flight.</p>
+  <p class="by">Shuyang (Shu) Fei · University of Illinois Urbana-Champaign</p>
+
+  <h2>Storm day, 21 November 2024</h2>
+  <div class="stats">
+    <div class="stat"><b>−4.9%</b><span>passenger delay against today's practice (12,379 passenger-hours)</span></div>
+    <div class="stat"><b>−8%</b><span>missed connections</span></div>
+    <div class="stat"><b>100 of 100</b><span>simulated versions of the day where the weighted rule wins</span></div>
+  </div>
+
+  <h2>What we found</h2>
+  <ol>
+    <li><b>It works when the queue is long.</b> On a 2.7-hour fog program, airline slot swaps already capture most of the gain (−0.6%). On a 17-hour storm program a cross-airline priority saves about 5%.</li>
+    <li><b>As specified, it starves small flights.</b> The waiting term stops growing after two hours, so a nearly empty regional jet can wait all day. A 60-minute cap keeps 84% of the saving and more than halves the worst-hit airline's loss.</li>
+    <li><b>Real data matters.</b> Ticket samples show only 23% of United's domestic passengers into SFO connect there, not 33%. Using them cut the estimated gain by a quarter.</li>
+  </ol>
+  <img src="fig10_fogstorm.png" alt="Bar chart: change in passenger-hours against today's practice. Fog day: weighted −0.6%, capped −0.6%, cost-optimal −1.0%. Storm day: weighted −4.9%, capped −4.1%, cost-optimal −10.3%.">
+  <p class="cap">Passenger delay against today's practice, as a share of today's total, for the weighted rule, the capped version and a cost-optimal benchmark.</p>
+
+  <h2>Read and explore</h2>
+  <div class="links">
+    <a href="reports/who-lands-first-storm-2024.pdf"><b>Report: Who Lands First in a Storm?</b><span>SFO, 21 Nov 2024 · 20 pages (PDF)</span></a>
+    <a href="reports/who-lands-first-fog-2023.pdf"><b>Report: Who Lands First?</b><span>SFO fog day, 26 Sep 2023 · 16 pages (PDF)</span></a>
+    <a href="fog-2023/"><b>Interactive replay, simulator v1</b><span>The fog day, flight by flight, under three rules</span></a>
+    <a href="engine-v2/"><b>Interactive replay, simulator v2</b><span>Five rules, airline swaps, Monte Carlo (fog-day flights)</span></a>
+    <a href="reports/how-this-was-built.pdf"><b>How this was built</b><span>Process record of study 1 (PDF)</span></a>
+    <a href="https://github.com/Shoeyoung25/atc-slot-allocation"><b>Code and data</b><span>GitHub repository</span></a>
+  </div>
+
+  <footer>Data: BTS TranStats, FAA ATCSCC advisories, Iowa Environmental Mesonet. Code MIT; reports and figures CC BY 4.0. Analysis and simulation built with Claude.</footer>
+</main>
+</body>
+</html>
