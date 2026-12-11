@@ -1,4 +1,4 @@
-"""Figures for the storm-day report. Run from 02-sfo-storm-2024/: python3 scripts/figures.py
+"""Figures for the storm-day report. Run from StormDay2024/: python3 scripts/figures.py
 Reads data/build/results.json (storm, real seats and connections), data/build/metar_storm.json,
 data/build/results_fog2023_v2.json (fog day on the same engine)."""
 import json

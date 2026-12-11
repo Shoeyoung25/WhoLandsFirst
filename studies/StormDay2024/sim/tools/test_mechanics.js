@@ -1,7 +1,7 @@
 // Mechanics tests for engine v2 on the fog case with artificial events
 const assert = require('assert');
 const E = require('../src/engine.js'), { PARAMS, SCENARIOS } = require('../src/params.js');
-const C = require('../../../01-sfo-fog-2023/data/build/case.json');
+const C = require('../../../FogDay2023/data/build/case.json');
 const clone = o => JSON.parse(JSON.stringify(o));
 const hm = (h, m) => h * 60 + m;
 let pass = 0;

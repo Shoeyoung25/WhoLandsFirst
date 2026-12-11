@@ -1,16 +1,16 @@
 {
-  "name": "atc-slot-allocation",
+  "name": "weatherdelaystudy",
   "version": "1.0.0",
   "private": true,
-  "description": "Who lands first? Arrival-slot allocation in FAA ground delay programs: a weighted passenger priority against today's practice, replayed on real SFO days.",
+  "description": "Delay Triage: who should land first when weather slows an airport? Arrival-slot allocation in FAA ground delay programs: a weighted passenger priority against today's practice, replayed on real SFO days.",
   "license": "MIT",
   "engines": { "node": ">=18" },
   "scripts": {
-    "test": "node studies/02-sfo-storm-2024/sim/tools/test_mechanics.js",
-    "storm:figures": "cd studies/02-sfo-storm-2024 && python3 scripts/figures.py",
-    "storm:report": "cd studies/02-sfo-storm-2024 && node report/build_report.js",
-    "storm:page": "cd studies/02-sfo-storm-2024 && python3 sim/build_page.py",
-    "fog:rerun-v2": "cd studies/02-sfo-storm-2024 && node sim/run_study.js fog2023 ../01-sfo-fog-2023/data/build/case.json --mc 30 --no-calibrate --out /tmp/fog-v2"
+    "test": "node studies/StormDay2024/sim/tools/test_mechanics.js",
+    "storm:figures": "cd studies/StormDay2024 && python3 scripts/figures.py",
+    "storm:report": "cd studies/StormDay2024 && node report/build_report.js",
+    "storm:page": "cd studies/StormDay2024 && python3 sim/build_page.py",
+    "fog:rerun-v2": "cd studies/StormDay2024 && node sim/run_study.js fog2023 ../FogDay2023/data/build/case.json --mc 30 --no-calibrate --out /tmp/fog-v2"
   },
   "dependencies": {
     "docx": "^9.8.1"

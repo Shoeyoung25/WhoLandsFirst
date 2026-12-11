@@ -4,7 +4,7 @@ A flight-by-flight replay of a real San Francisco ground delay program under thr
 
 **Read the report:** [PDF](report/Who%20Lands%20First%20-%20SFO%20GDP%20slot%20study.pdf) · [Word](report/Who%20Lands%20First%20-%20SFO%20GDP%20slot%20study.docx) (16 pages) · How it was built: [PDF](report/How%20This%20Was%20Built%20-%20process%20record.pdf) · [Word](report/How%20This%20Was%20Built%20-%20process%20record.docx)
 
-> **Update from study 2.** Rerun on engine v2 against today's real practice (ration by schedule plus airline slot swaps and compression), the weighted rule saves about 106 passenger-hours (0.6%), not 580, and wins on 83% of 30 simulated days. Airline swaps already capture most of the gain on a short program. See [`../02-sfo-storm-2024/`](../02-sfo-storm-2024/).
+> **Update from study 2.** Rerun on engine v2 against today's real practice (ration by schedule plus airline slot swaps and compression), the weighted rule saves about 106 passenger-hours (0.6%), not 580, and wins on 83% of 30 simulated days. Airline swaps already capture most of the gain on a short program. See [`../StormDay2024/`](../StormDay2024/).
 
 ## Result (v1, against pure ration by schedule)
 

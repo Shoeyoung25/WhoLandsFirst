@@ -85,11 +85,11 @@ The analysis workspace could not reach the BTS website, so the BTS files were fe
 
 ```bash
 npm install && pip install -r requirements.txt      # from the repository root
-cd studies/02-sfo-storm-2024
+cd studies/StormDay2024
 node sim/tools/test_mechanics.js                    # 12 checks
 
 # Fog day on engine v2 (data in the repository)
-node sim/run_study.js fog2023 ../01-sfo-fog-2023/data/build/case.json --mc 30 --no-calibrate --out /tmp/fog-v2
+node sim/run_study.js fog2023 ../FogDay2023/data/build/case.json --mc 30 --no-calibrate --out /tmp/fog-v2
 
 # Storm day: filter the Nov 2024 on-time file to data/raw/sfo_ontime_20241120_22.csv
 # (the rule is onTime() in sim/tools/browser_extract.js), then
