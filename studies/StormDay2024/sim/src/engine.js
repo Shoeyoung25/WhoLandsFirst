@@ -13,7 +13,7 @@
        flights are re-used, as the FAA's adaptive compression does.
      * Cancellations are announced ahead of departure, not known from
        the start; until then the flight holds its slot.
-     * Today's practice includes airline substitution: each airline may
+     * Current practice includes airline substitution: each airline may
        reorder its own flights inside its own slots (CDM slot swaps).
      * EDCT compliance window: wheels-off anywhere in EDCT -5/+5 min.
      * Realised runway rates vary around the planned rate (15-minute
@@ -272,7 +272,7 @@
   const ALLOCATORS = {
     rbs(flights, free) { return rbs(flights, free); },
 
-    /* Today's practice: FAA hands out slots by schedule; each airline then
+    /* Current practice: FAA hands out slots by schedule; each airline then
        reorders its own flights inside the set of slots it was given, to cut
        its own cost (slot substitution). Slots an airline cannot use go back
        to the pool and are compressed by schedule order. */
@@ -313,7 +313,7 @@
     },
 
     /* Weighted with a fairness cap: no flight lands more than capMin after
-       the slot today's practice would have given it. A flight whose cap
+       the slot current practice would have given it. A flight whose cap
        deadline is reached takes the slot before any higher scorer. */
     wcap(flights, free, P, ctx) {
       const ref = ALLOCATORS.today(flights, free, P, ctx), cap = P.weighted.fairnessCapMin;

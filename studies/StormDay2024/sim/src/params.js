@@ -38,7 +38,7 @@
       weights: { special: 3.0, connections: 1.0, downstream: 1.0, passengers: 0.6, schedule: 0.3 },
       tightnessTauMin: 60,
       agingHorizonMin: 120,
-      fairnessCapMin: 60,             // wcap scheme: never more than 60 min past today's slot
+      fairnessCapMin: 60,             // wcap scheme: never more than 60 min past current-practice slot
     },
     today: { substitution: true },
     airline: { cancelLeadMin: 120 },  // [E] cancellations become known about 2 h before departure

@@ -32,7 +32,7 @@ time_ct	kind	event
 23:02	build	Added counterfactual runs (no weather; weather without a ground delay program) and a 9-case sensitivity grid
 23:04	build	Built the interactive page: canvas map (US outline projected offline), live status, scoreboard, 15-min landing chart, weight sliders and presets, flight table with per-flight story, event log, rules rendered from the parameter file
 23:05	check	Headless browser screenshots at laptop, phone and dark mode; fixed text encoding, map framing, phone overlays and the weather readout
-23:06	deliver	Published the simulation as an artifact and sent Shu the first results
+23:06	deliver	Published the interactive simulation and sent Shu the first results
 23:08	report	Made 7 report figures (matplotlib, palette checked with the colourblind validator) and rendered the three model equations
 23:10	report	Wrote and built the Word report (16 pages): rendered every page to check layout; swapped native Word equations for rendered images after they failed to display in the check, fixed list numbering and a legend overlap
 23:12	deliver	Sent the Word report to Shu

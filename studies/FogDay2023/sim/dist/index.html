@@ -1,13 +1,13 @@
 <meta charset="utf-8">
 <title>SFO fog day simulator</title>
-<meta name="description" content="An interactive simulation of a real morning fog ground delay program at San Francisco airport on 26 September 2023, replaying 777 flights. Compare today's first-scheduled slot rule with a weighted passenger-priority scheme and a cost-optimal benchmark, adjust the weights, and watch held planes, circling planes and landings on an aeronautical-chart style map with live charts and a flight table. Also called an air traffic flow management or slot allocation simulator.">
+<meta name="description" content="An interactive simulation of a real morning fog ground delay program at San Francisco airport on 26 September 2023, replaying 777 flights. Compare the FAA's schedule order with a weighted passenger-priority scheme and a cost-optimal benchmark, adjust the weights, and watch held planes, circling planes and landings on an aeronautical-chart style map with live charts and a flight table. Also called an air traffic flow management or slot allocation simulator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: an ops tool a traffic manager or analyst would trust
    IDEA an aeronautical sectional chart: paper ground, chart blue, chart magenta for control
    PICTURE the live map of every inbound flight, held at origin, airborne, circling, landing
-   COLOUR chart paper, ink, magenta for the weighted scheme, chart blue for optimal, slate for today's rule
+   COLOUR chart paper, ink, magenta for the weighted scheme, chart blue for optimal, slate for schedule order
    TYPE IBM Plex Sans for text, Plex Mono for times and flight numbers
    LAYOUT laptop: map left, scoreboard right, chart and weights below, table last; phone: stacked */
 :root{color-scheme:light dark;
@@ -87,14 +87,14 @@ details summary{cursor:pointer;font-weight:600}
   <div>
     <div class="mono" style="color:var(--muted);font-size:13px">KSFO · Tuesday 26 September 2023 · marine stratus ground delay program</div>
     <h1 id="headline">Who should land first when fog closes SFO's second runway?</h1>
-    <p class="lede" id="lede">777 real flights from the US on-time database. The FAA held SFO arrivals to 36 an hour from 08:30 until it cancelled the program at 11:13. Replay the day under today's first-scheduled rule, Shu's weighted priority, and the mathematically cheapest allocation.</p>
+    <p class="lede" id="lede">777 real flights from the US on-time database. The FAA held SFO arrivals to 36 an hour from 08:30 until it cancelled the program at 11:13. Replay the day under the FAA's schedule order, Shu's weighted priority, and the mathematically cheapest allocation.</p>
   </div>
   <div class="heads" id="heads"></div>
 </div></header>
 
 <div class="band bar"><div class="wrap">
   <div class="seg" role="group" aria-label="Allocation scheme" id="schemeSeg">
-    <button data-s="rbs" aria-pressed="false"><span class="sw" style="background:var(--rbs)"></span>Today's rule</button>
+    <button data-s="rbs" aria-pressed="false"><span class="sw" style="background:var(--rbs)"></span>Schedule order</button>
     <button data-s="weighted" aria-pressed="true"><span class="sw" style="background:var(--w)"></span>Shu's weighted</button>
     <button data-s="optimal" aria-pressed="false"><span class="sw" style="background:var(--opt)"></span>Cost-optimal</button>
   </div>
@@ -806,7 +806,7 @@ const $ = id => document.getElementById(id);
 const fmt = n => Math.round(n).toLocaleString("en-US");
 const hhmm = m => { m = Math.round(m); const h = Math.floor(m / 60), mm = ((m % 60) + 60) % 60; return String(h % 24).padStart(2, "0") + ":" + String(mm).padStart(2, "0"); };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const NAMES = { rbs: "Today's rule", weighted: "Shu's weighted", optimal: "Cost-optimal" };
+const NAMES = { rbs: "Schedule order", weighted: "Shu's weighted", optimal: "Cost-optimal" };
 const probe = document.createElement("span"); probe.style.display = "none"; document.body.appendChild(probe);
 const css = v => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };
 let CASE = null, RES = {}, scheme = "weighted", T = 300, playing = false, special = new Set(), selFlight = null;
@@ -840,7 +840,7 @@ function heads() {
   const ph = (a.paxMin - b.paxMin) / 60, mc = a.misconnectPax - b.misconnectPax, dc = a.cost.total - b.cost.total;
   const sign = x => x >= 0 ? "" : "+";
   $("heads").innerHTML = [
-    [(ph >= 0 ? "" : "+") + fmt(Math.abs(ph)), ph >= 0 ? "passenger-hours saved vs today's rule" : "passenger-hours lost vs today's rule"],
+    [(ph >= 0 ? "" : "+") + fmt(Math.abs(ph)), ph >= 0 ? "passenger-hours saved vs schedule order" : "passenger-hours lost vs schedule order"],
     [(mc >= 0 ? "" : "+") + fmt(Math.abs(mc)), mc >= 0 ? "fewer missed connections" : "more missed connections"],
     [(dc >= 0 ? "$" : "+$") + fmt(Math.abs(dc / 1000)) + "k", dc >= 0 ? "lower total cost of delay" : "higher total cost of delay"],
   ].map(([v, l]) => `<div class="head"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
@@ -1035,12 +1035,12 @@ function rules() {
   $("rules").innerHTML = `
 <div><h3>Weather and runways</h3>Side-by-side landings on 28L/28R need a ceiling of ${fmt(c.pairedApproachCeilingFt)} ft or more: ${c.aarPaired}/h. Below that, one stream: ${c.aarSingleStream}/h. A break counts only if the next hourly report is also clear, then ${c.clearTransitionLagMin} min to reconfigure. Departures ${c.adr}/h.</div>
 <div><h3>Ground delay program</h3>Issued ${hhmm(g.issueAt)}, arrivals ${hhmm(g.start)} to ${hhmm(g.end)} at ${g.programRate}/h. Exempt: airborne, departing within ${g.exemptDepartingWithinMin} min of issue, beyond ${fmt(g.scopeNm)} nm (except ${g.includeAirports.join(", ")}). Exempt flights and ${P.background.arrivalsPerHour[9]}/h calibrated background traffic take slots first. Cancelled ${hhmm(g.cancelAt)}; held flights push ${g.releaseResponseMin} min later.</div>
-<div><h3>Today's rule</h3>Ration by schedule: held flights in order of original scheduled arrival, each taking the earliest free slot it can reach.</div>
+<div><h3>Schedule order</h3>Ration by schedule: held flights in order of original scheduled arrival, each taking the earliest free slot it can reach.</div>
 <div><h3>Shu's weighted rule</h3>Each slot, in time order, goes to the eligible flight with the highest score: special, connections at risk (connecting passengers weighted by how tight their connection is), later legs of the same plane, passengers on board, and time waited. Features are scaled 0 to 1 across held flights.</div>
 <div><h3>Cost-optimal benchmark</h3>Exact minimum-cost assignment of flights to slots (Hungarian algorithm) using passenger time at $${v.paxValuePerHour}/h, airline gate cost, misconnect cost and downstream delay.</div>
 <div><h3>Passengers</h3>Seats and load factor per route from BTS T-100, September 2023. Connecting share ${Math.round(k.share.UA * 100)}% on United, ${Math.round(k.share._default * 100)} to ${Math.round(k.share.AS * 100)}% on others (estimate). A connection is missed if under ${k.misconnectBelowMin} min remain; the passenger takes the next same-airline flight, or ${k.reaccomDefaultMin} min if none.</div>
 <div><h3>Physics</h3>Minute-by-minute replay: gate hold, taxi, en-route time from each flight's own or route air time, runway queues as token buckets, turn times ${P.minTurn.regional}/${P.minTurn.narrowbody}/${P.minTurn.widebody} min (regional/narrow/wide), later legs of every aircraft.</div>
-<div><h3>Check against reality</h3>Today's rule in the model gives held flights an average departure delay of about 27 min; the real flights averaged 28. Mean arrival delay 07:00 to 13:00: model 7.2, real 7.1 min.</div>`;
+<div><h3>Check against reality</h3>Schedule order in the model gives held flights an average departure delay of about 27 min; the real flights averaged 28. Mean arrival delay 07:00 to 13:00: model 7.2, real 7.1 min.</div>`;
 }
 
 function refresh() { heads(); kpi(); table(); story(); chart(); draw(); }
