@@ -1,0 +1,5 @@
+# Python tools: case builders, figures, equations
+matplotlib>=3.8
+numpy>=1.26
+pillow>=10
+airportsdata>=20240101

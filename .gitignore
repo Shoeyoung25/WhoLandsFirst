@@ -1,4 +1,10 @@
 node_modules/
 __pycache__/
-.DS_Store
 *.pyc
+.DS_Store
+# large raw downloads (BTS zips, DB1B extracts) are not kept in the repository
+*.zip
+studies/*/data/raw/*_full.csv
+# local outputs
+studies/*/data/build/results_full.json
+studies/*/data/build/case.json.bak
