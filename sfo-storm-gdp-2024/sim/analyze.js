@@ -6,6 +6,10 @@ const [, , SID = 'storm2024', CASEP = 'data/build/case.json', OUTP = 'data/build
 const C = JSON.parse(fs.readFileSync(CASEP, 'utf8'));
 const S0 = SCENARIOS[SID];
 if (C.weather && C.weather.length && !S0.weather.obs.length) S0.weather.obs = C.weather;
+// calibrated realised rates and background traffic (sim/calibrate.js), when present
+const CALP = require('path').join(require('path').dirname(OUTP), 'calibration.json');
+let CAL = null;
+if (fs.existsSync(CALP)) { CAL = JSON.parse(fs.readFileSync(CALP, 'utf8')); if (CAL.scenario === SID) { S0.capacity = CAL.capacity; S0.background = CAL.background; } else CAL = null; }
 const clone = o => JSON.parse(JSON.stringify(o));
 const SCHEMES = ['rbs', 'today', 'weighted', 'wcap', 'optimal'];
 const N = +NMC;
@@ -123,6 +127,7 @@ for (const [name, mp, ms] of SENS) {
 out.counts = { legs: C.flights.length, core: C.flights.filter(f => f.core).length, hubArr: C.flights.filter(f => f.core && f.dst === hub).length,
   hubDep: C.flights.filter(f => f.core && f.org === hub).length, conns: base.today.ctx.conns.length, connPax: base.today.ctx.conns.reduce((a, c) => a + c.n, 0),
   paxCore: base.today.ctx.F.filter(f => f.core && !f.cxl).reduce((a, f) => a + f.pax, 0) };
+if (CAL) out.calibrated = { capacity: CAL.capacity, background: CAL.background, fit: CAL.fit };
 out.runtimeMs = Date.now() - t0;
 fs.writeFileSync(OUTP, JSON.stringify(out, null, 1));
 

@@ -37,6 +37,7 @@ EPOCH = datetime(Y, M, D, 0, 0, tzinfo=TZ)
 ARR_WIN = (0, 26 * 60)        # core: SFO arrivals scheduled 00:00 to 02:00 next day
 DEP_WIN = (5 * 60, 24 * 60)   # core: SFO departures scheduled 05:00 to 24:00
 AP = airportsdata.load("IATA")
+LF_FALLBACK = 0.835
 
 STATE = {"Alabama": "AL", "Alaska": "AK", "Arizona": "AZ", "Arkansas": "AR", "California": "CA", "Colorado": "CO", "Connecticut": "CT",
          "Delaware": "DE", "District of Columbia": "DC", "Florida": "FL", "Georgia": "GA", "Hawaii": "HI", "Idaho": "ID", "Illinois": "IL",
@@ -102,24 +103,27 @@ def load_t100():
 
 
 def load_od():
-    """Share of each origin's SFO-bound passengers that continue to each destination."""
-    p = f"{RAW}/db1b_q4_2024_sfo_connect.csv"
-    if not os.path.exists(p):
+    """Ticket-based connection shares (DB1B Market, 10% sample, Q4 2024):
+    od[family][org][dst] = share of a family's org->SFO passengers who change
+    planes at SFO for dst. Ticketing carriers are mapped to the same families
+    as the engine (regional partners fly under their mainline brand)."""
+    p, p2 = f"{RAW}/db1b_q4_2024_sfo_connect.csv", f"{RAW}/db1b_q4_2024_sfo_inbound.csv"
+    if not (os.path.exists(p) and os.path.exists(p2)):
         return None
-    conn, total_in = {}, {}
+    fam = lambda c: {"OO": "UA", "QX": "AS", "YX": "UA", "MQ": "AA", "9E": "DL"}.get(c, c)
+    conn, tot = {}, {}
     for row in csv.DictReader(open(p)):
-        o, d, n = row["org"], row["dst"], float(row["passengers"])
-        conn.setdefault(o, {})[d] = conn.get(o, {}).get(d, 0) + n
-    p2 = f"{RAW}/db1b_q4_2024_sfo_inbound.csv"   # all passengers on org -> SFO segments, for the denominator
-    if os.path.exists(p2):
-        for row in csv.DictReader(open(p2)):
-            total_in[row["org"]] = total_in.get(row["org"], 0) + float(row["passengers"])
+        f, o, d, n = fam(row["carrier"]), row["org"], row["dst"], float(row["passengers"])
+        conn.setdefault(f, {}).setdefault(o, {})[d] = conn.get(f, {}).get(o, {}).get(d, 0) + n
+    for row in csv.DictReader(open(p2)):
+        k = (fam(row["carrier"]), row["org"])
+        tot[k] = tot.get(k, 0) + float(row["passengers"])
     od = {}
-    for o, dd in conn.items():
-        tot = total_in.get(o)
-        if not tot:
-            continue
-        od[o] = {d: round(n / tot, 5) for d, n in dd.items()}
+    for f, oo in conn.items():
+        for o, dd in oo.items():
+            t = tot.get((f, o))
+            if t and t >= 50:          # need a usable sample on the inbound segment
+                od.setdefault(f, {})[o] = {d: round(n / t, 5) for d, n in dd.items() if n > 0}
     return od
 
 
@@ -177,6 +181,8 @@ def main():
             s = t100.get((f["op"], org, dst)) or t100.get((f["mkt"], org, dst))
             if s:
                 f["seats"], f["lf"], f["seat_src"] = s[0], s[1], "T-100"
+            else:
+                f["lf"] = LF_FALLBACK   # [H] IATA: US domestic load factor Nov 2024 83.5%
             f["core"] = (dst == HUB and ARR_WIN[0] <= s_arr <= ARR_WIN[1]) or (org == HUB and DEP_WIN[0] <= s_dep <= DEP_WIN[1])
             flights.append(f)
 

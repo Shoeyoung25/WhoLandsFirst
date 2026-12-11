@@ -159,12 +159,13 @@
       const cands = (outByFam.get(a.fam) || []).filter(b => b.dst !== a.org && b.s_dep - a.s_arr >= K.mctSellMin && b.s_dep - a.s_arr <= K.maxConnectMin);
       if (!cands.length) continue;
       const w = b => b.seats * Math.exp(-(b.s_dep - a.s_arr - K.mctSellMin) / K.layoverDecayMin);
-      if (od && od[a.org]) {
-        // ticket-based: od[org][dst] = share of org->hub passengers continuing to dst
+      const odo = od && od[a.fam] && od[a.fam][a.org];
+      if (odo) {
+        // ticket-based (DB1B): share of this airline's org->hub passengers continuing to dst
         const byDst = new Map();
         for (const b of cands) (byDst.get(b.dst) || byDst.set(b.dst, []).get(b.dst)).push(b);
         for (const [dst, bs] of byDst) {
-          const share = od[a.org][dst] || 0; if (!share) continue;
+          const share = odo[dst] || 0; if (!share) continue;
           const n = a.pax * share * (K.odScale || 1), tot = bs.reduce((s, b) => s + w(b), 0);
           for (const b of bs) { const m = n * w(b) / tot; if (m > 0.05) bundles.push({ from: a.id, to: b.id, n: m, schedSlack: b.s_dep - a.s_arr - K.misconnectBelowMin }); }
         }
