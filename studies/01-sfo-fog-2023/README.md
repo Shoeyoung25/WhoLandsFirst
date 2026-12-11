@@ -1,8 +1,12 @@
-# SFO fog day, 26 September 2023
+# Study 1: SFO fog day, 26 September 2023
 
-A flight-by-flight replay of a real San Francisco ground delay program under three slot allocation rules: today's ration by schedule, Shu's weighted priority, and an exact cost-optimal benchmark.
+A flight-by-flight replay of a real San Francisco ground delay program under three slot allocation rules: ration by schedule, Shu's weighted priority, and an exact cost-optimal benchmark. This is the first study, on simulator v1.
 
-## Result
+**Read the report:** [PDF](report/Who%20Lands%20First%20-%20SFO%20GDP%20slot%20study.pdf) · [Word](report/Who%20Lands%20First%20-%20SFO%20GDP%20slot%20study.docx) (16 pages) · How it was built: [PDF](report/How%20This%20Was%20Built%20-%20process%20record.pdf) · [Word](report/How%20This%20Was%20Built%20-%20process%20record.docx)
+
+> **Update from study 2.** Rerun on engine v2 against today's real practice (ration by schedule plus airline slot swaps and compression), the weighted rule saves about 106 passenger-hours (0.6%), not 580, and wins on 83% of 30 simulated days. Airline swaps already capture most of the gain on a short program. See [`../02-sfo-storm-2024/`](../02-sfo-storm-2024/).
+
+## Result (v1, against pure ration by schedule)
 
 On the real day, the weighted rule cut the delay caused by the fog by about a quarter, at the cost of fairness to small regional flights. These are model outputs, calibrated to the real day:
 
@@ -34,6 +38,7 @@ On the real day, the weighted rule cut the delay caused by the fog by about a qu
 | `sim/src/page.html` | Interactive page template |
 | `sim/dist/` | Built interactive page (`index.html`) and its data (`case.json`) |
 | `sim/analyze.js` | Runs all scenarios and sensitivity cases, writes `data/build/results.json` |
+| `sim/calib.js`, `sim/test_real.js` | Calibration of background traffic and taxi times; quick check of the three rules on the real case |
 | `scripts/build_case.py` | Builds `data/build/case.json` from the raw BTS files |
 | `scripts/figures.py`, `equations.py`, `process_figs.py` | Report and process figures |
 | `data/raw/` | BTS On-Time Marketing Carrier extract (SFO plus every leg of the 383 aircraft touching SFO, 25 to 27 Sep 2023) and BTS T-100 Segment routes (Sep 2023) |

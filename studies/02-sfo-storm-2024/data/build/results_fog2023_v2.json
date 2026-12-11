@@ -1,0 +1,5243 @@
+{
+ "generated": "2026-12-11T18:32:03.104Z",
+ "scenario": "fog2023",
+ "nMonteCarlo": 30,
+ "schemes": {
+  "rbs": {
+   "paxH": 17262.12779637078,
+   "paxHLocal": 6630.88616366908,
+   "paxHConnect": 4813.126421208649,
+   "paxHDownstream": 4004.615211493084,
+   "paxHCancelled": 1813.5,
+   "misconnect": 418.61636222414506,
+   "stranded": 205.48448151897892,
+   "rebooked": 306.1318807051658,
+   "diverted": 0,
+   "gateHoldH": 10.466666666666667,
+   "airHoldH": 3.6166666666666667,
+   "cost": {
+    "passengerTime": 1044358.7316804322,
+    "airlineGround": 22828,
+    "airlineAirborne": 17363,
+    "misconnect": 20930.818111207253,
+    "diversion": 0,
+    "overnight": 30822.672227846837,
+    "total": 1136303.2220194866
+   },
+   "controlled": 45,
+   "gdpAvg": 8.618518518516224,
+   "gdpP90": 19.833333333331097,
+   "gdpMax": 32.66666666666481,
+   "byCarrier": {
+    "UA": {
+     "paxMin": 534370.1452511341,
+     "misconnectPax": 400.61978070467677,
+     "flights": 247,
+     "gdpDelay": 194.66666666661263,
+     "controlled": 23
+    },
+    "AA": {
+     "paxMin": 28434.797108170023,
+     "misconnectPax": 0,
+     "flights": 40,
+     "gdpDelay": 6.833333333326436,
+     "controlled": 2
+    },
+    "DL": {
+     "paxMin": 25094.632372065134,
+     "misconnectPax": 0,
+     "flights": 51,
+     "gdpDelay": 26.16666666665924,
+     "controlled": 3
+    },
+    "AS": {
+     "paxMin": 186041.8552644908,
+     "misconnectPax": 14.915729616280537,
+     "flights": 85,
+     "gdpDelay": 92.49999999997863,
+     "controlled": 10
+    },
+    "WN": {
+     "paxMin": 48717.46895402818,
+     "misconnectPax": 0,
+     "flights": 34,
+     "gdpDelay": 64.49999999999011,
+     "controlled": 5
+    },
+    "F9": {
+     "paxMin": 42365.5,
+     "misconnectPax": 0,
+     "flights": 16,
+     "gdpDelay": 0,
+     "controlled": 1
+    },
+    "HA": {
+     "paxMin": 15210,
+     "misconnectPax": 0,
+     "flights": 1,
+     "gdpDelay": 0,
+     "controlled": 0
+    },
+    "B6": {
+     "paxMin": 46683.26883236045,
+     "misconnectPax": 3.080851903187735,
+     "flights": 18,
+     "gdpDelay": 3.166666666662991,
+     "controlled": 1
+    }
+   },
+   "landingsByHour": {
+    "6": 8,
+    "7": 24,
+    "8": 20,
+    "9": 35,
+    "10": 31,
+    "11": 27,
+    "12": 30,
+    "13": 18,
+    "14": 17,
+    "15": 33,
+    "16": 6,
+    "17": 17,
+    "18": 6,
+    "19": 11,
+    "20": 14,
+    "21": 28,
+    "22": 7,
+    "23": 6,
+    "24": 1,
+    "25": 1
+   }
+  },
+  "today": {
+   "paxH": 16986.03160354248,
+   "paxHLocal": 6430.131532624672,
+   "paxHConnect": 4798.401526091441,
+   "paxHDownstream": 3943.998544826418,
+   "paxHCancelled": 1813.5,
+   "misconnect": 423.10487272656866,
+   "stranded": 205.48448151897892,
+   "rebooked": 310.62039120758953,
+   "diverted": 0,
+   "gateHoldH": 10.5,
+   "airHoldH": 3.65,
+   "cost": {
+    "passengerTime": 1027654.91201432,
+    "airlineGround": 21114,
+    "airlineAirborne": 17703,
+    "misconnect": 21155.243636328432,
+    "diversion": 0,
+    "overnight": 30822.672227846837,
+    "total": 1118449.8278784954
+   },
+   "controlled": 45,
+   "gdpAvg": 7.151851851849556,
+   "gdpP90": 18.4999999999975,
+   "gdpMax": 33.16666666666413,
+   "byCarrier": {
+    "UA": {
+     "paxMin": 517590.24507598084,
+     "misconnectPax": 401.08373142775577,
+     "flights": 247,
+     "gdpDelay": 133.66666666661263,
+     "controlled": 23
+    },
+    "AA": {
+     "paxMin": 28434.797108170023,
+     "misconnectPax": 0,
+     "flights": 40,
+     "gdpDelay": 6.833333333326436,
+     "controlled": 2
+    },
+    "DL": {
+     "paxMin": 25632.840684560375,
+     "misconnectPax": 2.787507738049884,
+     "flights": 51,
+     "gdpDelay": 27.833333333325868,
+     "controlled": 3
+    },
+    "AS": {
+     "paxMin": 185713.97555745175,
+     "misconnectPax": 16.152781657575282,
+     "flights": 85,
+     "gdpDelay": 95.83333333331188,
+     "controlled": 10
+    },
+    "WN": {
+     "paxMin": 48721.26895402817,
+     "misconnectPax": 0,
+     "flights": 34,
+     "gdpDelay": 54.49999999999022,
+     "controlled": 5
+    },
+    "F9": {
+     "paxMin": 42365.5,
+     "misconnectPax": 0,
+     "flights": 16,
+     "gdpDelay": 0,
+     "controlled": 1
+    },
+    "HA": {
+     "paxMin": 15210,
+     "misconnectPax": 0,
+     "flights": 1,
+     "gdpDelay": 0,
+     "controlled": 0
+    },
+    "B6": {
+     "paxMin": 46683.26883236045,
+     "misconnectPax": 3.080851903187735,
+     "flights": 18,
+     "gdpDelay": 3.166666666662991,
+     "controlled": 1
+    }
+   },
+   "landingsByHour": {
+    "6": 8,
+    "7": 24,
+    "8": 20,
+    "9": 35,
+    "10": 31,
+    "11": 27,
+    "12": 30,
+    "13": 18,
+    "14": 17,
+    "15": 33,
+    "16": 6,
+    "17": 17,
+    "18": 6,
+    "19": 11,
+    "20": 14,
+    "21": 28,
+    "22": 7,
+    "23": 6,
+    "24": 1,
+    "25": 1
+   }
+  },
+  "weighted": {
+   "paxH": 16865.597353344892,
+   "paxHLocal": 6358.180104173245,
+   "paxHConnect": 4857.985371011904,
+   "paxHDownstream": 3835.9318781597512,
+   "paxHCancelled": 1813.5,
+   "misconnect": 430.05697532318567,
+   "stranded": 205.48448151897892,
+   "rebooked": 317.5724938042066,
+   "diverted": 0,
+   "gateHoldH": 10.433333333333334,
+   "airHoldH": 3.683333333333333,
+   "cost": {
+    "passengerTime": 1020368.639877366,
+    "airlineGround": 19646,
+    "airlineAirborne": 17737,
+    "misconnect": 21502.848766159284,
+    "diversion": 0,
+    "overnight": 30822.672227846837,
+    "total": 1110077.160871372
+   },
+   "controlled": 45,
+   "gdpAvg": 6.929629629627334,
+   "gdpP90": 17.66666666666447,
+   "gdpMax": 34.833333333330756,
+   "byCarrier": {
+    "UA": {
+     "paxMin": 522653.2305034468,
+     "misconnectPax": 410.15876781893064,
+     "flights": 247,
+     "gdpDelay": 151.99999999994554,
+     "controlled": 23
+    },
+    "AA": {
+     "paxMin": 28561.277108170023,
+     "misconnectPax": 0,
+     "flights": 40,
+     "gdpDelay": 6.833333333326436,
+     "controlled": 2
+    },
+    "DL": {
+     "paxMin": 22025.632372065134,
+     "misconnectPax": 0,
+     "flights": 51,
+     "gdpDelay": 22.833333333326436,
+     "controlled": 3
+    },
+    "AS": {
+     "paxMin": 193413.66343062258,
+     "misconnectPax": 16.81735560106723,
+     "flights": 85,
+     "gdpDelay": 89.166666666644,
+     "controlled": 10
+    },
+    "WN": {
+     "paxMin": 32213.268954028175,
+     "misconnectPax": 0,
+     "flights": 34,
+     "gdpDelay": 37.83333333332462,
+     "controlled": 5
+    },
+    "F9": {
+     "paxMin": 42365.5,
+     "misconnectPax": 0,
+     "flights": 16,
+     "gdpDelay": 0,
+     "controlled": 1
+    },
+    "HA": {
+     "paxMin": 15210,
+     "misconnectPax": 0,
+     "flights": 1,
+     "gdpDelay": 0,
+     "controlled": 0
+    },
+    "B6": {
+     "paxMin": 46683.26883236045,
+     "misconnectPax": 3.080851903187735,
+     "flights": 18,
+     "gdpDelay": 3.166666666662991,
+     "controlled": 1
+    }
+   },
+   "landingsByHour": {
+    "6": 8,
+    "7": 24,
+    "8": 20,
+    "9": 35,
+    "10": 31,
+    "11": 27,
+    "12": 30,
+    "13": 17,
+    "14": 18,
+    "15": 33,
+    "16": 6,
+    "17": 17,
+    "18": 6,
+    "19": 11,
+    "20": 14,
+    "21": 28,
+    "22": 7,
+    "23": 6,
+    "24": 1,
+    "25": 1
+   }
+  },
+  "wcap": {
+   "paxH": 16865.597353344892,
+   "paxHLocal": 6358.180104173245,
+   "paxHConnect": 4857.985371011904,
+   "paxHDownstream": 3835.9318781597512,
+   "paxHCancelled": 1813.5,
+   "misconnect": 430.05697532318567,
+   "stranded": 205.48448151897892,
+   "rebooked": 317.5724938042066,
+   "diverted": 0,
+   "gateHoldH": 10.433333333333334,
+   "airHoldH": 3.683333333333333,
+   "cost": {
+    "passengerTime": 1020368.639877366,
+    "airlineGround": 19646,
+    "airlineAirborne": 17737,
+    "misconnect": 21502.848766159284,
+    "diversion": 0,
+    "overnight": 30822.672227846837,
+    "total": 1110077.160871372
+   },
+   "controlled": 45,
+   "gdpAvg": 6.929629629627334,
+   "gdpP90": 17.66666666666447,
+   "gdpMax": 34.833333333330756,
+   "byCarrier": {
+    "UA": {
+     "paxMin": 522653.2305034468,
+     "misconnectPax": 410.15876781893064,
+     "flights": 247,
+     "gdpDelay": 151.99999999994554,
+     "controlled": 23
+    },
+    "AA": {
+     "paxMin": 28561.277108170023,
+     "misconnectPax": 0,
+     "flights": 40,
+     "gdpDelay": 6.833333333326436,
+     "controlled": 2
+    },
+    "DL": {
+     "paxMin": 22025.632372065134,
+     "misconnectPax": 0,
+     "flights": 51,
+     "gdpDelay": 22.833333333326436,
+     "controlled": 3
+    },
+    "AS": {
+     "paxMin": 193413.66343062258,
+     "misconnectPax": 16.81735560106723,
+     "flights": 85,
+     "gdpDelay": 89.166666666644,
+     "controlled": 10
+    },
+    "WN": {
+     "paxMin": 32213.268954028175,
+     "misconnectPax": 0,
+     "flights": 34,
+     "gdpDelay": 37.83333333332462,
+     "controlled": 5
+    },
+    "F9": {
+     "paxMin": 42365.5,
+     "misconnectPax": 0,
+     "flights": 16,
+     "gdpDelay": 0,
+     "controlled": 1
+    },
+    "HA": {
+     "paxMin": 15210,
+     "misconnectPax": 0,
+     "flights": 1,
+     "gdpDelay": 0,
+     "controlled": 0
+    },
+    "B6": {
+     "paxMin": 46683.26883236045,
+     "misconnectPax": 3.080851903187735,
+     "flights": 18,
+     "gdpDelay": 3.166666666662991,
+     "controlled": 1
+    }
+   },
+   "landingsByHour": {
+    "6": 8,
+    "7": 24,
+    "8": 20,
+    "9": 35,
+    "10": 31,
+    "11": 27,
+    "12": 30,
+    "13": 17,
+    "14": 18,
+    "15": 33,
+    "16": 6,
+    "17": 17,
+    "18": 6,
+    "19": 11,
+    "20": 14,
+    "21": 28,
+    "22": 7,
+    "23": 6,
+    "24": 1,
+    "25": 1
+   }
+  },
+  "optimal": {
+   "paxH": 16738.506944780635,
+   "paxHLocal": 6268.250681427054,
+   "paxHConnect": 4831.441051860527,
+   "paxHDownstream": 3825.3152114930845,
+   "paxHCancelled": 1813.5,
+   "misconnect": 428.71644285777955,
+   "stranded": 205.48448151897892,
+   "rebooked": 316.23196133880043,
+   "diverted": 0,
+   "gateHoldH": 10.466666666666667,
+   "airHoldH": 3.533333333333333,
+   "cost": {
+    "passengerTime": 1012679.6701592284,
+    "airlineGround": 20686,
+    "airlineAirborne": 17142,
+    "misconnect": 21435.822142888977,
+    "diversion": 0,
+    "overnight": 30822.672227846837,
+    "total": 1102766.1645299643
+   },
+   "controlled": 45,
+   "gdpAvg": 8.374074074071677,
+   "gdpP90": 21.83333333333121,
+   "gdpMax": 29.33333333333178,
+   "byCarrier": {
+    "UA": {
+     "paxMin": 523945.4706900096,
+     "misconnectPax": 408.22296804461905,
+     "flights": 247,
+     "gdpDelay": 191.9999999999401,
+     "controlled": 23
+    },
+    "AA": {
+     "paxMin": 28434.797108170023,
+     "misconnectPax": 0,
+     "flights": 40,
+     "gdpDelay": 6.833333333326436,
+     "controlled": 2
+    },
+    "DL": {
+     "paxMin": 23007.712372065136,
+     "misconnectPax": 0,
+     "flights": 51,
+     "gdpDelay": 31.16666666665958,
+     "controlled": 3
+    },
+    "AS": {
+     "paxMin": 187753.79873020598,
+     "misconnectPax": 17.412622909972796,
+     "flights": 85,
+     "gdpDelay": 109.16666666664491,
+     "controlled": 10
+    },
+    "WN": {
+     "paxMin": 28099.868954028174,
+     "misconnectPax": 0,
+     "flights": 34,
+     "gdpDelay": 34.49999999999147,
+     "controlled": 5
+    },
+    "F9": {
+     "paxMin": 42365.5,
+     "misconnectPax": 0,
+     "flights": 16,
+     "gdpDelay": 0,
+     "controlled": 1
+    },
+    "HA": {
+     "paxMin": 15210,
+     "misconnectPax": 0,
+     "flights": 1,
+     "gdpDelay": 0,
+     "controlled": 0
+    },
+    "B6": {
+     "paxMin": 46683.26883236045,
+     "misconnectPax": 3.080851903187735,
+     "flights": 18,
+     "gdpDelay": 3.166666666662991,
+     "controlled": 1
+    }
+   },
+   "landingsByHour": {
+    "6": 8,
+    "7": 24,
+    "8": 20,
+    "9": 35,
+    "10": 31,
+    "11": 27,
+    "12": 30,
+    "13": 18,
+    "14": 17,
+    "15": 33,
+    "16": 6,
+    "17": 17,
+    "18": 6,
+    "19": 11,
+    "20": 14,
+    "21": 28,
+    "22": 7,
+    "23": 6,
+    "24": 1,
+    "25": 1
+   }
+  }
+ },
+ "mc": {
+  "rbs": {
+   "paxH": {
+    "mean": 19493.3831718677,
+    "p5": 18524.043527405604,
+    "p95": 20486.84281198109
+   },
+   "misconnect": {
+    "mean": 439.06142292967513,
+    "p5": 418.18933884048624,
+    "p95": 459.4313749503299
+   },
+   "stranded": {
+    "mean": 208.19729712090546,
+    "p5": 205.48448151897892,
+    "p95": 217.56287412890347
+   },
+   "diverted": {
+    "mean": 0,
+    "p5": 0,
+    "p95": 0
+   },
+   "airHoldH": {
+    "mean": 5.172777777777777,
+    "p5": 3.4166666666666665,
+    "p95": 7.1
+   },
+   "gdpMax": {
+    "mean": 31.833333333331478,
+    "p5": 25.999999999997954,
+    "p95": 34.333333333331666
+   },
+   "cost": {
+    "mean": 1279112.5476126154,
+    "p5": 1209386.3581175748,
+    "p95": 1347738.592627359
+   },
+   "vsToday": {
+    "paxH": {
+     "mean": 375.8326346356708,
+     "p5": 115.37764063533905,
+     "p95": 650.5037259457895,
+     "shareBetter": 0
+    },
+    "misconnect": {
+     "mean": 1.7824416911858123,
+     "p5": -4.294658376114455,
+     "p95": 10.635009715236038,
+     "shareBetter": 0.36666666666666664
+    },
+    "stranded": {
+     "mean": 0,
+     "p5": 0,
+     "p95": 0,
+     "shareBetter": 0
+    },
+    "diverted": {
+     "mean": 0,
+     "p5": 0,
+     "p95": 0,
+     "shareBetter": 0
+    },
+    "airHoldH": {
+     "mean": -0.13111111111111126,
+     "p5": -1.1333333333333337,
+     "p95": 0.9166666666666661,
+     "shareBetter": 0.5333333333333333
+    },
+    "gdpMax": {
+     "mean": 3.4944444444446163,
+     "p5": -3.8333333333329165,
+     "p95": 13.5,
+     "shareBetter": 0.36666666666666664
+    },
+    "cost": {
+     "mean": 24462.19648001738,
+     "p5": 3185.882690260187,
+     "p95": 42940.108147153864,
+     "shareBetter": 0
+    }
+   }
+  },
+  "today": {
+   "paxH": {
+    "mean": 19117.55053723203,
+    "p5": 18295.115138335128,
+    "p95": 20118.39385666674
+   },
+   "misconnect": {
+    "mean": 437.2789812384892,
+    "p5": 420.0995968815064,
+    "p95": 454.0745331186343
+   },
+   "stranded": {
+    "mean": 208.19729712090546,
+    "p5": 205.48448151897892,
+    "p95": 217.56287412890347
+   },
+   "diverted": {
+    "mean": 0,
+    "p5": 0,
+    "p95": 0
+   },
+   "airHoldH": {
+    "mean": 5.30388888888889,
+    "p5": 3.7,
+    "p95": 7.016666666666667
+   },
+   "gdpMax": {
+    "mean": 28.33888888888686,
+    "p5": 19.166666666664355,
+    "p95": 34.499999999997954
+   },
+   "cost": {
+    "mean": 1254650.351132598,
+    "p5": 1195362.066756797,
+    "p95": 1320708.1396188082
+   },
+   "vsToday": {
+    "paxH": {
+     "mean": 0,
+     "p5": 0,
+     "p95": 0,
+     "shareBetter": 0
+    },
+    "misconnect": {
+     "mean": 0,
+     "p5": 0,
+     "p95": 0,
+     "shareBetter": 0
+    },
+    "stranded": {
+     "mean": 0,
+     "p5": 0,
+     "p95": 0,
+     "shareBetter": 0
+    },
+    "diverted": {
+     "mean": 0,
+     "p5": 0,
+     "p95": 0,
+     "shareBetter": 0
+    },
+    "airHoldH": {
+     "mean": 0,
+     "p5": 0,
+     "p95": 0,
+     "shareBetter": 0
+    },
+    "gdpMax": {
+     "mean": 0,
+     "p5": 0,
+     "p95": 0,
+     "shareBetter": 0
+    },
+    "cost": {
+     "mean": 0,
+     "p5": 0,
+     "p95": 0,
+     "shareBetter": 0
+    }
+   }
+  },
+  "weighted": {
+   "paxH": {
+    "mean": 19011.673674416506,
+    "p5": 18208.870563886238,
+    "p95": 20019.697786901514
+   },
+   "misconnect": {
+    "mean": 442.06731438838455,
+    "p5": 428.3039128678957,
+    "p95": 463.48631295909394
+   },
+   "stranded": {
+    "mean": 207.99446893694414,
+    "p5": 205.48448151897892,
+    "p95": 217.56287412890347
+   },
+   "diverted": {
+    "mean": 0,
+    "p5": 0,
+    "p95": 0
+   },
+   "airHoldH": {
+    "mean": 5.32111111111111,
+    "p5": 3.316666666666667,
+    "p95": 7.233333333333333
+   },
+   "gdpMax": {
+    "mean": 32.149999999997824,
+    "p5": 24.833333333330984,
+    "p95": 34.833333333330756
+   },
+   "cost": {
+    "mean": 1247503.8933621598,
+    "p5": 1187189.99940118,
+    "p95": 1316913.865391566
+   },
+   "vsToday": {
+    "paxH": {
+     "mean": -105.87686281551954,
+     "p5": -330.896885610131,
+     "p95": 83.36305282470494,
+     "shareBetter": 0.8333333333333334
+    },
+    "misconnect": {
+     "mean": 4.7883331498953945,
+     "p5": -2.565148638386461,
+     "p95": 15.974029124900824,
+     "shareBetter": 0.13333333333333333
+    },
+    "stranded": {
+     "mean": -0.20282818396128638,
+     "p5": -3.0424227594192814,
+     "p95": 0,
+     "shareBetter": 0.06666666666666667
+    },
+    "diverted": {
+     "mean": 0,
+     "p5": 0,
+     "p95": 0,
+     "shareBetter": 0
+    },
+    "airHoldH": {
+     "mean": 0.01722222222222222,
+     "p5": -0.4666666666666668,
+     "p95": 0.5666666666666664,
+     "shareBetter": 0.43333333333333335
+    },
+    "gdpMax": {
+     "mean": 3.811111111110961,
+     "p5": -1.9999999999998863,
+     "p95": 13.833333333332916,
+     "shareBetter": 0.3333333333333333
+    },
+    "cost": {
+     "mean": -7146.457770438368,
+     "p5": -21756.123178946786,
+     "p95": 5653.351552341133,
+     "shareBetter": 0.8333333333333334
+    }
+   }
+  },
+  "wcap": {
+   "paxH": {
+    "mean": 19011.648659760565,
+    "p5": 18208.870563886238,
+    "p95": 20019.697786901514
+   },
+   "misconnect": {
+    "mean": 442.15414769320756,
+    "p5": 428.3039128678957,
+    "p95": 463.48631295909394
+   },
+   "stranded": {
+    "mean": 207.99446893694414,
+    "p5": 205.48448151897892,
+    "p95": 217.56287412890347
+   },
+   "diverted": {
+    "mean": 0,
+    "p5": 0,
+    "p95": 0
+   },
+   "airHoldH": {
+    "mean": 5.319444444444444,
+    "p5": 3.316666666666667,
+    "p95": 7.233333333333333
+   },
+   "gdpMax": {
+    "mean": 31.922222222220046,
+    "p5": 23.166666666664355,
+    "p95": 34.833333333330756
+   },
+   "cost": {
+    "mean": 1247502.65497405,
+    "p5": 1187189.99940118,
+    "p95": 1316913.865391566
+   },
+   "vsToday": {
+    "paxH": {
+     "mean": -105.90187747145865,
+     "p5": -337.5373808399381,
+     "p95": 83.36305282470494,
+     "shareBetter": 0.8333333333333334
+    },
+    "misconnect": {
+     "mean": 4.875166454718363,
+     "p5": -2.565148638386461,
+     "p95": 15.974029124900824,
+     "shareBetter": 0.13333333333333333
+    },
+    "stranded": {
+     "mean": -0.20282818396128638,
+     "p5": -3.0424227594192814,
+     "p95": 0,
+     "shareBetter": 0.06666666666666667
+    },
+    "diverted": {
+     "mean": 0,
+     "p5": 0,
+     "p95": 0,
+     "shareBetter": 0
+    },
+    "airHoldH": {
+     "mean": 0.01555555555555556,
+     "p5": -0.4666666666666668,
+     "p95": 0.5666666666666664,
+     "shareBetter": 0.43333333333333335
+    },
+    "gdpMax": {
+     "mean": 3.5833333333331856,
+     "p5": -1.9999999999998863,
+     "p95": 13.833333333332916,
+     "shareBetter": 0.3333333333333333
+    },
+    "cost": {
+     "mean": -7147.696158548196,
+     "p5": -21756.123178946786,
+     "p95": 5653.351552341133,
+     "shareBetter": 0.8333333333333334
+    }
+   }
+  },
+  "optimal": {
+   "paxH": {
+    "mean": 18920.578162191032,
+    "p5": 18097.945706973194,
+    "p95": 19888.92530578608
+   },
+   "misconnect": {
+    "mean": 442.4655160166249,
+    "p5": 424.66276782185304,
+    "p95": 461.37116441224197
+   },
+   "stranded": {
+    "mean": 207.99446893694414,
+    "p5": 205.48448151897892,
+    "p95": 217.56287412890347
+   },
+   "diverted": {
+    "mean": 0,
+    "p5": 0,
+    "p95": 0
+   },
+   "airHoldH": {
+    "mean": 5.266666666666667,
+    "p5": 3.6333333333333333,
+    "p95": 7.75
+   },
+   "gdpMax": {
+    "mean": 30.17222222222026,
+    "p5": 24.9999999999975,
+    "p95": 34.499999999997954
+   },
+   "cost": {
+    "mean": 1242430.791620597,
+    "p5": 1181220.6930485046,
+    "p95": 1308225.1286659536
+   },
+   "vsToday": {
+    "paxH": {
+     "mean": -196.97237504099357,
+     "p5": -329.56493022997165,
+     "p95": -1.938857592016575,
+     "shareBetter": 0.9666666666666667
+    },
+    "misconnect": {
+     "mean": 5.1865347781356395,
+     "p5": -4.870081104997666,
+     "p95": 17.781098490473312,
+     "shareBetter": 0.2
+    },
+    "stranded": {
+     "mean": -0.20282818396128638,
+     "p5": -3.0424227594192814,
+     "p95": 0,
+     "shareBetter": 0.06666666666666667
+    },
+    "diverted": {
+     "mean": 0,
+     "p5": 0,
+     "p95": 0,
+     "shareBetter": 0
+    },
+    "airHoldH": {
+     "mean": -0.037222222222222205,
+     "p5": -0.75,
+     "p95": 0.5666666666666664,
+     "shareBetter": 0.4666666666666667
+    },
+    "gdpMax": {
+     "mean": 1.8333333333333977,
+     "p5": -6.833333333332689,
+     "p95": 10.333333333333712,
+     "shareBetter": 0.3333333333333333
+    },
+    "cost": {
+     "mean": -12219.559512000826,
+     "p5": -23274.590445483336,
+     "p95": -555.6061542378739,
+     "shareBetter": 0.9666666666666667
+    }
+   }
+  }
+ },
+ "counterfactual": {
+  "noProgram": {
+   "paxH": 16397.747499915647,
+   "paxHLocal": 6033.092039065274,
+   "paxHConnect": 4720.006916023951,
+   "paxHDownstream": 3831.148544826418,
+   "paxHCancelled": 1813.5,
+   "misconnect": 414.2723893227997,
+   "stranded": 205.48448151897892,
+   "rebooked": 301.78790780382053,
+   "diverted": 0,
+   "gateHoldH": 0,
+   "airHoldH": 10.8,
+   "cost": {
+    "passengerTime": 992063.7237448967,
+    "airlineGround": 0,
+    "airlineAirborne": 52048,
+    "misconnect": 20713.619466139986,
+    "diversion": 0,
+    "overnight": 30822.672227846837,
+    "total": 1095648.0154388836
+   },
+   "controlled": 0,
+   "gdpAvg": 0,
+   "gdpP90": null,
+   "gdpMax": 0,
+   "byCarrier": {
+    "UA": {
+     "paxMin": 511103.9774638237,
+     "misconnectPax": 396.2758078033314,
+     "flights": 247,
+     "gdpDelay": 0,
+     "controlled": 0
+    },
+    "AA": {
+     "paxMin": 28434.797108170023,
+     "misconnectPax": 0,
+     "flights": 40,
+     "gdpDelay": 0,
+     "controlled": 0
+    },
+    "DL": {
+     "paxMin": 22148.392372065136,
+     "misconnectPax": 0,
+     "flights": 51,
+     "gdpDelay": 0,
+     "controlled": 0
+    },
+    "AS": {
+     "paxMin": 180621.8952644908,
+     "misconnectPax": 14.915729616280537,
+     "flights": 85,
+     "gdpDelay": 0,
+     "controlled": 0
+    },
+    "WN": {
+     "paxMin": 28716.918954028173,
+     "misconnectPax": 0,
+     "flights": 34,
+     "gdpDelay": 0,
+     "controlled": 0
+    },
+    "F9": {
+     "paxMin": 42365.5,
+     "misconnectPax": 0,
+     "flights": 16,
+     "gdpDelay": 0,
+     "controlled": 0
+    },
+    "HA": {
+     "paxMin": 15210,
+     "misconnectPax": 0,
+     "flights": 1,
+     "gdpDelay": 0,
+     "controlled": 0
+    },
+    "B6": {
+     "paxMin": 46453.36883236045,
+     "misconnectPax": 3.080851903187735,
+     "flights": 18,
+     "gdpDelay": 0,
+     "controlled": 0
+    }
+   },
+   "landingsByHour": {
+    "6": 8,
+    "7": 24,
+    "8": 20,
+    "9": 36,
+    "10": 30,
+    "11": 29,
+    "12": 28,
+    "13": 18,
+    "14": 17,
+    "15": 33,
+    "16": 6,
+    "17": 17,
+    "18": 6,
+    "19": 11,
+    "20": 14,
+    "21": 28,
+    "22": 7,
+    "23": 6,
+    "24": 1,
+    "25": 1
+   }
+  },
+  "issuedOnly": {
+   "paxH": 16986.03160354248,
+   "paxHLocal": 6430.131532624672,
+   "paxHConnect": 4798.401526091441,
+   "paxHDownstream": 3943.998544826418,
+   "paxHCancelled": 1813.5,
+   "misconnect": 423.10487272656866,
+   "stranded": 205.48448151897892,
+   "rebooked": 310.62039120758953,
+   "diverted": 0,
+   "gateHoldH": 10.5,
+   "airHoldH": 3.65,
+   "cost": {
+    "passengerTime": 1027654.91201432,
+    "airlineGround": 21114,
+    "airlineAirborne": 17703,
+    "misconnect": 21155.243636328432,
+    "diversion": 0,
+    "overnight": 30822.672227846837,
+    "total": 1118449.8278784954
+   },
+   "controlled": 45,
+   "gdpAvg": 7.151851851849556,
+   "gdpP90": 18.4999999999975,
+   "gdpMax": 33.16666666666413,
+   "byCarrier": {
+    "UA": {
+     "paxMin": 517590.24507598084,
+     "misconnectPax": 401.08373142775577,
+     "flights": 247,
+     "gdpDelay": 133.66666666661263,
+     "controlled": 23
+    },
+    "AA": {
+     "paxMin": 28434.797108170023,
+     "misconnectPax": 0,
+     "flights": 40,
+     "gdpDelay": 6.833333333326436,
+     "controlled": 2
+    },
+    "DL": {
+     "paxMin": 25632.840684560375,
+     "misconnectPax": 2.787507738049884,
+     "flights": 51,
+     "gdpDelay": 27.833333333325868,
+     "controlled": 3
+    },
+    "AS": {
+     "paxMin": 185713.97555745175,
+     "misconnectPax": 16.152781657575282,
+     "flights": 85,
+     "gdpDelay": 95.83333333331188,
+     "controlled": 10
+    },
+    "WN": {
+     "paxMin": 48721.26895402817,
+     "misconnectPax": 0,
+     "flights": 34,
+     "gdpDelay": 54.49999999999022,
+     "controlled": 5
+    },
+    "F9": {
+     "paxMin": 42365.5,
+     "misconnectPax": 0,
+     "flights": 16,
+     "gdpDelay": 0,
+     "controlled": 1
+    },
+    "HA": {
+     "paxMin": 15210,
+     "misconnectPax": 0,
+     "flights": 1,
+     "gdpDelay": 0,
+     "controlled": 0
+    },
+    "B6": {
+     "paxMin": 46683.26883236045,
+     "misconnectPax": 3.080851903187735,
+     "flights": 18,
+     "gdpDelay": 3.166666666662991,
+     "controlled": 1
+    }
+   },
+   "landingsByHour": {
+    "6": 8,
+    "7": 24,
+    "8": 20,
+    "9": 35,
+    "10": 31,
+    "11": 27,
+    "12": 30,
+    "13": 18,
+    "14": 17,
+    "15": 33,
+    "16": 6,
+    "17": 17,
+    "18": 6,
+    "19": 11,
+    "20": 14,
+    "21": 28,
+    "22": 7,
+    "23": 6,
+    "24": 1,
+    "25": 1
+   }
+  },
+  "noGroundStop": {
+   "paxH": 16986.03160354248,
+   "paxHLocal": 6430.131532624672,
+   "paxHConnect": 4798.401526091441,
+   "paxHDownstream": 3943.998544826418,
+   "paxHCancelled": 1813.5,
+   "misconnect": 423.10487272656866,
+   "stranded": 205.48448151897892,
+   "rebooked": 310.62039120758953,
+   "diverted": 0,
+   "gateHoldH": 10.5,
+   "airHoldH": 3.65,
+   "cost": {
+    "passengerTime": 1027654.91201432,
+    "airlineGround": 21114,
+    "airlineAirborne": 17703,
+    "misconnect": 21155.243636328432,
+    "diversion": 0,
+    "overnight": 30822.672227846837,
+    "total": 1118449.8278784954
+   },
+   "controlled": 45,
+   "gdpAvg": 7.151851851849556,
+   "gdpP90": 18.4999999999975,
+   "gdpMax": 33.16666666666413,
+   "byCarrier": {
+    "UA": {
+     "paxMin": 517590.24507598084,
+     "misconnectPax": 401.08373142775577,
+     "flights": 247,
+     "gdpDelay": 133.66666666661263,
+     "controlled": 23
+    },
+    "AA": {
+     "paxMin": 28434.797108170023,
+     "misconnectPax": 0,
+     "flights": 40,
+     "gdpDelay": 6.833333333326436,
+     "controlled": 2
+    },
+    "DL": {
+     "paxMin": 25632.840684560375,
+     "misconnectPax": 2.787507738049884,
+     "flights": 51,
+     "gdpDelay": 27.833333333325868,
+     "controlled": 3
+    },
+    "AS": {
+     "paxMin": 185713.97555745175,
+     "misconnectPax": 16.152781657575282,
+     "flights": 85,
+     "gdpDelay": 95.83333333331188,
+     "controlled": 10
+    },
+    "WN": {
+     "paxMin": 48721.26895402817,
+     "misconnectPax": 0,
+     "flights": 34,
+     "gdpDelay": 54.49999999999022,
+     "controlled": 5
+    },
+    "F9": {
+     "paxMin": 42365.5,
+     "misconnectPax": 0,
+     "flights": 16,
+     "gdpDelay": 0,
+     "controlled": 1
+    },
+    "HA": {
+     "paxMin": 15210,
+     "misconnectPax": 0,
+     "flights": 1,
+     "gdpDelay": 0,
+     "controlled": 0
+    },
+    "B6": {
+     "paxMin": 46683.26883236045,
+     "misconnectPax": 3.080851903187735,
+     "flights": 18,
+     "gdpDelay": 3.166666666662991,
+     "controlled": 1
+    }
+   },
+   "landingsByHour": {
+    "6": 8,
+    "7": 24,
+    "8": 20,
+    "9": 35,
+    "10": 31,
+    "11": 27,
+    "12": 30,
+    "13": 18,
+    "14": 17,
+    "15": 33,
+    "16": 6,
+    "17": 17,
+    "18": 6,
+    "19": 11,
+    "20": 14,
+    "21": 28,
+    "22": 7,
+    "23": 6,
+    "24": 1,
+    "25": 1
+   }
+  },
+  "noCompression": {
+   "paxH": 16986.456298334222,
+   "paxHLocal": 6435.434365958005,
+   "paxHConnect": 4793.523387549853,
+   "paxHDownstream": 3943.998544826418,
+   "paxHCancelled": 1813.5,
+   "misconnect": 420.3173649885187,
+   "stranded": 205.48448151897892,
+   "rebooked": 307.83288346953964,
+   "diverted": 0,
+   "gateHoldH": 10.5,
+   "airHoldH": 3.4166666666666665,
+   "cost": {
+    "passengerTime": 1027680.6060492204,
+    "airlineGround": 21384,
+    "airlineAirborne": 16683,
+    "misconnect": 21015.868249425934,
+    "diversion": 0,
+    "overnight": 30822.672227846837,
+    "total": 1117586.1465264934
+   },
+   "controlled": 44,
+   "gdpAvg": 13.960858585856274,
+   "gdpP90": 55.999999999997954,
+   "gdpMax": 60.83333333333087,
+   "byCarrier": {
+    "UA": {
+     "paxMin": 517629.77507598087,
+     "misconnectPax": 401.08373142775577,
+     "flights": 247,
+     "gdpDelay": 317.3333333332813,
+     "controlled": 23
+    },
+    "AA": {
+     "paxMin": 28371.557108170022,
+     "misconnectPax": 0,
+     "flights": 40,
+     "gdpDelay": 6.833333333326436,
+     "controlled": 2
+    },
+    "DL": {
+     "paxMin": 25094.632372065134,
+     "misconnectPax": 0,
+     "flights": 51,
+     "gdpDelay": 49.4999999999925,
+     "controlled": 3
+    },
+    "AS": {
+     "paxMin": 185267.77555745177,
+     "misconnectPax": 16.152781657575282,
+     "flights": 85,
+     "gdpDelay": 134.6111111110896,
+     "controlled": 9
+    },
+    "WN": {
+     "paxMin": 49754.86895402817,
+     "misconnectPax": 0,
+     "flights": 34,
+     "gdpDelay": 102.83333333332325,
+     "controlled": 5
+    },
+    "F9": {
+     "paxMin": 42365.5,
+     "misconnectPax": 0,
+     "flights": 16,
+     "gdpDelay": 0,
+     "controlled": 1
+    },
+    "HA": {
+     "paxMin": 15210,
+     "misconnectPax": 0,
+     "flights": 1,
+     "gdpDelay": 0,
+     "controlled": 0
+    },
+    "B6": {
+     "paxMin": 46683.26883236045,
+     "misconnectPax": 3.080851903187735,
+     "flights": 18,
+     "gdpDelay": 3.166666666662991,
+     "controlled": 1
+    }
+   },
+   "landingsByHour": {
+    "6": 8,
+    "7": 24,
+    "8": 20,
+    "9": 35,
+    "10": 31,
+    "11": 27,
+    "12": 30,
+    "13": 18,
+    "14": 17,
+    "15": 33,
+    "16": 6,
+    "17": 17,
+    "18": 6,
+    "19": 11,
+    "20": 14,
+    "21": 28,
+    "22": 7,
+    "23": 6,
+    "24": 1,
+    "25": 1
+   }
+  },
+  "noSubstitution": {
+   "paxH": 17265.5292682457,
+   "paxHLocal": 6629.4094970024125,
+   "paxHConnect": 4818.004559750237,
+   "paxHDownstream": 4004.615211493084,
+   "paxHCancelled": 1813.5,
+   "misconnect": 421.40386996219496,
+   "stranded": 205.48448151897892,
+   "rebooked": 308.9193884432157,
+   "diverted": 0,
+   "gateHoldH": 10.483333333333333,
+   "airHoldH": 3.6,
+   "cost": {
+    "passengerTime": 1044564.5207288648,
+    "airlineGround": 22835,
+    "airlineAirborne": 17312,
+    "misconnect": 21070.193498109747,
+    "diversion": 0,
+    "overnight": 30822.672227846837,
+    "total": 1136604.3864548213
+   },
+   "controlled": 45,
+   "gdpAvg": 8.618518518516224,
+   "gdpP90": 19.833333333331097,
+   "gdpMax": 32.66666666666481,
+   "byCarrier": {
+    "UA": {
+     "paxMin": 534370.1452511341,
+     "misconnectPax": 400.61978070467677,
+     "flights": 247,
+     "gdpDelay": 194.66666666661263,
+     "controlled": 23
+    },
+    "AA": {
+     "paxMin": 28434.797108170023,
+     "misconnectPax": 0,
+     "flights": 40,
+     "gdpDelay": 6.833333333326436,
+     "controlled": 2
+    },
+    "DL": {
+     "paxMin": 25632.840684560375,
+     "misconnectPax": 2.787507738049884,
+     "flights": 51,
+     "gdpDelay": 27.833333333325868,
+     "controlled": 3
+    },
+    "AS": {
+     "paxMin": 186353.73526449077,
+     "misconnectPax": 14.915729616280537,
+     "flights": 85,
+     "gdpDelay": 95.83333333331188,
+     "controlled": 10
+    },
+    "WN": {
+     "paxMin": 48071.46895402818,
+     "misconnectPax": 0,
+     "flights": 34,
+     "gdpDelay": 59.49999999999022,
+     "controlled": 5
+    },
+    "F9": {
+     "paxMin": 42365.5,
+     "misconnectPax": 0,
+     "flights": 16,
+     "gdpDelay": 0,
+     "controlled": 1
+    },
+    "HA": {
+     "paxMin": 15210,
+     "misconnectPax": 0,
+     "flights": 1,
+     "gdpDelay": 0,
+     "controlled": 0
+    },
+    "B6": {
+     "paxMin": 46683.26883236045,
+     "misconnectPax": 3.080851903187735,
+     "flights": 18,
+     "gdpDelay": 3.166666666662991,
+     "controlled": 1
+    }
+   },
+   "landingsByHour": {
+    "6": 8,
+    "7": 24,
+    "8": 20,
+    "9": 35,
+    "10": 31,
+    "11": 27,
+    "12": 30,
+    "13": 18,
+    "14": 17,
+    "15": 33,
+    "16": 6,
+    "17": 17,
+    "18": 6,
+    "19": 11,
+    "20": 14,
+    "21": 28,
+    "22": 7,
+    "23": 6,
+    "24": 1,
+    "25": 1
+   }
+  },
+  "fullSeats": {
+   "paxH": 21177.40114827382,
+   "paxHLocal": 6430.131532624672,
+   "paxHConnect": 8989.771070822764,
+   "paxHDownstream": 3943.998544826418,
+   "paxHCancelled": 1813.5,
+   "misconnect": 423.10487272656866,
+   "stranded": 516.1048727265687,
+   "rebooked": 0,
+   "diverted": 0,
+   "gateHoldH": 10.5,
+   "airHoldH": 3.65,
+   "cost": {
+    "passengerTime": 1281232.7694705662,
+    "airlineGround": 21114,
+    "airlineAirborne": 17703,
+    "misconnect": 21155.243636328432,
+    "diversion": 0,
+    "overnight": 77415.73090898531,
+    "total": 1418620.74401588
+   },
+   "controlled": 45,
+   "gdpAvg": 7.151851851849556,
+   "gdpP90": 18.4999999999975,
+   "gdpMax": 33.16666666666413,
+   "byCarrier": {
+    "UA": {
+     "paxMin": 761801.67649663,
+     "misconnectPax": 401.08373142775577,
+     "flights": 247,
+     "gdpDelay": 133.66666666661263,
+     "controlled": 23
+    },
+    "AA": {
+     "paxMin": 28434.797108170023,
+     "misconnectPax": 0,
+     "flights": 40,
+     "gdpDelay": 6.833333333326436,
+     "controlled": 2
+    },
+    "DL": {
+     "paxMin": 28283.760543445816,
+     "misconnectPax": 2.787507738049884,
+     "flights": 51,
+     "gdpDelay": 27.833333333325868,
+     "controlled": 3
+    },
+    "AS": {
+     "paxMin": 188066.2899610506,
+     "misconnectPax": 16.152781657575282,
+     "flights": 85,
+     "gdpDelay": 95.83333333331188,
+     "controlled": 10
+    },
+    "WN": {
+     "paxMin": 48721.26895402817,
+     "misconnectPax": 0,
+     "flights": 34,
+     "gdpDelay": 54.49999999999022,
+     "controlled": 5
+    },
+    "F9": {
+     "paxMin": 42365.5,
+     "misconnectPax": 0,
+     "flights": 16,
+     "gdpDelay": 0,
+     "controlled": 1
+    },
+    "HA": {
+     "paxMin": 15210,
+     "misconnectPax": 0,
+     "flights": 1,
+     "gdpDelay": 0,
+     "controlled": 0
+    },
+    "B6": {
+     "paxMin": 48950.77583310662,
+     "misconnectPax": 3.080851903187735,
+     "flights": 18,
+     "gdpDelay": 3.166666666662991,
+     "controlled": 1
+    }
+   },
+   "landingsByHour": {
+    "6": 8,
+    "7": 24,
+    "8": 20,
+    "9": 35,
+    "10": 31,
+    "11": 27,
+    "12": 30,
+    "13": 18,
+    "14": 17,
+    "15": 33,
+    "16": 6,
+    "17": 17,
+    "18": 6,
+    "19": 11,
+    "20": 14,
+    "21": 28,
+    "22": 7,
+    "23": 6,
+    "24": 1,
+    "25": 1
+   }
+  }
+ },
+ "validation": {
+  "nArr": 214,
+  "arrDelay": {
+   "obs": {
+    "mean": 7.855140186915888,
+    "p50": -3,
+    "p75": 12,
+    "p90": 48
+   },
+   "sim": {
+    "mean": 5.392523364485982,
+    "p50": -3,
+    "p75": 9,
+    "p90": 30
+   },
+   "mae": 10.66822429906542
+  },
+  "controlledDepDelay": {
+   "n": 45,
+   "obs": 29.88888888888889,
+   "sim": 22.31111111111111
+  },
+  "hubDepDelay": {
+   "n": 278,
+   "obs": 5.622302158273381,
+   "sim": 6
+  },
+  "wheelsOnByHour": {
+   "obs": {
+    "6": 4,
+    "7": 22,
+    "8": 16,
+    "9": 32,
+    "10": 26,
+    "11": 28,
+    "12": 25,
+    "13": 13,
+    "14": 17,
+    "15": 25,
+    "16": 4,
+    "17": 1,
+    "25": 1
+   },
+   "sim": {
+    "6": 5,
+    "7": 21,
+    "8": 17,
+    "9": 32,
+    "10": 28,
+    "11": 24,
+    "12": 27,
+    "13": 15,
+    "14": 14,
+    "15": 29,
+    "17": 1,
+    "25": 1
+   }
+  },
+  "cancelledCore": 1,
+  "divertedCoreObs": 0,
+  "divertedSim": 0,
+  "exemptReasons": {
+   "departing soon after issue": 2,
+   "outside scope": 13
+  }
+ },
+ "sens": [
+  {
+   "name": "Base case",
+   "today": {
+    "paxH": 16986.03160354248,
+    "mis": 423.10487272656866,
+    "stranded": 205.48448151897892,
+    "cost": 1118449.8278784954,
+    "max": 33.16666666666413
+   },
+   "weighted": {
+    "paxH": 16865.597353344892,
+    "mis": 430.05697532318567,
+    "stranded": 205.48448151897892,
+    "cost": 1110077.160871372,
+    "max": 34.833333333330756
+   },
+   "wcap": {
+    "paxH": 16865.597353344892,
+    "mis": 430.05697532318567,
+    "stranded": 205.48448151897892,
+    "cost": 1110077.160871372,
+    "max": 34.833333333330756
+   },
+   "optimal": {
+    "paxH": 16738.506944780635,
+    "mis": 428.71644285777955,
+    "stranded": 205.48448151897892,
+    "cost": 1102766.1645299643,
+    "max": 29.33333333333178
+   }
+  },
+  {
+   "name": "Connecting share low (UA 25%)",
+   "today": {
+    "paxH": 16227.265607783384,
+    "mis": 325.7855382950896,
+    "stranded": 181.23586603237348,
+    "cost": 1064041.2260905053,
+    "max": 33.16666666666413
+   },
+   "weighted": {
+    "paxH": 16093.043676322646,
+    "mis": 330.53763206960366,
+    "stranded": 181.23586603237348,
+    "cost": 1054577.4039258563,
+    "max": 34.66666666666458
+   },
+   "wcap": {
+    "paxH": 16093.043676322646,
+    "mis": 330.53763206960366,
+    "stranded": 181.23586603237348,
+    "cost": 1054577.4039258563,
+    "max": 34.66666666666458
+   },
+   "optimal": {
+    "paxH": 15978.365845091852,
+    "mis": 329.6663843979701,
+    "stranded": 181.23586603237348,
+    "cost": 1048187.8327528116,
+    "max": 29.33333333333178
+   }
+  },
+  {
+   "name": "Connecting share high (UA 45%)",
+   "today": {
+    "paxH": 18139.648666984558,
+    "mis": 569.0845801378733,
+    "stranded": 241.8581105129732,
+    "cost": 1200998.6899364055,
+    "max": 33.16666666666413
+   },
+   "weighted": {
+    "paxH": 18042.53029850126,
+    "mis": 579.2110104431553,
+    "stranded": 241.8581105129732,
+    "cost": 1194144.35015843,
+    "max": 34.833333333330756
+   },
+   "wcap": {
+    "paxH": 18042.53029850126,
+    "mis": 579.2110104431553,
+    "stranded": 241.8581105129732,
+    "cost": 1194144.35015843,
+    "max": 34.833333333330756
+   },
+   "optimal": {
+    "paxH": 17841.249863163892,
+    "mis": 569.5210417182033,
+    "stranded": 241.8581105129732,
+    "cost": 1182182.3853842716,
+    "max": 29.33333333333178
+   }
+  },
+  {
+   "name": "No airline substitution in today",
+   "today": {
+    "paxH": 17265.5292682457,
+    "mis": 421.40386996219496,
+    "stranded": 205.48448151897892,
+    "cost": 1136604.3864548213,
+    "max": 32.66666666666481
+   },
+   "weighted": {
+    "paxH": 16865.597353344892,
+    "mis": 430.05697532318567,
+    "stranded": 205.48448151897892,
+    "cost": 1110077.160871372,
+    "max": 34.833333333330756
+   },
+   "wcap": {
+    "paxH": 16864.409418148516,
+    "mis": 429.9578319817462,
+    "stranded": 205.48448151897892,
+    "cost": 1110000.3336249194,
+    "max": 34.833333333330756
+   },
+   "optimal": {
+    "paxH": 16738.506944780635,
+    "mis": 428.71644285777955,
+    "stranded": 205.48448151897892,
+    "cost": 1102766.1645299643,
+    "max": 29.33333333333178
+   }
+  },
+  {
+   "name": "Fuller planes: 10% fewer empty seats",
+   "today": {
+    "paxH": 18045.367710194423,
+    "mis": 423.10487272656866,
+    "stranded": 262.1572409960877,
+    "cost": 1191040.5762525043,
+    "max": 33.16666666666413
+   },
+   "weighted": {
+    "paxH": 17925.63490425692,
+    "mis": 430.05697532318567,
+    "stranded": 262.1572409960877,
+    "cost": 1182710.3466231162,
+    "max": 34.833333333330756
+   },
+   "wcap": {
+    "paxH": 17925.63490425692,
+    "mis": 430.05697532318567,
+    "stranded": 262.1572409960877,
+    "cost": 1182710.3466231162,
+    "max": 34.833333333330756
+   },
+   "optimal": {
+    "paxH": 17802.762601318886,
+    "mis": 428.71644285777955,
+    "stranded": 262.59733839035226,
+    "cost": 1175720.5602812343,
+    "max": 29.33333333333178
+   }
+  },
+  {
+   "name": "Diversion after 35 min holding",
+   "today": {
+    "paxH": 16986.03160354248,
+    "mis": 423.10487272656866,
+    "stranded": 205.48448151897892,
+    "cost": 1118449.8278784954,
+    "max": 33.16666666666413
+   },
+   "weighted": {
+    "paxH": 16865.597353344892,
+    "mis": 430.05697532318567,
+    "stranded": 205.48448151897892,
+    "cost": 1110077.160871372,
+    "max": 34.833333333330756
+   },
+   "wcap": {
+    "paxH": 16865.597353344892,
+    "mis": 430.05697532318567,
+    "stranded": 205.48448151897892,
+    "cost": 1110077.160871372,
+    "max": 34.833333333330756
+   },
+   "optimal": {
+    "paxH": 16738.506944780635,
+    "mis": 428.71644285777955,
+    "stranded": 205.48448151897892,
+    "cost": 1102766.1645299643,
+    "max": 29.33333333333178
+   }
+  },
+  {
+   "name": "Cancellations known 4 h ahead",
+   "today": {
+    "paxH": 16986.03160354248,
+    "mis": 423.10487272656866,
+    "stranded": 205.48448151897892,
+    "cost": 1118449.8278784954,
+    "max": 33.16666666666413
+   },
+   "weighted": {
+    "paxH": 16865.597353344892,
+    "mis": 430.05697532318567,
+    "stranded": 205.48448151897892,
+    "cost": 1110077.160871372,
+    "max": 34.833333333330756
+   },
+   "wcap": {
+    "paxH": 16865.597353344892,
+    "mis": 430.05697532318567,
+    "stranded": 205.48448151897892,
+    "cost": 1110077.160871372,
+    "max": 34.833333333330756
+   },
+   "optimal": {
+    "paxH": 16738.506944780635,
+    "mis": 428.71644285777955,
+    "stranded": 205.48448151897892,
+    "cost": 1102766.1645299643,
+    "max": 29.33333333333178
+   }
+  },
+  {
+   "name": "Compression every 15 min",
+   "today": {
+    "paxH": 17002.707270209146,
+    "mis": 423.10487272656866,
+    "stranded": 205.48448151897892,
+    "cost": 1119862.7057118288,
+    "max": 19.33333333333178
+   },
+   "weighted": {
+    "paxH": 16880.888353344893,
+    "mis": 430.05697532318567,
+    "stranded": 205.48448151897892,
+    "cost": 1111442.2663713722,
+    "max": 19.833333333330756
+   },
+   "wcap": {
+    "paxH": 16880.888353344893,
+    "mis": 430.05697532318567,
+    "stranded": 205.48448151897892,
+    "cost": 1111442.2663713722,
+    "max": 19.833333333330756
+   },
+   "optimal": {
+    "paxH": 16755.182611447304,
+    "mis": 428.71644285777955,
+    "stranded": 205.48448151897892,
+    "cost": 1104179.042363298,
+    "max": 18.666666666664696
+   }
+  },
+  {
+   "name": "Weights: passengers only",
+   "today": {
+    "paxH": 16986.03160354248,
+    "mis": 423.10487272656866,
+    "stranded": 205.48448151897892,
+    "cost": 1118449.8278784954,
+    "max": 33.16666666666413
+   },
+   "weighted": {
+    "paxH": 16825.774662354383,
+    "mis": 437.9460665348578,
+    "stranded": 205.48448151897892,
+    "cost": 1107709.34262703,
+    "max": 32.83333333333064
+   },
+   "wcap": {
+    "paxH": 16825.774662354383,
+    "mis": 437.9460665348578,
+    "stranded": 205.48448151897892,
+    "cost": 1107709.34262703,
+    "max": 32.83333333333064
+   },
+   "optimal": {
+    "paxH": 16738.506944780635,
+    "mis": 428.71644285777955,
+    "stranded": 205.48448151897892,
+    "cost": 1102766.1645299643,
+    "max": 29.33333333333178
+   }
+  },
+  {
+   "name": "Weights: connections only",
+   "today": {
+    "paxH": 16986.03160354248,
+    "mis": 423.10487272656866,
+    "stranded": 205.48448151897892,
+    "cost": 1118449.8278784954,
+    "max": 33.16666666666413
+   },
+   "weighted": {
+    "paxH": 17296.13427951957,
+    "mis": 420.60748691128634,
+    "stranded": 205.48448151897892,
+    "cost": 1136779.1704843452,
+    "max": 31.4999999999975
+   },
+   "wcap": {
+    "paxH": 17296.13427951957,
+    "mis": 420.60748691128634,
+    "stranded": 205.48448151897892,
+    "cost": 1136779.1704843452,
+    "max": 31.4999999999975
+   },
+   "optimal": {
+    "paxH": 16738.506944780635,
+    "mis": 428.71644285777955,
+    "stranded": 205.48448151897892,
+    "cost": 1102766.1645299643,
+    "max": 29.33333333333178
+   }
+  },
+  {
+   "name": "Weights: no aging term",
+   "today": {
+    "paxH": 16986.03160354248,
+    "mis": 423.10487272656866,
+    "stranded": 205.48448151897892,
+    "cost": 1118449.8278784954,
+    "max": 33.16666666666413
+   },
+   "weighted": {
+    "paxH": 16846.5886985077,
+    "mis": 426.077795755028,
+    "stranded": 205.48448151897892,
+    "cost": 1108404.1782753144,
+    "max": 30.83333333333144
+   },
+   "wcap": {
+    "paxH": 16846.5886985077,
+    "mis": 426.077795755028,
+    "stranded": 205.48448151897892,
+    "cost": 1108404.1782753144,
+    "max": 30.83333333333144
+   },
+   "optimal": {
+    "paxH": 16738.506944780635,
+    "mis": 428.71644285777955,
+    "stranded": 205.48448151897892,
+    "cost": 1102766.1645299643,
+    "max": 29.33333333333178
+   }
+  }
+ ],
+ "flights": [
+  {
+   "id": 5,
+   "fn": "UA5997",
+   "mkt": "UA",
+   "op": "OO",
+   "org": "PSP",
+   "s_dep": 490,
+   "s_arr": 590,
+   "pax": 53,
+   "seats": 67,
+   "connPax": 17.4,
+   "downstream": 8,
+   "feat": {
+    "special": 0,
+    "connRisk": 7.395509881127574,
+    "downstream": 63.90779496373727,
+    "pax": 53,
+    "connRiskN": 0.383000147099093,
+    "downstreamN": 0.14517954770536826,
+    "paxN": 0.29120879120879123
+   },
+   "rbs": {
+    "cta": 614.9999999999977,
+    "delay": 14.999999999997726,
+    "gate": 510,
+    "on": 616,
+    "in": 627,
+    "div": false,
+    "mis": 2.665318097217652
+   },
+   "today": {
+    "cta": 608.3333333333312,
+    "delay": 8.333333333331211,
+    "gate": 504,
+    "on": 609,
+    "in": 620,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 614.9999999999977,
+    "delay": 14.999999999997726,
+    "gate": 510,
+    "on": 616,
+    "in": 627,
+    "div": false,
+    "mis": 2.7194732033737106
+   },
+   "wcap": {
+    "cta": 614.9999999999977,
+    "delay": 14.999999999997726,
+    "gate": 510,
+    "on": 616,
+    "in": 627,
+    "div": false,
+    "mis": 2.7194732033737106
+   },
+   "optimal": {
+    "cta": 624.9999999999975,
+    "delay": 24.9999999999975,
+    "gate": 520,
+    "on": 628,
+    "in": 639,
+    "div": false,
+    "mis": 7.407325983125147
+   },
+   "actual": {
+    "dep": 523,
+    "arr": 646,
+    "div": false
+   }
+  },
+  {
+   "id": 29,
+   "fn": "AA2220",
+   "mkt": "AA",
+   "op": "AA",
+   "org": "PHX",
+   "s_dep": 590,
+   "s_arr": 713,
+   "pax": 141,
+   "seats": 170,
+   "connPax": 9.9,
+   "downstream": 4,
+   "feat": {
+    "special": 0,
+    "connRisk": 4.106004311356434,
+    "downstream": 244.79304077133656,
+    "pax": 141,
+    "connRiskN": 0.21264257373952075,
+    "downstreamN": 0.556097154670569,
+    "paxN": 0.7747252747252747
+   },
+   "rbs": {
+    "cta": 701.6666666666624,
+    "delay": 4.666666666662422,
+    "gate": 595,
+    "on": 702,
+    "in": 708,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 701.6666666666624,
+    "delay": 4.666666666662422,
+    "gate": 595,
+    "on": 702,
+    "in": 708,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 699.9999999999958,
+    "delay": 2.9999999999957936,
+    "gate": 593,
+    "on": 700,
+    "in": 706,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 699.9999999999958,
+    "delay": 2.9999999999957936,
+    "gate": 593,
+    "on": 700,
+    "in": 706,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 701.6666666666624,
+    "delay": 4.666666666662422,
+    "gate": 595,
+    "on": 702,
+    "in": 708,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 590,
+    "arr": 708,
+    "div": false
+   }
+  },
+  {
+   "id": 40,
+   "fn": "UA4797",
+   "mkt": "UA",
+   "op": "OO",
+   "org": "EUG",
+   "s_dep": 455,
+   "s_arr": 552,
+   "pax": 64,
+   "seats": 75,
+   "connPax": 21.1,
+   "downstream": 4,
+   "feat": {
+    "special": 0,
+    "connRisk": 5.346000304626467,
+    "downstream": 29.067231594327396,
+    "pax": 64,
+    "connRiskN": 0.2768597346193462,
+    "downstreamN": 0.06603212547555658,
+    "paxN": 0.3516483516483517
+   },
+   "rbs": {
+    "cta": 581.6666666666652,
+    "delay": 15.66666666666515,
+    "gate": 481,
+    "on": 585,
+    "in": 591,
+    "div": false,
+    "mis": 1.315473924547031
+   },
+   "today": {
+    "cta": 611.6666666666645,
+    "delay": 15.666666666664469,
+    "gate": 511,
+    "on": 613,
+    "in": 619,
+    "div": false,
+    "mis": 1.315473924547031
+   },
+   "weighted": {
+    "cta": 616.6666666666644,
+    "delay": 20.666666666664355,
+    "gate": 516,
+    "on": 618,
+    "in": 624,
+    "div": false,
+    "mis": 3.151735054364169
+   },
+   "wcap": {
+    "cta": 616.6666666666644,
+    "delay": 20.666666666664355,
+    "gate": 516,
+    "on": 618,
+    "in": 624,
+    "div": false,
+    "mis": 3.151735054364169
+   },
+   "optimal": {
+    "cta": 613.3333333333311,
+    "delay": 17.333333333331097,
+    "gate": 513,
+    "on": 614,
+    "in": 620,
+    "div": false,
+    "mis": 1.315473924547031
+   },
+   "actual": {
+    "dep": 495,
+    "arr": 600,
+    "div": false
+   }
+  },
+  {
+   "id": 54,
+   "fn": "UA4753",
+   "mkt": "UA",
+   "op": "OO",
+   "org": "ONT",
+   "s_dep": 491,
+   "s_arr": 577,
+   "pax": 67,
+   "seats": 73,
+   "connPax": 22.1,
+   "downstream": 8,
+   "feat": {
+    "special": 0,
+    "connRisk": 7.525319276968989,
+    "downstream": 25.65267770620303,
+    "pax": 67,
+    "connRiskN": 0.3897227420927091,
+    "downstreamN": 0.05827527219381235,
+    "paxN": 0.36813186813186816
+   },
+   "rbs": {
+    "cta": 679.9999999999962,
+    "delay": 0.9999999999962483,
+    "gate": 607,
+    "on": 680,
+    "in": 699,
+    "div": false,
+    "mis": 18.317421759617083
+   },
+   "today": {
+    "cta": 679.9999999999962,
+    "delay": 0.9999999999962483,
+    "gate": 607,
+    "on": 680,
+    "in": 699,
+    "div": false,
+    "mis": 18.317421759617083
+   },
+   "weighted": {
+    "cta": 679.9999999999962,
+    "delay": 0.9999999999962483,
+    "gate": 607,
+    "on": 680,
+    "in": 699,
+    "div": false,
+    "mis": 18.317421759617083
+   },
+   "wcap": {
+    "cta": 679.9999999999962,
+    "delay": 0.9999999999962483,
+    "gate": 607,
+    "on": 680,
+    "in": 699,
+    "div": false,
+    "mis": 18.317421759617083
+   },
+   "optimal": {
+    "cta": 679.9999999999962,
+    "delay": 0.9999999999962483,
+    "gate": 607,
+    "on": 680,
+    "in": 699,
+    "div": false,
+    "mis": 18.317421759617083
+   },
+   "actual": {
+    "dep": 603,
+    "arr": 692,
+    "div": false
+   }
+  },
+  {
+   "id": 64,
+   "fn": "UA5736",
+   "mkt": "UA",
+   "op": "OO",
+   "org": "SLC",
+   "s_dep": 440,
+   "s_arr": 575,
+   "pax": 61,
+   "seats": 73,
+   "connPax": 20.1,
+   "downstream": 4,
+   "feat": {
+    "special": 0,
+    "connRisk": 6.591204421543334,
+    "downstream": 59.49112398473832,
+    "pax": 61,
+    "connRiskN": 0.3413466148498196,
+    "downstreamN": 0.13514618173712714,
+    "paxN": 0.33516483516483514
+   },
+   "rbs": {
+    "cta": 611.6666666666645,
+    "delay": 1.1666666666644687,
+    "gate": 470,
+    "on": 613,
+    "in": 616,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 616.6666666666644,
+    "delay": 6.166666666664355,
+    "gate": 475,
+    "on": 619,
+    "in": 622,
+    "div": false,
+    "mis": 2.146597014139305
+   },
+   "weighted": {
+    "cta": 623.3333333333309,
+    "delay": 12.83333333333087,
+    "gate": 481,
+    "on": 626,
+    "in": 629,
+    "div": false,
+    "mis": 3.8550469621214853
+   },
+   "wcap": {
+    "cta": 623.3333333333309,
+    "delay": 12.83333333333087,
+    "gate": 481,
+    "on": 626,
+    "in": 629,
+    "div": false,
+    "mis": 3.8550469621214853
+   },
+   "optimal": {
+    "cta": 616.6666666666644,
+    "delay": 6.166666666664355,
+    "gate": 475,
+    "on": 619,
+    "in": 622,
+    "div": false,
+    "mis": 2.146597014139305
+   },
+   "actual": {
+    "dep": 437,
+    "arr": 603,
+    "div": false
+   }
+  },
+  {
+   "id": 78,
+   "fn": "DL2806",
+   "mkt": "DL",
+   "op": "DL",
+   "org": "SLC",
+   "s_dep": 420,
+   "s_arr": 545,
+   "pax": 109,
+   "seats": 136,
+   "connPax": 7.6,
+   "downstream": 6,
+   "feat": {
+    "special": 0,
+    "connRisk": 1.395158450465792,
+    "downstream": 170.59998401032763,
+    "pax": 109,
+    "connRiskN": 0.0722527452932658,
+    "downstreamN": 0.3875525439614391,
+    "paxN": 0.5989010989010989
+   },
+   "rbs": {
+    "cta": 536.6666666666662,
+    "delay": 6.166666666666174,
+    "gate": 427,
+    "on": 539,
+    "in": 544,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 536.6666666666662,
+    "delay": 6.166666666666174,
+    "gate": 427,
+    "on": 539,
+    "in": 544,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 536.6666666666662,
+    "delay": 6.166666666666174,
+    "gate": 427,
+    "on": 539,
+    "in": 544,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 536.6666666666662,
+    "delay": 6.166666666666174,
+    "gate": 427,
+    "on": 539,
+    "in": 544,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 536.6666666666662,
+    "delay": 6.166666666666174,
+    "gate": 427,
+    "on": 539,
+    "in": 544,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 426,
+    "arr": 549,
+    "div": false
+   }
+  },
+  {
+   "id": 108,
+   "fn": "UA5899",
+   "mkt": "UA",
+   "op": "OO",
+   "org": "RNO",
+   "s_dep": 628,
+   "s_arr": 705,
+   "pax": 62,
+   "seats": 67,
+   "connPax": 20.5,
+   "downstream": 6,
+   "feat": {
+    "special": 0,
+    "connRisk": 5.847407970721086,
+    "downstream": 72.14619795451163,
+    "pax": 62,
+    "connRiskN": 0.30282673526671366,
+    "downstreamN": 0.1638947548361078,
+    "paxN": 0.34065934065934067
+   },
+   "rbs": {
+    "cta": 699.9999999999958,
+    "delay": 0.9999999999957936,
+    "gate": 629,
+    "on": 700,
+    "in": 708,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 699.9999999999958,
+    "delay": 0.9999999999957936,
+    "gate": 629,
+    "on": 700,
+    "in": 708,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 701.6666666666624,
+    "delay": 2.6666666666624224,
+    "gate": 631,
+    "on": 702,
+    "in": 710,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 701.6666666666624,
+    "delay": 2.6666666666624224,
+    "gate": 631,
+    "on": 702,
+    "in": 710,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 699.9999999999958,
+    "delay": 0.9999999999957936,
+    "gate": 629,
+    "on": 700,
+    "in": 708,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 627,
+    "arr": 706,
+    "div": false
+   }
+  },
+  {
+   "id": 142,
+   "fn": "UA5441",
+   "mkt": "UA",
+   "op": "OO",
+   "org": "PSC",
+   "s_dep": 470,
+   "s_arr": 587,
+   "pax": 57,
+   "seats": 73,
+   "connPax": 18.7,
+   "downstream": 8,
+   "feat": {
+    "special": 0,
+    "connRisk": 7.492175895918047,
+    "downstream": 143.89200336240648,
+    "pax": 57,
+    "connRiskN": 0.3880063060359788,
+    "downstreamN": 0.32687993660909537,
+    "paxN": 0.3131868131868132
+   },
+   "rbs": {
+    "cta": 608.3333333333312,
+    "delay": 16.33333333333121,
+    "gate": 487,
+    "on": 609,
+    "in": 611,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 601.6666666666647,
+    "delay": 9.666666666664696,
+    "gate": 480,
+    "on": 602,
+    "in": 604,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 604.999999999998,
+    "delay": 12.999999999997954,
+    "gate": 483,
+    "on": 606,
+    "in": 608,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 604.999999999998,
+    "delay": 12.999999999997954,
+    "gate": 483,
+    "on": 606,
+    "in": 608,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 606.6666666666646,
+    "delay": 14.666666666664582,
+    "gate": 485,
+    "on": 607,
+    "in": 609,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 532,
+    "arr": 655,
+    "div": false
+   }
+  },
+  {
+   "id": 163,
+   "fn": "UA5356",
+   "mkt": "UA",
+   "op": "OO",
+   "org": "FAT",
+   "s_dep": 480,
+   "s_arr": 541,
+   "pax": 52,
+   "seats": 65,
+   "connPax": 17.1,
+   "downstream": 4,
+   "feat": {
+    "special": 0,
+    "connRisk": 3.698982539563184,
+    "downstream": 64.2505948965805,
+    "pax": 52,
+    "connRiskN": 0.19156364869242443,
+    "downstreamN": 0.14595828743863318,
+    "paxN": 0.2857142857142857
+   },
+   "rbs": {
+    "cta": 561.6666666666656,
+    "delay": 6.166666666665606,
+    "gate": 487,
+    "on": 567,
+    "in": 572,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 614.9999999999977,
+    "delay": 14.499999999997726,
+    "gate": 540,
+    "on": 616,
+    "in": 621,
+    "div": false,
+    "mis": 3.083982956149755
+   },
+   "weighted": {
+    "cta": 624.9999999999975,
+    "delay": 24.4999999999975,
+    "gate": 550,
+    "on": 628,
+    "in": 633,
+    "div": false,
+    "mis": 5.894835066151721
+   },
+   "wcap": {
+    "cta": 624.9999999999975,
+    "delay": 24.4999999999975,
+    "gate": 550,
+    "on": 628,
+    "in": 633,
+    "div": false,
+    "mis": 5.894835066151721
+   },
+   "optimal": {
+    "cta": 614.9999999999977,
+    "delay": 14.499999999997726,
+    "gate": 540,
+    "on": 616,
+    "in": 621,
+    "div": false,
+    "mis": 2.8158935898879203
+   },
+   "actual": {
+    "dep": 521,
+    "arr": 603,
+    "div": false
+   }
+  },
+  {
+   "id": 259,
+   "fn": "AS3497",
+   "mkt": "AS",
+   "op": "OO",
+   "org": "SAN",
+   "s_dep": 555,
+   "s_arr": 654,
+   "pax": 61,
+   "seats": 76,
+   "connPax": 4.9,
+   "downstream": 5,
+   "feat": {
+    "special": 0,
+    "connRisk": 1.7894396589248065,
+    "downstream": 242.16670601162784,
+    "pax": 61,
+    "connRiskN": 0.09267185949437975,
+    "downstreamN": 0.5501309013715192,
+    "paxN": 0.33516483516483514
+   },
+   "rbs": {
+    "cta": 638.3333333333305,
+    "delay": 2.333333333330529,
+    "gate": 558,
+    "on": 639,
+    "in": 644,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 638.3333333333305,
+    "delay": 2.333333333330529,
+    "gate": 558,
+    "on": 639,
+    "in": 644,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 638.3333333333305,
+    "delay": 2.333333333330529,
+    "gate": 558,
+    "on": 639,
+    "in": 644,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 638.3333333333305,
+    "delay": 2.333333333330529,
+    "gate": 558,
+    "on": 639,
+    "in": 644,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 638.3333333333305,
+    "delay": 2.333333333330529,
+    "gate": 558,
+    "on": 639,
+    "in": 644,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 598,
+    "arr": 689,
+    "div": false
+   }
+  },
+  {
+   "id": 285,
+   "fn": "AS3442",
+   "mkt": "AS",
+   "op": "OO",
+   "org": "PSP",
+   "s_dep": 420,
+   "s_arr": 511,
+   "pax": 53,
+   "seats": 67,
+   "connPax": 4.2,
+   "downstream": 9,
+   "feat": {
+    "special": 0,
+    "connRisk": 1.4011057624832357,
+    "downstream": 250.97591066020482,
+    "pax": 53,
+    "connRiskN": 0.0725607458793157,
+    "downstreamN": 0.5701428005029181,
+    "paxN": 0.29120879120879123
+   },
+   "rbs": {
+    "cta": 513.3333333333334,
+    "delay": 2.3333333333333712,
+    "gate": 438,
+    "on": 514,
+    "in": 519,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 513.3333333333334,
+    "delay": 2.3333333333333712,
+    "gate": 438,
+    "on": 514,
+    "in": 519,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 513.3333333333334,
+    "delay": 2.3333333333333712,
+    "gate": 438,
+    "on": 514,
+    "in": 519,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 513.3333333333334,
+    "delay": 2.3333333333333712,
+    "gate": 438,
+    "on": 514,
+    "in": 519,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 513.3333333333334,
+    "delay": 2.3333333333333712,
+    "gate": 438,
+    "on": 514,
+    "in": 519,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 415,
+    "arr": 495,
+    "div": false
+   }
+  },
+  {
+   "id": 324,
+   "fn": "AS3309",
+   "mkt": "AS",
+   "op": "OO",
+   "org": "LAX",
+   "s_dep": 580,
+   "s_arr": 667,
+   "pax": 68,
+   "seats": 76,
+   "connPax": 5.4,
+   "downstream": 4,
+   "feat": {
+    "special": 0,
+    "connRisk": 1.3140956314893506,
+    "downstream": 31.12547158049378,
+    "pax": 68,
+    "connRiskN": 0.06805464778663241,
+    "downstreamN": 0.07070783601181109,
+    "paxN": 0.37362637362637363
+   },
+   "rbs": {
+    "cta": 656.6666666666634,
+    "delay": 1.1666666666634455,
+    "gate": 582,
+    "on": 658,
+    "in": 662,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 656.6666666666634,
+    "delay": 1.1666666666634455,
+    "gate": 582,
+    "on": 658,
+    "in": 662,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 656.6666666666634,
+    "delay": 1.1666666666634455,
+    "gate": 582,
+    "on": 658,
+    "in": 662,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 656.6666666666634,
+    "delay": 1.1666666666634455,
+    "gate": 582,
+    "on": 658,
+    "in": 662,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 656.6666666666634,
+    "delay": 1.1666666666634455,
+    "gate": 582,
+    "on": 658,
+    "in": 662,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 617,
+    "arr": 696,
+    "div": false
+   }
+  },
+  {
+   "id": 341,
+   "fn": "AS3431",
+   "mkt": "AS",
+   "op": "OO",
+   "org": "SLC",
+   "s_dep": 405,
+   "s_arr": 542,
+   "pax": 61,
+   "seats": 73,
+   "connPax": 4.9,
+   "downstream": 4,
+   "feat": {
+    "special": 0,
+    "connRisk": 1.0772736867656598,
+    "downstream": 30.50451501558643,
+    "pax": 61,
+    "connRiskN": 0.05579006547609704,
+    "downstreamN": 0.06929720694396292,
+    "paxN": 0.33516483516483514
+   },
+   "rbs": {
+    "cta": 528.333333333333,
+    "delay": 2.83333333333303,
+    "gate": 408,
+    "on": 530,
+    "in": 534,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 528.333333333333,
+    "delay": 2.83333333333303,
+    "gate": 408,
+    "on": 530,
+    "in": 534,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 528.333333333333,
+    "delay": 2.83333333333303,
+    "gate": 408,
+    "on": 530,
+    "in": 534,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 528.333333333333,
+    "delay": 2.83333333333303,
+    "gate": 408,
+    "on": 530,
+    "in": 534,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 528.333333333333,
+    "delay": 2.83333333333303,
+    "gate": 408,
+    "on": 530,
+    "in": 534,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 450,
+    "arr": 592,
+    "div": false
+   }
+  },
+  {
+   "id": 352,
+   "fn": "WN3371",
+   "mkt": "WN",
+   "op": "WN",
+   "org": "LAS",
+   "s_dep": 500,
+   "s_arr": 595,
+   "pax": 136,
+   "seats": 160,
+   "connPax": 6.8,
+   "downstream": 4,
+   "feat": {
+    "special": 0,
+    "connRisk": 1.55658380331273,
+    "downstream": 440.19833353823134,
+    "pax": 136,
+    "connRiskN": 0.08061267380119361,
+    "downstreamN": 1,
+    "paxN": 0.7472527472527473
+   },
+   "rbs": {
+    "cta": 621.6666666666642,
+    "delay": 15.666666666664241,
+    "gate": 541,
+    "on": 624,
+    "in": 628,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 599.9999999999981,
+    "delay": 18.999999999998067,
+    "gate": 519,
+    "on": 601,
+    "in": 605,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 584.9999999999984,
+    "delay": 3.9999999999984084,
+    "gate": 504,
+    "on": 589,
+    "in": 593,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 584.9999999999984,
+    "delay": 3.9999999999984084,
+    "gate": 504,
+    "on": 589,
+    "in": 593,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 596.6666666666648,
+    "delay": 15.66666666666481,
+    "gate": 516,
+    "on": 597,
+    "in": 601,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 523,
+    "arr": 612,
+    "div": false
+   }
+  },
+  {
+   "id": 567,
+   "fn": "DL2581",
+   "mkt": "DL",
+   "op": "DL",
+   "org": "LAX",
+   "s_dep": 505,
+   "s_arr": 599,
+   "pax": 132,
+   "seats": 148,
+   "connPax": 9.2,
+   "downstream": 5,
+   "feat": {
+    "special": 0,
+    "connRisk": 2.5539196979514416,
+    "downstream": 247.84876180834803,
+    "pax": 132,
+    "connRiskN": 0.13226290488649,
+    "downstreamN": 0.5630388461859597,
+    "paxN": 0.7252747252747253
+   },
+   "rbs": {
+    "cta": 623.3333333333309,
+    "delay": 16.83333333333087,
+    "gate": 542,
+    "on": 626,
+    "in": 629,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 624.9999999999975,
+    "delay": 18.4999999999975,
+    "gate": 544,
+    "on": 628,
+    "in": 631,
+    "div": false,
+    "mis": 2.787507738049884
+   },
+   "weighted": {
+    "cta": 599.9999999999981,
+    "delay": 13.499999999998067,
+    "gate": 519,
+    "on": 601,
+    "in": 604,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 599.9999999999981,
+    "delay": 13.499999999998067,
+    "gate": 519,
+    "on": 601,
+    "in": 604,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 608.3333333333312,
+    "delay": 21.83333333333121,
+    "gate": 527,
+    "on": 609,
+    "in": 612,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 499,
+    "arr": 588,
+    "div": false
+   }
+  },
+  {
+   "id": 620,
+   "fn": "UA2652",
+   "mkt": "UA",
+   "op": "UA",
+   "org": "SEA",
+   "s_dep": 575,
+   "s_arr": 712,
+   "pax": 135,
+   "seats": 155,
+   "connPax": 44.5,
+   "downstream": 3,
+   "feat": {
+    "special": 0,
+    "connRisk": 14.245561971235963,
+    "downstream": 199.52809325431775,
+    "pax": 135,
+    "connRiskN": 0.7377520168576598,
+    "downstreamN": 0.4532686247368283,
+    "paxN": 0.7417582417582418
+   },
+   "rbs": {
+    "cta": 714.9999999999955,
+    "delay": 0,
+    "gate": 575,
+    "on": 715,
+    "in": 720,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 714.9999999999955,
+    "delay": 0,
+    "gate": 575,
+    "on": 715,
+    "in": 720,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 714.9999999999955,
+    "delay": 0,
+    "gate": 575,
+    "on": 715,
+    "in": 720,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 714.9999999999955,
+    "delay": 0,
+    "gate": 575,
+    "on": 715,
+    "in": 720,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 716.6666666666621,
+    "delay": 1.6666666666620813,
+    "gate": 577,
+    "on": 718,
+    "in": 723,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 600,
+    "arr": 742,
+    "div": false
+   }
+  },
+  {
+   "id": 666,
+   "fn": "UA2166",
+   "mkt": "UA",
+   "op": "UA",
+   "org": "PHX",
+   "s_dep": 423,
+   "s_arr": 548,
+   "pax": 138,
+   "seats": 167,
+   "connPax": 45.5,
+   "downstream": 4,
+   "feat": {
+    "special": 0,
+    "connRisk": 10.777396497163473,
+    "downstream": 134.1634532059054,
+    "pax": 138,
+    "connRiskN": 0.5581419685872305,
+    "downstreamN": 0.3047795572680269,
+    "paxN": 0.7582417582417582
+   },
+   "rbs": {
+    "cta": 543.3333333333327,
+    "delay": 1.333333333332689,
+    "gate": 425,
+    "on": 545,
+    "in": 548,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 543.3333333333327,
+    "delay": 1.333333333332689,
+    "gate": 425,
+    "on": 545,
+    "in": 548,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 543.3333333333327,
+    "delay": 1.333333333332689,
+    "gate": 425,
+    "on": 545,
+    "in": 548,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 543.3333333333327,
+    "delay": 1.333333333332689,
+    "gate": 425,
+    "on": 545,
+    "in": 548,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 543.3333333333327,
+    "delay": 1.333333333332689,
+    "gate": 425,
+    "on": 545,
+    "in": 548,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 490,
+    "arr": 624,
+    "div": false
+   }
+  },
+  {
+   "id": 702,
+   "fn": "UA2650",
+   "mkt": "UA",
+   "op": "UA",
+   "org": "LAX",
+   "s_dep": 495,
+   "s_arr": 581,
+   "pax": 150,
+   "seats": 162,
+   "connPax": 49.5,
+   "downstream": 3,
+   "feat": {
+    "special": 0,
+    "connRisk": 17.684465769861102,
+    "downstream": 229.76042268635945,
+    "pax": 150,
+    "connRiskN": 0.9158466556186917,
+    "downstreamN": 0.5219475067967396,
+    "paxN": 0.8241758241758241
+   },
+   "rbs": {
+    "cta": 606.6666666666646,
+    "delay": 13.166666666664582,
+    "gate": 509,
+    "on": 608,
+    "in": 615,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 596.6666666666648,
+    "delay": 3.16666666666481,
+    "gate": 499,
+    "on": 598,
+    "in": 605,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 596.6666666666648,
+    "delay": 3.16666666666481,
+    "gate": 499,
+    "on": 598,
+    "in": 605,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 596.6666666666648,
+    "delay": 3.16666666666481,
+    "gate": 499,
+    "on": 598,
+    "in": 605,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 598.3333333333314,
+    "delay": 4.8333333333314386,
+    "gate": 500,
+    "on": 599,
+    "in": 606,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 528,
+    "arr": 636,
+    "div": false
+   }
+  },
+  {
+   "id": 707,
+   "fn": "DL2272",
+   "mkt": "DL",
+   "op": "DL",
+   "org": "LAX",
+   "s_dep": 640,
+   "s_arr": 725,
+   "pax": 132,
+   "seats": 148,
+   "connPax": 9.2,
+   "downstream": 3,
+   "feat": {
+    "special": 0,
+    "connRisk": 3.077916230600106,
+    "downstream": 251.91381980896955,
+    "pax": 132,
+    "connRiskN": 0.15939974227967518,
+    "downstreamN": 0.5722734517964521,
+    "paxN": 0.7252747252747253
+   },
+   "rbs": {
+    "cta": 711.6666666666622,
+    "delay": 3.166666666662195,
+    "gate": 644,
+    "on": 713,
+    "in": 718,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 711.6666666666622,
+    "delay": 3.166666666662195,
+    "gate": 644,
+    "on": 713,
+    "in": 718,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 711.6666666666622,
+    "delay": 3.166666666662195,
+    "gate": 644,
+    "on": 713,
+    "in": 718,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 711.6666666666622,
+    "delay": 3.166666666662195,
+    "gate": 644,
+    "on": 713,
+    "in": 718,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 711.6666666666622,
+    "delay": 3.166666666662195,
+    "gate": 644,
+    "on": 713,
+    "in": 718,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 639,
+    "arr": 711,
+    "div": false
+   }
+  },
+  {
+   "id": 723,
+   "fn": "AS3439",
+   "mkt": "AS",
+   "op": "OO",
+   "org": "LAX",
+   "s_dep": 500,
+   "s_arr": 587,
+   "pax": 68,
+   "seats": 76,
+   "connPax": 5.4,
+   "downstream": 3,
+   "feat": {
+    "special": 0,
+    "connRisk": 1.6260420519518024,
+    "downstream": 36.14293493112265,
+    "pax": 68,
+    "connRiskN": 0.08420979149471416,
+    "downstreamN": 0.08210602398380872,
+    "paxN": 0.37362637362637363
+   },
+   "rbs": {
+    "cta": 613.3333333333311,
+    "delay": 19.833333333331097,
+    "gate": 545,
+    "on": 614,
+    "in": 617,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 626.6666666666641,
+    "delay": 33.16666666666413,
+    "gate": 559,
+    "on": 629,
+    "in": 632,
+    "div": false,
+    "mis": 1.237052041294746
+   },
+   "weighted": {
+    "cta": 628.3333333333308,
+    "delay": 34.833333333330756,
+    "gate": 560,
+    "on": 631,
+    "in": 634,
+    "div": false,
+    "mis": 1.237052041294746
+   },
+   "wcap": {
+    "cta": 628.3333333333308,
+    "delay": 34.833333333330756,
+    "gate": 560,
+    "on": 631,
+    "in": 634,
+    "div": false,
+    "mis": 1.237052041294746
+   },
+   "optimal": {
+    "cta": 621.6666666666642,
+    "delay": 28.16666666666424,
+    "gate": 554,
+    "on": 624,
+    "in": 627,
+    "div": false,
+    "mis": 1.237052041294746
+   },
+   "actual": {
+    "dep": 561,
+    "arr": 640,
+    "div": false
+   }
+  },
+  {
+   "id": 743,
+   "fn": "AS3440",
+   "mkt": "AS",
+   "op": "OO",
+   "org": "SNA",
+   "s_dep": 525,
+   "s_arr": 612,
+   "pax": 65,
+   "seats": 75,
+   "connPax": 5.2,
+   "downstream": 4,
+   "feat": {
+    "special": 0,
+    "connRisk": 1.7956321781369289,
+    "downstream": 86.27368811671226,
+    "pax": 65,
+    "connRiskN": 0.09299255891974449,
+    "downstreamN": 0.195988220635141,
+    "paxN": 0.35714285714285715
+   },
+   "rbs": {
+    "cta": 624.9999999999975,
+    "delay": 10.999999999997499,
+    "gate": 536,
+    "on": 628,
+    "in": 639,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 628.3333333333308,
+    "delay": 14.333333333330756,
+    "gate": 540,
+    "on": 631,
+    "in": 642,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 631.666666666664,
+    "delay": 17.666666666664014,
+    "gate": 543,
+    "on": 634,
+    "in": 645,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 631.666666666664,
+    "delay": 17.666666666664014,
+    "gate": 543,
+    "on": 634,
+    "in": 645,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 628.3333333333308,
+    "delay": 14.333333333330756,
+    "gate": 540,
+    "on": 631,
+    "in": 642,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 559,
+    "arr": 660,
+    "div": false
+   }
+  },
+  {
+   "id": 749,
+   "fn": "UA2480",
+   "mkt": "UA",
+   "op": "UA",
+   "org": "SNA",
+   "s_dep": 440,
+   "s_arr": 528,
+   "pax": 113,
+   "seats": 151,
+   "connPax": 37.3,
+   "downstream": 3,
+   "feat": {
+    "special": 0,
+    "connRisk": 8.321244739064747,
+    "downstream": 117.32304793928346,
+    "pax": 113,
+    "connRiskN": 0.43094228935347356,
+    "downstreamN": 0.2665231533165128,
+    "paxN": 0.6208791208791209
+   },
+   "rbs": {
+    "cta": 524.9999999999998,
+    "delay": 0,
+    "gate": 440,
+    "on": 525,
+    "in": 531,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 524.9999999999998,
+    "delay": 0,
+    "gate": 440,
+    "on": 525,
+    "in": 531,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 524.9999999999998,
+    "delay": 0,
+    "gate": 440,
+    "on": 525,
+    "in": 531,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 524.9999999999998,
+    "delay": 0,
+    "gate": 440,
+    "on": 525,
+    "in": 531,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 524.9999999999998,
+    "delay": 0,
+    "gate": 440,
+    "on": 525,
+    "in": 531,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 431,
+    "arr": 519,
+    "div": false
+   }
+  },
+  {
+   "id": 763,
+   "fn": "UA1240",
+   "mkt": "UA",
+   "op": "UA",
+   "org": "SEA",
+   "s_dep": 420,
+   "s_arr": 548,
+   "pax": 135,
+   "seats": 155,
+   "connPax": 44.6,
+   "downstream": 1,
+   "feat": {
+    "special": 0,
+    "connRisk": 10.724457815000717,
+    "downstream": 0.014527684297308842,
+    "pax": 135,
+    "connRiskN": 0.5554003695113767,
+    "downstreamN": 0.000033002588130077754,
+    "paxN": 0.7417582417582418
+   },
+   "rbs": {
+    "cta": 566.6666666666655,
+    "delay": 17.666666666665492,
+    "gate": 438,
+    "on": 572,
+    "in": 578,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 606.6666666666646,
+    "delay": 12.666666666664582,
+    "gate": 478,
+    "on": 608,
+    "in": 614,
+    "div": false,
+    "mis": 2.7433627024935583
+   },
+   "weighted": {
+    "cta": 601.6666666666647,
+    "delay": 7.666666666664696,
+    "gate": 473,
+    "on": 602,
+    "in": 608,
+    "div": false,
+    "mis": 2.7433627024935583
+   },
+   "wcap": {
+    "cta": 601.6666666666647,
+    "delay": 7.666666666664696,
+    "gate": 473,
+    "on": 602,
+    "in": 608,
+    "div": false,
+    "mis": 2.7433627024935583
+   },
+   "optimal": {
+    "cta": 611.6666666666645,
+    "delay": 17.66666666666447,
+    "gate": 483,
+    "on": 612,
+    "in": 618,
+    "div": false,
+    "mis": 2.7433627024935583
+   },
+   "actual": {
+    "dep": 482,
+    "arr": 618,
+    "div": false
+   }
+  },
+  {
+   "id": 809,
+   "fn": "AS1166",
+   "mkt": "AS",
+   "op": "AS",
+   "org": "SEA",
+   "s_dep": 420,
+   "s_arr": 553,
+   "pax": 137,
+   "seats": 174,
+   "connPax": 11,
+   "downstream": 1,
+   "feat": {
+    "special": 0,
+    "connRisk": 3.056340890934928,
+    "downstream": 29.18902476717386,
+    "pax": 137,
+    "connRiskN": 0.15828239426739504,
+    "downstreamN": 0.06630880342630553,
+    "paxN": 0.7527472527472527
+   },
+   "rbs": {
+    "cta": 583.3333333333318,
+    "delay": 11.33333333333178,
+    "gate": 447,
+    "on": 587,
+    "in": 592,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 584.9999999999984,
+    "delay": 12.999999999998408,
+    "gate": 448,
+    "on": 589,
+    "in": 594,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 608.3333333333312,
+    "delay": 6.333333333331211,
+    "gate": 472,
+    "on": 609,
+    "in": 614,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 608.3333333333312,
+    "delay": 6.333333333331211,
+    "gate": 472,
+    "on": 609,
+    "in": 614,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 599.9999999999981,
+    "delay": 27.999999999998067,
+    "gate": 463,
+    "on": 600,
+    "in": 605,
+    "div": false,
+    "mis": 1.2598412523975135
+   },
+   "actual": {
+    "dep": 458,
+    "arr": 602,
+    "div": false
+   }
+  },
+  {
+   "id": 867,
+   "fn": "AA4885",
+   "mkt": "AA",
+   "op": "OO",
+   "org": "LAX",
+   "s_dep": 531,
+   "s_arr": 620,
+   "pax": 68,
+   "seats": 76,
+   "connPax": 4.8,
+   "downstream": 3,
+   "feat": {
+    "special": 0,
+    "connRisk": 0.9784775728604759,
+    "downstream": 48.24737920766155,
+    "pax": 68,
+    "connRiskN": 0.05067359253958397,
+    "downstreamN": 0.10960372980028843,
+    "paxN": 0.37362637362637363
+   },
+   "rbs": {
+    "cta": 631.666666666664,
+    "delay": 2.166666666664014,
+    "gate": 534,
+    "on": 634,
+    "in": 639,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 631.666666666664,
+    "delay": 2.166666666664014,
+    "gate": 534,
+    "on": 634,
+    "in": 639,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 633.3333333333306,
+    "delay": 3.8333333333306427,
+    "gate": 535,
+    "on": 636,
+    "in": 641,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 633.3333333333306,
+    "delay": 3.8333333333306427,
+    "gate": 535,
+    "on": 636,
+    "in": 641,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 631.666666666664,
+    "delay": 2.166666666664014,
+    "gate": 534,
+    "on": 634,
+    "in": 639,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 523,
+    "arr": 632,
+    "div": false
+   }
+  },
+  {
+   "id": 954,
+   "fn": "UA5519",
+   "mkt": "UA",
+   "op": "OO",
+   "org": "SMF",
+   "s_dep": 609,
+   "s_arr": 665,
+   "pax": 60,
+   "seats": 71,
+   "connPax": 19.8,
+   "downstream": 3,
+   "feat": {
+    "special": 0,
+    "connRisk": 3.188801930736764,
+    "downstream": 109.80833668130276,
+    "pax": 60,
+    "connRiskN": 0.16514231312957722,
+    "downstreamN": 0.24945195907191203,
+    "paxN": 0.32967032967032966
+   },
+   "rbs": {
+    "cta": 664.9999999999966,
+    "delay": 0.9999999999965894,
+    "gate": 610,
+    "on": 665,
+    "in": 681,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 664.9999999999966,
+    "delay": 0.9999999999965894,
+    "gate": 610,
+    "on": 665,
+    "in": 681,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 664.9999999999966,
+    "delay": 0.9999999999965894,
+    "gate": 610,
+    "on": 665,
+    "in": 681,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 664.9999999999966,
+    "delay": 0.9999999999965894,
+    "gate": 610,
+    "on": 665,
+    "in": 681,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 664.9999999999966,
+    "delay": 0.9999999999965894,
+    "gate": 610,
+    "on": 665,
+    "in": 681,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 598,
+    "arr": 671,
+    "div": false
+   }
+  },
+  {
+   "id": 959,
+   "fn": "UA5651",
+   "mkt": "UA",
+   "op": "OO",
+   "org": "BOI",
+   "s_dep": 450,
+   "s_arr": 562,
+   "pax": 56,
+   "seats": 63,
+   "connPax": 18.4,
+   "downstream": 6,
+   "feat": {
+    "special": 0,
+    "connRisk": 4.90658450391521,
+    "downstream": 103.59763912229691,
+    "pax": 56,
+    "connRiskN": 0.25410318111388086,
+    "downstreamN": 0.23534309702991965,
+    "paxN": 0.3076923076923077
+   },
+   "rbs": {
+    "cta": 596.6666666666648,
+    "delay": 32.66666666666481,
+    "gate": 498,
+    "on": 597,
+    "in": 601,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 604.999999999998,
+    "delay": 10.999999999997954,
+    "gate": 506,
+    "on": 606,
+    "in": 610,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 606.6666666666646,
+    "delay": 12.666666666664582,
+    "gate": 508,
+    "on": 608,
+    "in": 612,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 606.6666666666646,
+    "delay": 12.666666666664582,
+    "gate": 508,
+    "on": 608,
+    "in": 612,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 604.999999999998,
+    "delay": 10.999999999997954,
+    "gate": 506,
+    "on": 605,
+    "in": 609,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 523,
+    "arr": 636,
+    "div": false
+   }
+  },
+  {
+   "id": 984,
+   "fn": "F92793",
+   "mkt": "F9",
+   "op": "F9",
+   "org": "PHX",
+   "s_dep": 410,
+   "s_arr": 536,
+   "pax": 171,
+   "seats": 215,
+   "connPax": 8.6,
+   "downstream": 2,
+   "feat": {
+    "special": 0,
+    "connRisk": 1.228505959478675,
+    "downstream": 239.48267651060655,
+    "pax": 171,
+    "connRiskN": 0.06362211270830001,
+    "downstreamN": 0.5440335827391483,
+    "paxN": 0.9395604395604396
+   },
+   "rbs": {
+    "cta": 515,
+    "delay": 0,
+    "gate": 410,
+    "on": 515,
+    "in": 526,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 515,
+    "delay": 0,
+    "gate": 410,
+    "on": 515,
+    "in": 526,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 515,
+    "delay": 0,
+    "gate": 410,
+    "on": 515,
+    "in": 526,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 515,
+    "delay": 0,
+    "gate": 410,
+    "on": 515,
+    "in": 526,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 515,
+    "delay": 0,
+    "gate": 410,
+    "on": 515,
+    "in": 526,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 410,
+    "arr": 533,
+    "div": false
+   }
+  },
+  {
+   "id": 990,
+   "fn": "B62735",
+   "mkt": "B6",
+   "op": "B6",
+   "org": "LAX",
+   "s_dep": 585,
+   "s_arr": 675,
+   "pax": 125,
+   "seats": 162,
+   "connPax": 6.3,
+   "downstream": 3,
+   "feat": {
+    "special": 0,
+    "connRisk": 2.379840920158536,
+    "downstream": 132.94006471657318,
+    "pax": 125,
+    "connRiskN": 0.12324767827288595,
+    "downstreamN": 0.3020003816189534,
+    "paxN": 0.6868131868131868
+   },
+   "rbs": {
+    "cta": 676.666666666663,
+    "delay": 3.166666666662991,
+    "gate": 589,
+    "on": 678,
+    "in": 682,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 676.666666666663,
+    "delay": 3.166666666662991,
+    "gate": 589,
+    "on": 678,
+    "in": 682,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 676.666666666663,
+    "delay": 3.166666666662991,
+    "gate": 589,
+    "on": 678,
+    "in": 682,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 676.666666666663,
+    "delay": 3.166666666662991,
+    "gate": 589,
+    "on": 678,
+    "in": 682,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 676.666666666663,
+    "delay": 3.166666666662991,
+    "gate": 589,
+    "on": 678,
+    "in": 682,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 589,
+    "arr": 682,
+    "div": false
+   }
+  },
+  {
+   "id": 1003,
+   "fn": "AS2106",
+   "mkt": "AS",
+   "op": "QX",
+   "org": "RDM",
+   "s_dep": 465,
+   "s_arr": 560,
+   "pax": 65,
+   "seats": 76,
+   "connPax": 5.2,
+   "downstream": 4,
+   "feat": {
+    "special": 0,
+    "connRisk": 1.509579169843771,
+    "downstream": 154.80718452183365,
+    "pax": 65,
+    "connRiskN": 0.07817838842772787,
+    "downstreamN": 0.35167598949664947,
+    "paxN": 0.35714285714285715
+   },
+   "rbs": {
+    "cta": 584.9999999999984,
+    "delay": 20.99999999999841,
+    "gate": 486,
+    "on": 589,
+    "in": 593,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 583.3333333333318,
+    "delay": 19.33333333333178,
+    "gate": 485,
+    "on": 587,
+    "in": 591,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 611.6666666666645,
+    "delay": 17.66666666666447,
+    "gate": 513,
+    "on": 613,
+    "in": 617,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 611.6666666666645,
+    "delay": 17.66666666666447,
+    "gate": 513,
+    "on": 613,
+    "in": 617,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 581.6666666666652,
+    "delay": 17.66666666666515,
+    "gate": 483,
+    "on": 585,
+    "in": 589,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 503,
+    "arr": 622,
+    "div": false
+   }
+  },
+  {
+   "id": 1062,
+   "fn": "UA242",
+   "mkt": "UA",
+   "op": "UA",
+   "org": "LAS",
+   "s_dep": 480,
+   "s_arr": 578,
+   "pax": 147,
+   "seats": 170,
+   "connPax": 48.5,
+   "downstream": 3,
+   "feat": {
+    "special": 0,
+    "connRisk": 16.80033397701105,
+    "downstream": 224.53219590911027,
+    "pax": 147,
+    "connRiskN": 0.8700590612324443,
+    "downstreamN": 0.5100705268562985,
+    "paxN": 0.8076923076923077
+   },
+   "rbs": {
+    "cta": 604.999999999998,
+    "delay": 9.999999999997954,
+    "gate": 505,
+    "on": 605,
+    "in": 608,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 581.6666666666652,
+    "delay": 1.6666666666651508,
+    "gate": 482,
+    "on": 585,
+    "in": 588,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 581.6666666666652,
+    "delay": 1.6666666666651508,
+    "gate": 482,
+    "on": 585,
+    "in": 588,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 581.6666666666652,
+    "delay": 1.6666666666651508,
+    "gate": 482,
+    "on": 585,
+    "in": 588,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 584.9999999999984,
+    "delay": 4.999999999998408,
+    "gate": 485,
+    "on": 589,
+    "in": 592,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 524,
+    "arr": 625,
+    "div": false
+   }
+  },
+  {
+   "id": 1115,
+   "fn": "UA1734",
+   "mkt": "UA",
+   "op": "UA",
+   "org": "SAN",
+   "s_dep": 465,
+   "s_arr": 565,
+   "pax": 133,
+   "seats": 159,
+   "connPax": 43.9,
+   "downstream": 4,
+   "feat": {
+    "special": 0,
+    "connRisk": 12.262931856540167,
+    "downstream": 188.91653754802664,
+    "pax": 133,
+    "connRiskN": 0.6350751713423366,
+    "downstreamN": 0.42916231878833133,
+    "paxN": 0.7307692307692307
+   },
+   "rbs": {
+    "cta": 598.3333333333314,
+    "delay": 14.333333333331439,
+    "gate": 510,
+    "on": 599,
+    "in": 603,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 566.6666666666655,
+    "delay": 12.666666666665492,
+    "gate": 478,
+    "on": 572,
+    "in": 576,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 566.6666666666655,
+    "delay": 12.666666666665492,
+    "gate": 478,
+    "on": 572,
+    "in": 576,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 566.6666666666655,
+    "delay": 12.666666666665492,
+    "gate": 478,
+    "on": 572,
+    "in": 576,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 583.3333333333318,
+    "delay": 29.33333333333178,
+    "gate": 495,
+    "on": 587,
+    "in": 591,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 484,
+    "arr": 573,
+    "div": false
+   }
+  },
+  {
+   "id": 1132,
+   "fn": "UA360",
+   "mkt": "UA",
+   "op": "UA",
+   "org": "DEN",
+   "s_dep": 405,
+   "s_arr": 567,
+   "pax": 182,
+   "seats": 217,
+   "connPax": 60.1,
+   "downstream": 2,
+   "feat": {
+    "special": 0,
+    "connRisk": 17.5639627338821,
+    "downstream": 232.65005063630383,
+    "pax": 182,
+    "connRiskN": 0.9096060202537629,
+    "downstreamN": 0.5285118841007564,
+    "paxN": 1
+   },
+   "rbs": {
+    "cta": 601.6666666666647,
+    "delay": 22.666666666664696,
+    "gate": 458,
+    "on": 602,
+    "in": 609,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 561.6666666666656,
+    "delay": 12.666666666665606,
+    "gate": 418,
+    "on": 565,
+    "in": 572,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 561.6666666666656,
+    "delay": 12.666666666665606,
+    "gate": 418,
+    "on": 565,
+    "in": 572,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 561.6666666666656,
+    "delay": 12.666666666665606,
+    "gate": 418,
+    "on": 565,
+    "in": 572,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 561.6666666666656,
+    "delay": 12.666666666665606,
+    "gate": 418,
+    "on": 565,
+    "in": 572,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 400,
+    "arr": 555,
+    "div": false
+   }
+  },
+  {
+   "id": 1151,
+   "fn": "UA5392",
+   "mkt": "UA",
+   "op": "OO",
+   "org": "TUS",
+   "s_dep": 420,
+   "s_arr": 556,
+   "pax": 65,
+   "seats": 71,
+   "connPax": 21.4,
+   "downstream": 2,
+   "feat": {
+    "special": 0,
+    "connRisk": 5.779547086983721,
+    "downstream": 42.25116988070174,
+    "pax": 65,
+    "connRiskN": 0.2993123422266867,
+    "downstreamN": 0.09598212137945818,
+    "paxN": 0.35714285714285715
+   },
+   "rbs": {
+    "cta": 684.9999999999961,
+    "delay": 0,
+    "gate": 559,
+    "on": 685,
+    "in": 699,
+    "div": false,
+    "mis": 18.20992149567642
+   },
+   "today": {
+    "cta": 684.9999999999961,
+    "delay": 0,
+    "gate": 559,
+    "on": 685,
+    "in": 699,
+    "div": false,
+    "mis": 18.20992149567642
+   },
+   "weighted": {
+    "cta": 686.6666666666628,
+    "delay": 1.6666666666627634,
+    "gate": 561,
+    "on": 687,
+    "in": 701,
+    "div": false,
+    "mis": 18.20992149567642
+   },
+   "wcap": {
+    "cta": 686.6666666666628,
+    "delay": 1.6666666666627634,
+    "gate": 561,
+    "on": 687,
+    "in": 701,
+    "div": false,
+    "mis": 18.20992149567642
+   },
+   "optimal": {
+    "cta": 684.9999999999961,
+    "delay": 0,
+    "gate": 559,
+    "on": 685,
+    "in": 699,
+    "div": false,
+    "mis": 18.20992149567642
+   },
+   "actual": {
+    "dep": 554,
+    "arr": 695,
+    "div": false
+   }
+  },
+  {
+   "id": 1155,
+   "fn": "WN600",
+   "mkt": "WN",
+   "op": "WN",
+   "org": "LAX",
+   "s_dep": 490,
+   "s_arr": 565,
+   "pax": 144,
+   "seats": 158,
+   "connPax": 7.2,
+   "downstream": 3,
+   "feat": {
+    "special": 0,
+    "connRisk": 2.5744097884421,
+    "downstream": 283.556155369915,
+    "pax": 144,
+    "connRiskN": 0.13332404979713672,
+    "downstreamN": 0.644155449410142,
+    "paxN": 0.7912087912087912
+   },
+   "rbs": {
+    "cta": 599.9999999999981,
+    "delay": 32.49999999999807,
+    "gate": 528,
+    "on": 601,
+    "in": 606,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 621.6666666666642,
+    "delay": 24.16666666666424,
+    "gate": 550,
+    "on": 624,
+    "in": 629,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 598.3333333333314,
+    "delay": 30.83333333333144,
+    "gate": 526,
+    "on": 599,
+    "in": 604,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 598.3333333333314,
+    "delay": 30.83333333333144,
+    "gate": 526,
+    "on": 599,
+    "in": 604,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 566.6666666666655,
+    "delay": 4.166666666665492,
+    "gate": 495,
+    "on": 575,
+    "in": 580,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 490,
+    "arr": 572,
+    "div": false
+   }
+  },
+  {
+   "id": 1160,
+   "fn": "UA1672",
+   "mkt": "UA",
+   "op": "UA",
+   "org": "DEN",
+   "s_dep": 537,
+   "s_arr": 700,
+   "pax": 182,
+   "seats": 217,
+   "connPax": 60.1,
+   "downstream": 1,
+   "feat": {
+    "special": 0,
+    "connRisk": 15.692641738052957,
+    "downstream": 99.23536738544371,
+    "pax": 182,
+    "connRiskN": 0.8126936736823448,
+    "downstreamN": 0.22543330999871922,
+    "paxN": 1
+   },
+   "rbs": {
+    "cta": 686.6666666666628,
+    "delay": 1.6666666666627634,
+    "gate": 539,
+    "on": 687,
+    "in": 694,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 686.6666666666628,
+    "delay": 1.6666666666627634,
+    "gate": 539,
+    "on": 687,
+    "in": 694,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 684.9999999999961,
+    "delay": 0,
+    "gate": 537,
+    "on": 685,
+    "in": 692,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 684.9999999999961,
+    "delay": 0,
+    "gate": 537,
+    "on": 685,
+    "in": 692,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 686.6666666666628,
+    "delay": 1.6666666666627634,
+    "gate": 539,
+    "on": 687,
+    "in": 694,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 534,
+    "arr": 687,
+    "div": false
+   }
+  },
+  {
+   "id": 1170,
+   "fn": "WN453",
+   "mkt": "WN",
+   "op": "WN",
+   "org": "BUR",
+   "s_dep": 560,
+   "s_arr": 640,
+   "pax": 104,
+   "seats": 143,
+   "connPax": 5.2,
+   "downstream": 3,
+   "feat": {
+    "special": 0,
+    "connRisk": 2.05999699754502,
+    "downstream": 240.75429888140312,
+    "pax": 104,
+    "connRiskN": 0.10668353714147684,
+    "downstreamN": 0.5469223314551542,
+    "paxN": 0.5714285714285714
+   },
+   "rbs": {
+    "cta": 633.3333333333306,
+    "delay": 7.333333333330643,
+    "gate": 568,
+    "on": 636,
+    "in": 640,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 633.3333333333306,
+    "delay": 7.333333333330643,
+    "gate": 568,
+    "on": 636,
+    "in": 640,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 626.6666666666641,
+    "delay": 0.6666666666641277,
+    "gate": 561,
+    "on": 629,
+    "in": 633,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 626.6666666666641,
+    "delay": 0.6666666666641277,
+    "gate": 561,
+    "on": 629,
+    "in": 633,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 633.3333333333306,
+    "delay": 7.333333333330643,
+    "gate": 568,
+    "on": 636,
+    "in": 640,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 595,
+    "arr": 664,
+    "div": false
+   }
+  },
+  {
+   "id": 1215,
+   "fn": "UA5401",
+   "mkt": "UA",
+   "op": "OO",
+   "org": "SNA",
+   "s_dep": 632,
+   "s_arr": 723,
+   "pax": 65,
+   "seats": 75,
+   "connPax": 21.5,
+   "downstream": 4,
+   "feat": {
+    "special": 0,
+    "connRisk": 8.26223656639282,
+    "downstream": 53.42271751087077,
+    "pax": 65,
+    "connRiskN": 0.427886362287367,
+    "downstreamN": 0.1213605628205564,
+    "paxN": 0.35714285714285715
+   },
+   "rbs": {
+    "cta": 796.6666666666603,
+    "delay": 0.6666666666602623,
+    "gate": 724,
+    "on": 796,
+    "in": 800,
+    "div": false,
+    "mis": 14.923500489935792
+   },
+   "today": {
+    "cta": 796.6666666666603,
+    "delay": 0.6666666666602623,
+    "gate": 724,
+    "on": 796,
+    "in": 800,
+    "div": false,
+    "mis": 14.923500489935792
+   },
+   "weighted": {
+    "cta": 796.6666666666603,
+    "delay": 0.6666666666602623,
+    "gate": 724,
+    "on": 796,
+    "in": 800,
+    "div": false,
+    "mis": 14.923500489935792
+   },
+   "wcap": {
+    "cta": 796.6666666666603,
+    "delay": 0.6666666666602623,
+    "gate": 724,
+    "on": 796,
+    "in": 800,
+    "div": false,
+    "mis": 14.923500489935792
+   },
+   "optimal": {
+    "cta": 796.6666666666603,
+    "delay": 0.6666666666602623,
+    "gate": 724,
+    "on": 796,
+    "in": 800,
+    "div": false,
+    "mis": 14.923500489935792
+   },
+   "actual": {
+    "dep": 740,
+    "arr": 816,
+    "div": false
+   }
+  },
+  {
+   "id": 1240,
+   "fn": "WN3421",
+   "mkt": "WN",
+   "op": "WN",
+   "org": "PHX",
+   "s_dep": 515,
+   "s_arr": 635,
+   "pax": 136,
+   "seats": 162,
+   "connPax": 6.8,
+   "downstream": 2,
+   "feat": {
+    "special": 0,
+    "connRisk": 2.6212412065840645,
+    "downstream": 261.25693496039764,
+    "pax": 136,
+    "connRiskN": 0.13574936466055174,
+    "downstreamN": 0.593498237170649,
+    "paxN": 0.7472527472527473
+   },
+   "rbs": {
+    "cta": 628.3333333333308,
+    "delay": 8.333333333330756,
+    "gate": 524,
+    "on": 631,
+    "in": 640,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 623.3333333333309,
+    "delay": 3.33333333333087,
+    "gate": 519,
+    "on": 626,
+    "in": 635,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 621.6666666666642,
+    "delay": 1.6666666666642413,
+    "gate": 517,
+    "on": 624,
+    "in": 633,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 621.6666666666642,
+    "delay": 1.6666666666642413,
+    "gate": 517,
+    "on": 624,
+    "in": 633,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 626.6666666666641,
+    "delay": 6.666666666664128,
+    "gate": 522,
+    "on": 629,
+    "in": 638,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 552,
+    "arr": 670,
+    "div": false
+   }
+  },
+  {
+   "id": 1247,
+   "fn": "WN2657",
+   "mkt": "WN",
+   "op": "WN",
+   "org": "SAN",
+   "s_dep": 440,
+   "s_arr": 530,
+   "pax": 111,
+   "seats": 152,
+   "connPax": 5.6,
+   "downstream": 3,
+   "feat": {
+    "special": 0,
+    "connRisk": 2.089156687266069,
+    "downstream": 346.64979050225884,
+    "pax": 111,
+    "connRiskN": 0.10819366499365178,
+    "downstreamN": 0.7874854675526667,
+    "paxN": 0.6098901098901099
+   },
+   "rbs": {
+    "cta": 526.6666666666664,
+    "delay": 0.6666666666664014,
+    "gate": 441,
+    "on": 527,
+    "in": 532,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 526.6666666666664,
+    "delay": 0.6666666666664014,
+    "gate": 441,
+    "on": 527,
+    "in": 532,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 526.6666666666664,
+    "delay": 0.6666666666664014,
+    "gate": 441,
+    "on": 527,
+    "in": 532,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 526.6666666666664,
+    "delay": 0.6666666666664014,
+    "gate": 441,
+    "on": 527,
+    "in": 532,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 526.6666666666664,
+    "delay": 0.6666666666664014,
+    "gate": 441,
+    "on": 527,
+    "in": 532,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 435,
+    "arr": 525,
+    "div": false
+   }
+  },
+  {
+   "id": 1272,
+   "fn": "UA693",
+   "mkt": "UA",
+   "op": "UA",
+   "org": "PDX",
+   "s_dep": 481,
+   "s_arr": 590,
+   "pax": 139,
+   "seats": 164,
+   "connPax": 45.9,
+   "downstream": 3,
+   "feat": {
+    "special": 0,
+    "connRisk": 19.309417860913108,
+    "downstream": 227.53238483846312,
+    "pax": 139,
+    "connRiskN": 1,
+    "downstreamN": 0.5168860659003424,
+    "paxN": 0.7637362637362637
+   },
+   "rbs": {
+    "cta": 616.6666666666644,
+    "delay": 19.666666666664355,
+    "gate": 515,
+    "on": 617,
+    "in": 622,
+    "div": false,
+    "mis": 4.844673852485976
+   },
+   "today": {
+    "cta": 598.3333333333314,
+    "delay": 15.333333333331439,
+    "gate": 497,
+    "on": 599,
+    "in": 604,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 583.3333333333318,
+    "delay": 0.3333333333317796,
+    "gate": 482,
+    "on": 587,
+    "in": 592,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 583.3333333333318,
+    "delay": 0.3333333333317796,
+    "gate": 482,
+    "on": 587,
+    "in": 592,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 601.6666666666647,
+    "delay": 18.666666666664696,
+    "gate": 500,
+    "on": 602,
+    "in": 607,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 509,
+    "arr": 629,
+    "div": false
+   }
+  },
+  {
+   "id": 1279,
+   "fn": "UA5383",
+   "mkt": "UA",
+   "op": "OO",
+   "org": "SBP",
+   "s_dep": 651,
+   "s_arr": 713,
+   "pax": 48,
+   "seats": 63,
+   "connPax": 15.8,
+   "downstream": 3,
+   "feat": {
+    "special": 0,
+    "connRisk": 5.150214255026669,
+    "downstream": 25.55379126761006,
+    "pax": 48,
+    "connRiskN": 0.2667203274652799,
+    "downstreamN": 0.05805063154649745,
+    "paxN": 0.26373626373626374
+   },
+   "rbs": {
+    "cta": 716.6666666666621,
+    "delay": 2.6666666666620813,
+    "gate": 654,
+    "on": 718,
+    "in": 724,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 716.6666666666621,
+    "delay": 2.6666666666620813,
+    "gate": 654,
+    "on": 718,
+    "in": 724,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 719.9999999999953,
+    "delay": 5.999999999995339,
+    "gate": 657,
+    "on": 721,
+    "in": 727,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 719.9999999999953,
+    "delay": 5.999999999995339,
+    "gate": 657,
+    "on": 721,
+    "in": 727,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 719.9999999999953,
+    "delay": 5.999999999995339,
+    "gate": 657,
+    "on": 721,
+    "in": 727,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 648,
+    "arr": 714,
+    "div": false
+   }
+  },
+  {
+   "id": 1319,
+   "fn": "UA1555",
+   "mkt": "UA",
+   "op": "UA",
+   "org": "LAX",
+   "s_dep": 625,
+   "s_arr": 711,
+   "pax": 150,
+   "seats": 162,
+   "connPax": 49.5,
+   "downstream": 2,
+   "feat": {
+    "special": 0,
+    "connRisk": 15.95994722124697,
+    "downstream": 104.52302321691215,
+    "pax": 150,
+    "connRiskN": 0.8265369435892591,
+    "downstreamN": 0.2374452951168074,
+    "paxN": 0.8241758241758241
+   },
+   "rbs": {
+    "cta": 718.3333333333287,
+    "delay": 0.8333333333287101,
+    "gate": 626,
+    "on": 720,
+    "in": 722,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 718.3333333333287,
+    "delay": 0.8333333333287101,
+    "gate": 626,
+    "on": 720,
+    "in": 722,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 718.3333333333287,
+    "delay": 0.8333333333287101,
+    "gate": 626,
+    "on": 720,
+    "in": 722,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 718.3333333333287,
+    "delay": 0.8333333333287101,
+    "gate": 626,
+    "on": 720,
+    "in": 722,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 718.3333333333287,
+    "delay": 0.8333333333287101,
+    "gate": 626,
+    "on": 720,
+    "in": 722,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 640,
+    "arr": 736,
+    "div": false
+   }
+  },
+  {
+   "id": 1433,
+   "fn": "AS1090",
+   "mkt": "AS",
+   "op": "AS",
+   "org": "SEA",
+   "s_dep": 580,
+   "s_arr": 714,
+   "pax": 137,
+   "seats": 174,
+   "connPax": 11,
+   "downstream": 3,
+   "feat": {
+    "special": 0,
+    "connRisk": 4.557419732062636,
+    "downstream": 297.0837202323394,
+    "pax": 137,
+    "connRiskN": 0.23602056596889678,
+    "downstreamN": 0.6748860629353963,
+    "paxN": 0.7527472527472527
+   },
+   "rbs": {
+    "cta": 719.9999999999953,
+    "delay": 5.999999999995339,
+    "gate": 586,
+    "on": 721,
+    "in": 729,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 719.9999999999953,
+    "delay": 5.999999999995339,
+    "gate": 586,
+    "on": 721,
+    "in": 729,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 716.6666666666621,
+    "delay": 2.6666666666620813,
+    "gate": 583,
+    "on": 718,
+    "in": 726,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 716.6666666666621,
+    "delay": 2.6666666666620813,
+    "gate": 583,
+    "on": 718,
+    "in": 726,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 714.9999999999955,
+    "delay": 0.9999999999954525,
+    "gate": 581,
+    "on": 715,
+    "in": 723,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 596,
+    "arr": 737,
+    "div": false
+   }
+  },
+  {
+   "id": 1447,
+   "fn": "AS1132",
+   "mkt": "AS",
+   "op": "AS",
+   "org": "SEA",
+   "s_dep": 480,
+   "s_arr": 612,
+   "pax": 137,
+   "seats": 174,
+   "connPax": 11,
+   "downstream": 2,
+   "feat": {
+    "special": 0,
+    "connRisk": 3.8407912351551254,
+    "downstream": 151.72504285003248,
+    "pax": 137,
+    "connRiskN": 0.1989076658250691,
+    "downstreamN": 0.34467427813843626,
+    "paxN": 0.7527472527472527
+   },
+   "rbs": {
+    "cta": 626.6666666666641,
+    "delay": 14.666666666664128,
+    "gate": 495,
+    "on": 629,
+    "in": 634,
+    "div": false,
+    "mis": 0
+   },
+   "today": {
+    "cta": 613.3333333333311,
+    "delay": 1.3333333333310975,
+    "gate": 482,
+    "on": 614,
+    "in": 619,
+    "div": false,
+    "mis": 0
+   },
+   "weighted": {
+    "cta": 613.3333333333311,
+    "delay": 1.3333333333310975,
+    "gate": 482,
+    "on": 614,
+    "in": 619,
+    "div": false,
+    "mis": 0
+   },
+   "wcap": {
+    "cta": 613.3333333333311,
+    "delay": 1.3333333333310975,
+    "gate": 482,
+    "on": 614,
+    "in": 619,
+    "div": false,
+    "mis": 0
+   },
+   "optimal": {
+    "cta": 623.3333333333309,
+    "delay": 11.33333333333087,
+    "gate": 492,
+    "on": 626,
+    "in": 631,
+    "div": false,
+    "mis": 0
+   },
+   "actual": {
+    "dep": 512,
+    "arr": 646,
+    "div": false
+   }
+  }
+ ],
+ "counts": {
+  "legs": 1538,
+  "core": 493,
+  "hubArr": 214,
+  "hubDep": 279,
+  "conns": 8925,
+  "connPax": 11393.836208554594,
+  "paxCore": 60546
+ },
+ "runtimeMs": 6265
+}
