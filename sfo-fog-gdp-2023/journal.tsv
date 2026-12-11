@@ -1,0 +1,41 @@
+time_ct	kind	event
+22:23	user	Asks for a simulation comparing his slot scheme with today's, with a real case
+22:23	skill	Loaded Shu's deep-research-report skill; it requires clarifying questions first
+22:23	chat	Sent 7 clarifying questions (answered by voice one by one until 22:30)
+22:30	plan	Created a 6-item task list
+22:31	tool	Shell network check: BTS data site blocked; asked Shu to allow it or attach
+22:31	research	Web searches: SFO GDP news, SFO airline shares, SFO stratus capacity (3 in parallel)
+22:31	research	Read 4 pages in parallel: Aug 2026 SFO GDP, 2026 SFO restriction, FAA AAR page (redirected), DWU airline shares
+22:32	research	Read MIT Lincoln Lab SFO stratus paper; searched advisory database
+22:32	research	Found 2023 and 2024 SFO low-ceiling GDP advisories; picked 26 Sep 2023
+22:33	research	Pulled KSFO hourly METARs for the day (Iowa Environmental Mesonet)
+22:33	research	Probed 20 FAA advisories for that date in batches of 4 to 6 to rebuild the timeline; found proposal, issue, ops plan, cancellation
+22:35	agents	Launched 2 research agents in parallel in the background: (A) GDP slot rules and allocation literature, (B) passenger, seat, connection and cost inputs
+22:36	build	Set up project folders, installed pandas/matplotlib/airportsdata; started process log
+22:37	build	Wrote the BTS-to-case data build script while agents research
+22:38	build	Wrote simulation engine v1 (engine.js): weather-capacity model, GDP planner, 3 allocators (RBS, weighted, cost-optimal Hungarian), minute-by-minute physics, passenger scoring
+22:38	chat	Explained real-case status and back-of-envelope metrics to Shu
+22:41	user	Shu offers his laptop's Chrome for downloads
+22:42	browser	Opened Claude in Chrome on Shu's laptop; navigated to BTS TranStats; found the Sep 2023 on-time file (31.5 MB) is downloadable there
+22:42	browser	Started an in-browser job: download zip, unzip with the browser's own decompressor, stream-filter rows for 25 to 27 Sep
+22:42	agents	Agent B (passenger and cost inputs) finished: 99 tool calls (33 searches, 66 page reads), 7.7 min, 39 sites
+22:44	agents	Agent A (GDP slot rules) finished: 97 tool calls (29 searches, 67 page reads, 1 shell), 9.8 min, 29 sites
+22:47	browser	In-browser job finished: 604,716 rows streamed and unzipped, 60,895 rows kept for 25 to 27 Sep
+22:48	browser	Filtered in the browser to SFO flights plus every leg of the 383 aircraft that touched SFO: 2,089 rows, 145 KB
+22:49	browser	Transfer problem: the browser-to-workspace channel truncates; switched to rendering 400-row chunks as page text with a checksum per chunk
+22:50	browser	Pulled 4 chunks (1,538 rows) through page text; every chunk matched its browser checksum on the first try
+22:57	browser	Second dataset: replayed the BTS T-100 download form inside the page (seats and passengers per route, Sep 2023): 37,290 route rows, kept 947 that match the case
+22:59	browser	T-100 transfer verified by checksum
+22:59	build	Rebuilt the data pipeline for the real files: 1,538 legs, 493 core SFO flights, 363 aircraft, 1,145 rotation links, seats from T-100 on every leg
+23:00	build	First full run of all three schemes on the real day; validation against observed delays
+23:01	build	Calibration sweep (7 variants): unseen background traffic is the key knob; 3 extra arrivals/h reproduces observed mean departure delay of held flights (27.0 vs 27.7 min) and arrival delay (7.2 vs 7.1 min)
+23:02	build	Added counterfactual runs (no weather; weather without a ground delay program) and a 9-case sensitivity grid
+23:04	build	Built the interactive page: canvas map (US outline projected offline), live status, scoreboard, 15-min landing chart, weight sliders and presets, flight table with per-flight story, event log, rules rendered from the parameter file
+23:05	check	Headless browser screenshots at laptop, phone and dark mode; fixed text encoding, map framing, phone overlays and the weather readout
+23:06	deliver	Published the simulation as an artifact and sent Shu the first results
+23:08	report	Made 7 report figures (matplotlib, palette checked with the colourblind validator) and rendered the three model equations
+23:10	report	Wrote and built the Word report (16 pages): rendered every page to check layout; swapped native Word equations for rendered images after they failed to display in the check, fixed list numbering and a legend overlap
+23:12	deliver	Sent the Word report to Shu
+23:13	process	Started this process document: timeline chart, pipeline diagram, task tables
+23:16	process	Pulled exact agent counts from their own logs (searches, page reads, sites, start and end times); corrected agent times in this journal
+23:24	deliver	Built, rendered and checked this process record (12 pages) and sent it to Shu

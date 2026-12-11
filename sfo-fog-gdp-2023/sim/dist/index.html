@@ -1,0 +1,1066 @@
+<meta charset="utf-8">
+<title>SFO fog day simulator</title>
+<meta name="claude:search" content="An interactive simulation of a real morning fog ground delay program at San Francisco airport on 26 September 2023, replaying 777 flights. Compare today's first-scheduled slot rule with a weighted passenger-priority scheme and a cost-optimal benchmark, adjust the weights, and watch held planes, circling planes and landings on an aeronautical-chart style map with live charts and a flight table. Also called an air traffic flow management or slot allocation simulator.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an ops tool a traffic manager or analyst would trust
+   IDEA an aeronautical sectional chart: paper ground, chart blue, chart magenta for control
+   PICTURE the live map of every inbound flight, held at origin, airborne, circling, landing
+   COLOUR chart paper, ink, magenta for the weighted scheme, chart blue for optimal, slate for today's rule
+   TYPE IBM Plex Sans for text, Plex Mono for times and flight numbers
+   LAYOUT laptop: map left, scoreboard right, chart and weights below, table last; phone: stacked */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf5,#0e1317);--panel:light-dark(#ffffff,#151c21);--ink:light-dark(#14202b,#e6ebee);--muted:light-dark(#5b6873,#97a4ad);
+--rule:light-dark(#dcdccf,#2a343b);--land:light-dark(#efe8d4,#1c252b);--state:light-dark(#d9cfb3,#2b363d);--water:light-dark(#e3edf2,#0f1a21);
+--rbs:light-dark(#5f6b75,#a3aeb6);--w:light-dark(#b3126a,#f06aaf);--opt:light-dark(#1d5fa6,#6aa8ec);--fog:light-dark(rgba(120,130,140,.32),rgba(170,180,190,.22));
+--good:light-dark(#1f7a4d,#5fcf95);--bad:light-dark(#b4441b,#f08a5d);--chip:light-dark(#f1efe6,#1d262c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:18px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1320px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:6px 0 8px;font-weight:700;max-width:24ch}
+h2{font-size:19px;margin:0 0 10px;letter-spacing:-.01em}
+.lede{color:var(--muted);max-width:78ch;margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:end}
+.heads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.head{border-top:3px solid var(--w);padding-top:6px}
+.head b{display:block;font-size:clamp(22px,2.6vw,32px);line-height:1.1;font-variant-numeric:tabular-nums}
+.head span{color:var(--muted);font-size:13px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-block:1px solid var(--rule)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:none;color:var(--ink);font:inherit;font-size:14px;padding:9px 12px;cursor:pointer;min-height:40px;display:flex;gap:6px;align-items:center}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed=true]{background:var(--chip);font-weight:600}
+.sw{width:10px;height:10px;border-radius:50%;display:inline-block}
+.btn{border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:8px;font:inherit;font-size:14px;padding:9px 12px;cursor:pointer;min-height:40px}
+.btn:hover,.seg button:hover{background:var(--chip)}
+.clock{font-size:22px;font-weight:500;font-variant-numeric:tabular-nums;min-width:5.2em}
+.scrub{flex:1 1 260px;display:flex;align-items:center;gap:10px}
+input[type=range]{width:100%;accent-color:var(--w);min-height:32px}
+select{font:inherit;font-size:14px;padding:8px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink)}
+.main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px}
+.fig{position:relative;min-height:420px;border-radius:12px;overflow:hidden;background:var(--water);border:1px solid var(--rule)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.legend{position:absolute;left:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;background:color-mix(in srgb,var(--panel) 88%,transparent);padding:6px 10px;border-radius:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.status{position:absolute;right:12px;top:10px;font-size:13px;background:color-mix(in srgb,var(--panel) 90%,transparent);padding:8px 10px;border-radius:8px;max-width:270px}
+.status b{font-weight:600}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;font-size:13px;color:var(--muted)}
+.kpi td:first-child{white-space:normal;color:var(--muted)}
+.kpi .cur{background:var(--chip)}
+.delta{font-size:12px;display:block}
+.up{color:var(--bad)}.down{color:var(--good)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px}
+.chart{position:relative;height:280px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:12px "IBM Plex Sans",sans-serif;fill:var(--muted);paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.sl{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:8px;align-items:center;margin:6px 0}
+.sl label{font-size:14px}.sl output{text-align:right;font-variant-numeric:tabular-nums}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.scroll{overflow-x:auto}
+.ft tr{cursor:pointer}.ft tr:hover td{background:var(--chip)}
+.ft tr.sel td{background:color-mix(in srgb,var(--w) 12%,var(--panel))}
+.tag{font-size:12px;padding:1px 6px;border-radius:5px;background:var(--chip);color:var(--muted)}
+.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.story div{border-top:3px solid var(--rbs);padding-top:6px;font-size:14px}
+.story div:nth-child(2){border-color:var(--w)}.story div:nth-child(3){border-color:var(--opt)}
+.events li{margin:4px 0}.events time{font-family:"IBM Plex Mono",monospace;margin-right:8px;color:var(--muted)}
+details summary{cursor:pointer;font-weight:600}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px;margin-top:10px;font-size:14px}
+.rules h3{font-size:15px;margin:0 0 4px}
+.rules code{font-size:12px}
+@media(max-width:900px){.top,.main,.grid2{grid-template-columns:minmax(0,1fr)}.fig{min-height:340px}}
+@media(max-width:600px){.heads{grid-template-columns:minmax(0,1fr)}.story{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 5px}.status{font-size:12px;max-width:62%;top:6px;right:6px;padding:6px 8px}.legend{font-size:12px;left:6px;bottom:6px;right:6px;gap:2px 10px}.fig{min-height:360px}}
+@media(prefers-reduced-motion:reduce){.bar{backdrop-filter:none}}
+</style>
+
+<header class="band"><div class="wrap top">
+  <div>
+    <div class="mono" style="color:var(--muted);font-size:13px">KSFO · Tuesday 26 September 2023 · marine stratus ground delay program</div>
+    <h1 id="headline">Who should land first when fog closes SFO's second runway?</h1>
+    <p class="lede" id="lede">777 real flights from the US on-time database. The FAA held SFO arrivals to 36 an hour from 08:30 until it cancelled the program at 11:13. Replay the day under today's first-scheduled rule, Shu's weighted priority, and the mathematically cheapest allocation.</p>
+  </div>
+  <div class="heads" id="heads"></div>
+</div></header>
+
+<div class="band bar"><div class="wrap">
+  <div class="seg" role="group" aria-label="Allocation scheme" id="schemeSeg">
+    <button data-s="rbs" aria-pressed="false"><span class="sw" style="background:var(--rbs)"></span>Today's rule</button>
+    <button data-s="weighted" aria-pressed="true"><span class="sw" style="background:var(--w)"></span>Shu's weighted</button>
+    <button data-s="optimal" aria-pressed="false"><span class="sw" style="background:var(--opt)"></span>Cost-optimal</button>
+  </div>
+  <button class="btn" id="play" aria-label="Play">▶ Play</button>
+  <select id="speed" aria-label="Playback speed"><option value="2">2 min/s</option><option value="5" selected>5 min/s</option><option value="12">12 min/s</option></select>
+  <div class="scrub"><span class="clock mono" id="clock">05:00</span><input type="range" id="t" min="300" max="960" step="1" value="300" aria-label="Time of day"></div>
+</div></div>
+
+<main>
+<section class="band"><div class="wrap main">
+  <div class="fig" id="mapBox"><canvas id="map"></canvas>
+    <div class="status" id="status"></div>
+    <div class="legend"><span><i style="background:var(--w)"></i>held at origin gate (ring size = planes)</span><span><i style="background:var(--ink)"></i>airborne to SFO</span><span><i style="background:var(--bad)"></i>circling SFO</span><span><i style="background:var(--fog)"></i>stratus below 3,500 ft</span></div>
+  </div>
+  <div class="panel">
+    <h2>Outcome of the whole day</h2>
+    <div class="scroll"><table class="kpi" id="kpi"></table></div>
+    <p class="note" id="kpiNote"></p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div class="panel">
+    <h2 id="chartTitle">SFO landings every 15 minutes</h2>
+    <div class="chart" id="chart"></div>
+    <p class="note">Bars: landings in the selected scheme. Grey steps: runway capacity from the weather model. Dots: scheduled arrivals (reporting carriers plus calibrated background traffic). Magenta band: ground delay program window as issued.</p>
+  </div>
+  <div class="panel">
+    <h2>Shu's weights</h2>
+    <div id="sliders"></div>
+    <div class="presets">
+      <button class="btn" data-p="shu">Shu's ranking</button>
+      <button class="btn" data-p="pax">Passengers only</button>
+      <button class="btn" data-p="conn">Connections only</button>
+      <button class="btn" data-p="flat">Schedule only</button>
+    </div>
+    <p class="note">Score for each held flight = sum of weight × normalised feature. Each arrival slot goes to the highest-scoring flight that can physically be there. The schedule weight grows with time already waited, so no flight waits forever. Tick a flight in the table below to mark it special (medical, team charter).</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap panel">
+  <h2>The 52 flights the program held, and what each rule did to them</h2>
+  <p class="note" style="margin-top:-4px">Click a row for its story. Delay = minutes past its earliest possible landing. Sorted by how much Shu's rule changes it.</p>
+  <div class="scroll"><table class="ft" id="ft"></table></div>
+  <div id="story"></div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div class="panel"><h2>The day, as it happened</h2><ul class="events" id="events" style="padding-left:18px;margin:0"></ul></div>
+  <div class="panel"><details open><summary>How the model works</summary><div class="rules" id="rules"></div></details></div>
+</div></section>
+</main>
+
+<script>
+/* =====================================================================
+   Parameters, weather and the GDP as issued. Every number carries its
+   source: [H] hard data from a cited source, [E] estimate or derived.
+   The engine reads only this object; nothing is hard-coded in it.
+   ===================================================================== */
+(function (root) {
+  "use strict";
+  const hm = (h, m) => h * 60 + m;          // clock time -> minutes after 00:00 PDT
+
+  const WEATHER = {
+    station: "KSFO",
+    source: "[H] Iowa Environmental Mesonet ASOS archive, METARs for 2023-09-26",
+    // ceiling = lowest BKN/OVC layer in ft; 99999 = no ceiling
+    obs: [
+      { t: hm(0, 56),  ceiling: 4200,  raw: "FEW024 BKN042 BKN055" },
+      { t: hm(1, 56),  ceiling: 2800,  raw: "FEW022 BKN028 BKN055" },
+      { t: hm(2, 56),  ceiling: 2200,  raw: "FEW006 BKN022 OVC030" },
+      { t: hm(3, 56),  ceiling: 2400,  raw: "FEW006 SCT014 OVC024" },
+      { t: hm(4, 56),  ceiling: 2200,  raw: "FEW008 BKN022 BKN030" },
+      { t: hm(5, 56),  ceiling: 1700,  raw: "5SM -RA BR FEW008 BKN017 OVC022" },
+      { t: hm(6, 56),  ceiling: 1700,  raw: "SCT005 OVC017" },
+      { t: hm(7, 56),  ceiling: 1500,  raw: "FEW005 BKN015" },
+      { t: hm(8, 56),  ceiling: 99999, raw: "FEW005 SCT009" },
+      { t: hm(9, 56),  ceiling: 1300,  raw: "FEW006 BKN013" },
+      { t: hm(10, 56), ceiling: 99999, raw: "FEW006 SCT013" },
+      { t: hm(11, 56), ceiling: 99999, raw: "FEW006 FEW014" },
+      { t: hm(12, 56), ceiling: 99999, raw: "FEW006 FEW015" },
+      { t: hm(13, 56), ceiling: 99999, raw: "FEW006 FEW015" },
+      { t: hm(16, 56), ceiling: 99999, raw: "FEW008 FEW024" },
+      { t: hm(23, 56), ceiling: 99999, raw: "CLR" },
+    ],
+  };
+
+  const PARAMS = {
+    capacity: {
+      // Stratus below 3,500 ft stops side-by-side approaches to 28L/28R
+      pairedApproachCeilingFt: 3500,   // [H] MIT Lincoln Lab (Clark 2009); FAA SFO capacity profile VFR minimum
+      aarPaired: 54,                   // [H] pre-2026 SFO peak clear-weather arrival rate (Travelers Today, Aug 2026)
+      aarSingleStream: 36,             // [H] program rate in ADVZY 036, the rate traffic managers expected
+      adr: 42,                         // [E] departures 1L/1R: FAA capacity profile 78 ops/hr in-trail minus 36 arrivals
+      burst: 2,                        // [E] runway can catch up at most 2 aircraft of unused capacity
+      clearRequiresNextObClear: true,  // [E] a break in the deck counts only if the next METAR is also clear
+      clearTransitionLagMin: 15,       // [E] time to reconfigure to paired approaches after clearing
+    },
+    gdp: {
+      issueAt: hm(5, 58),              // [H] ADVZY 036 signed 12:58Z
+      start: hm(8, 30), end: hm(11, 59), // [H] arrivals estimated 1530Z-1859Z
+      programRate: 36,                 // [H] ADVZY 036
+      postProgramRate: 54,             // [E] planners expected paired approaches after the program
+      slotHorizonAfterMin: 240,        // [E] slots generated past the program end to absorb overflow
+      scopeNm: 1000,                   // [H] DEP SCOPE 1000, all contiguous US departures
+      includeAirports: ["YVR", "YYC"], // [H] Canadian departure airports included
+      exemptDepartingWithinMin: 45,    // [E] reading of the advisory comment "TIME +45": flights departing within 45 min of issue exempt
+      cancelAt: hm(11, 13),            // [H] ADVZY 069 GDP CNX 18:13Z
+      releaseResponseMin: 15,          // [E] time for a released flight to close doors and push
+    },
+    taxi: { outNominal: 15, inNominal: 7, outCap: 45, inCap: 30 },    // [E] typical; flights' own BTS taxi times used where available
+    ete: { disturbedFrom: hm(5, 0), disturbedTo: hm(13, 0) },          // [E] window whose SFO air times include holding
+    exogenous: { useReportedCarrierDelay: true },                      // [H] BTS carrier/security delay fields
+    classes: { regionalMaxSeats: 90, widebodyMinSeats: 220 },
+    minTurn: { regional: 30, narrowbody: 40, widebody: 75 },           // [E] typical minimum turn times
+    seatsByOperator: { UA: 166, OO: 70, AS: 165, DL: 180, AA: 172, WN: 160, B6: 162, F9: 186, NK: 182, HA: 220, QX: 76, YX: 76, MQ: 65, _default: 150 }, // [E] fallback when T-100 route average missing
+    loadFactor: { _default: 0.816 },                                   // [H] BTS US domestic load factor Sep 2023 (FRED LOADFACTORD); used only if a route has no T-100 value
+    families: { OO: "UA", QX: "AS", YX: "UA", MQ: "AA", G7: "UA", ZW: "UA", PT: "AA", OH: "AA", "9E": "DL" },
+    connections: {
+      // [E] from DWU Consulting ranges: United domestic connecting 27-40% at SFO; SFO overall about 13%
+      share: { UA: 0.33, AS: 0.08, DL: 0.07, AA: 0.07, _default: 0.05 },
+      mctSellMin: 35,                  // [H] United dom-dom minimum connect time at SFO (OAG via ExpertFlyer, secondary)
+      misconnectBelowMin: 15,          // [H] Barnhart, Fearing & Vaze: misconnect when available connect time < 15 min
+      maxConnectMin: 240,              // [E] longest layover modelled
+      layoverDecayMin: 90,             // [E] passengers favour shorter layovers
+      reaccomSeatPenaltyMin: 30,       // [E] next flight may be full
+      reaccomDefaultMin: 320,          // [H] average delay of a disrupted morning passenger, 320.3 min (Barnhart et al., NEXTOR)
+    },
+    weighted: {
+      weights: { special: 3.0, connections: 1.0, downstream: 1.0, passengers: 0.6, schedule: 0.3 },
+      tightnessTauMin: 60,
+      agingHorizonMin: 120,
+    },
+    costs: {
+      paxValuePerHour: 60.5,          // [E] FAA/DOT all-purpose air $47.10/h (2015$) moved to 2023$ with CPI-U
+      // [H] FAA variable operating cost per block hour (YE Jun 2023) / 60 = airborne $/min; [E] at-gate = 0.5x (Westminster ratio)
+      airlineAirbornePerMin: { regional: 51, narrowbody: 85, widebody: 175 },
+      airlineGroundPerMin: { regional: 25, narrowbody: 43, widebody: 88 },
+      misconnectPerPax: 50,           // [E] rebooking handling and meal voucher; no US source found
+    },
+    // [E] Arrivals not in BTS (foreign and non-reporting carriers, cargo, GA): calibrated so that
+    // BTS wheels-on plus background equals 36/h in the saturated hours 09-11 (36-32=4, 36-26=10)
+    background: { arrivalsPerHour: { 6: 3, 7: 3, 8: 3, 9: 3, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3, 15: 3, 16: 3, 17: 3, 18: 3, 19: 3, 20: 3, 21: 3, 22: 3 } },
+    sim: { startMin: hm(0, 0), endMin: hm(30, 0) },
+  };
+
+  const API = { PARAMS, WEATHER, hm };
+  if (typeof module !== "undefined" && module.exports) module.exports = API; else root.GDPParams = API;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/* =====================================================================
+   SFO ground delay program simulator: engine
+   ---------------------------------------------------------------------
+   Pure functions, no DOM. Runs in the browser and in Node (for tests).
+
+   Time unit everywhere: minutes after 00:00 PDT on the case day.
+
+   Pipeline (one run = one allocation scheme):
+     1. prepare()     derive per-flight quantities from the case data
+                      and the parameter set (seats, pax, en-route time,
+                      scope, exemption, connections, rotations)
+     2. planGDP()     build arrival slots from the advisory, exempt
+                      flights take theirs first, the chosen allocator
+                      hands out the rest, EDCTs are computed
+     3. simulate()    minute-by-minute physical replay: gate holds,
+                      taxi, en route, SFO arrival and departure runway
+                      queues with weather-driven capacity, turnarounds,
+                      downstream legs, GDP cancellation release
+     4. score()       passenger outcomes (local, connecting, downstream),
+                      missed connections and re-accommodation, costs
+   ===================================================================== */
+(function (root) {
+  "use strict";
+
+  /* ---------- small utilities ---------- */
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const R_EARTH_NM = 3440.065;
+  function gcNm(a, b) {
+    const toR = Math.PI / 180;
+    const dLat = (b.lat - a.lat) * toR, dLon = (b.lon - a.lon) * toR;
+    const s = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * toR) * Math.cos(b.lat * toR) * Math.sin(dLon / 2) ** 2;
+    return 2 * R_EARTH_NM * Math.asin(Math.sqrt(s));
+  }
+  function median(xs) {
+    if (!xs.length) return null;
+    const s = xs.slice().sort((a, b) => a - b), m = s.length >> 1;
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  }
+
+  /* ---------- 1. weather and capacity model ---------- */
+  // Ceiling (ft) at time t from the METAR timeline (step function).
+  function ceilingAt(weather, t) {
+    let c = null;
+    for (const ob of weather.obs) { if (ob.t <= t) c = ob.ceiling; else break; }
+    return c == null ? 99999 : c;
+  }
+  // Paired (side-by-side) approaches available at time t?
+  // A low ceiling degrades capacity at once; a clear report restores it
+  // after a reconfiguration lag, and (optionally) only if the next report
+  // is also clear, which filters brief breaks in the deck.
+  function pairedAt(P, weather, t) {
+    const cap = P.capacity, obs = weather.obs;
+    let state = null, stateT = -Infinity;
+    for (let i = 0; i < obs.length; i++) {
+      const ok = obs[i].ceiling >= cap.pairedApproachCeilingFt;
+      const confirmed = ok && (!cap.clearRequiresNextObClear || i === obs.length - 1 || obs[i + 1].ceiling >= cap.pairedApproachCeilingFt);
+      const tt = confirmed ? obs[i].t + cap.clearTransitionLagMin : obs[i].t;
+      if (tt <= t && tt >= stateT) { state = confirmed; stateT = tt; }
+    }
+    return state == null ? true : state;
+  }
+  // Arrival acceptance rate (per hour) actually available at time t.
+  function arrivalRate(P, weather, t) {
+    const cap = P.capacity;
+    return pairedAt(P, weather, t) ? cap.aarPaired : cap.aarSingleStream;
+  }
+  function departureRate(P, weather, t) { return P.capacity.adr; }
+
+  /* ---------- 2. preparation ---------- */
+  function prepare(caseData, P) {
+    const hub = caseData.hub;
+    const ap = caseData.airports;
+    const H = ap[hub];
+    const F = caseData.flights.map(f => Object.assign({}, f));
+    const byId = new Map(F.map(f => [f.id, f]));
+
+    // en-route time model: each flight's own observed air time if it is
+    // not an SFO arrival in the disturbed period; otherwise the median
+    // air time on that origin-destination pair among undisturbed flights,
+    // falling back to a linear fit on distance from the same day.
+    const undisturbed = f => f.air != null && !(f.dst === hub && f.a_arr != null && f.a_arr > P.ete.disturbedFrom && f.a_arr < P.ete.disturbedTo);
+    const routeAir = new Map();
+    for (const f of F) if (undisturbed(f)) {
+      const k = f.org + ">" + f.dst;
+      (routeAir.get(k) || routeAir.set(k, []).get(k)).push(f.air);
+    }
+    const fit = linearFit(F.filter(f => undisturbed(f) && f.dist).map(f => [f.dist, f.air]));
+    for (const f of F) {
+      const k = f.org + ">" + f.dst;
+      if (undisturbed(f)) { f.ete = f.air; f.ete_src = "observed"; }
+      else if (routeAir.has(k)) { f.ete = median(routeAir.get(k)); f.ete_src = "route median"; }
+      else if (f.dist) { f.ete = Math.round(fit.a + fit.b * f.dist); f.ete_src = "distance fit"; }
+      else { f.ete = Math.max(30, (f.s_block || 90) - P.taxi.outNominal - P.taxi.inNominal); f.ete_src = "schedule"; }
+      f.taxiOut = f.taxi_out != null ? Math.min(f.taxi_out, P.taxi.outCap) : P.taxi.outNominal;
+      f.taxiIn = f.taxi_in != null ? Math.min(f.taxi_in, P.taxi.inCap) : P.taxi.inNominal;
+    }
+
+    // seats, load factor, passengers, aircraft class
+    for (const f of F) {
+      const seatsDefault = (P.seatsByOperator[f.op] || P.seatsByOperator._default);
+      f.seats = f.seats || seatsDefault;
+      f.lf = f.lf || (P.loadFactor[f.mkt] || P.loadFactor._default);
+      f.pax = Math.round(f.seats * f.lf);
+      f.cls = f.seats <= P.classes.regionalMaxSeats ? "regional" : f.seats >= P.classes.widebodyMinSeats ? "widebody" : "narrowbody";
+      f.minTurn = P.minTurn[f.cls];
+      f.exog = exogenousDelay(f, P);
+    }
+
+    // GDP scope: great-circle distance from origin to the hub
+    for (const f of F) {
+      const o = ap[f.org];
+      f.distNm = o && o.lat != null ? gcNm(o, H) : null;
+      f.intl = o && o.country && o.country !== "US";
+    }
+
+    // connections at the hub (estimated): see buildConnections
+    const conns = buildConnections(F, hub, P);
+
+    // downstream exposure: chain of later legs flown by the same aircraft
+    for (const f of F) f.downstream = [];
+    for (const f of F) {
+      let cur = f, slack = 0;
+      while (cur.next != null && byId.has(cur.next)) {
+        const nx = byId.get(cur.next);
+        slack += Math.max(0, nx.s_dep - cur.s_arr - P.taxi.inNominal - cur.minTurn);
+        f.downstream.push({ id: nx.id, slack, pax: nx.pax });
+        cur = nx;
+      }
+    }
+    return { F, byId, conns, hub, airports: ap };
+  }
+
+  function exogenousDelay(f, P) {
+    // Delay the flight would have had anyway, from causes outside the
+    // GDP (carrier and security), as reported by the airline to BTS.
+    if (!P.exogenous.useReportedCarrierDelay) return 0;
+    return (f.dly_carrier || 0) + (f.dly_security || 0);
+  }
+
+  function linearFit(pts) {
+    const n = pts.length;
+    if (n < 2) return { a: 20, b: 0.12 };
+    let sx = 0, sy = 0, sxx = 0, sxy = 0;
+    for (const [x, y] of pts) { sx += x; sy += y; sxx += x * x; sxy += x * y; }
+    const b = (n * sxy - sx * sy) / (n * sxx - sx * sx);
+    return { a: (sy - b * sx) / n, b };
+  }
+
+  /* Connecting passengers: each inbound hub flight sends a share of its
+     passengers onward on same-family outbound flights that leave between
+     MCT and maxConnect after its scheduled arrival, split in proportion
+     to outbound seats. Deterministic, so every scheme sees identical
+     passengers. */
+  function buildConnections(F, hub, P) {
+    const fam = f => P.families[f.mkt] || f.mkt;
+    const out = F.filter(f => f.org === hub && !f.cxl);
+    const bundles = [];
+    for (const a of F) {
+      if (a.dst !== hub || a.cxl) continue;
+      const share = P.connections.share[fam(a)] ?? P.connections.share._default;
+      const nConn = a.pax * share;
+      if (nConn < 0.5) continue;
+      const cands = out.filter(b => fam(b) === fam(a) && b.dst !== a.org &&
+        b.s_dep - a.s_arr >= P.connections.mctSellMin && b.s_dep - a.s_arr <= P.connections.maxConnectMin);
+      const w = cands.reduce((s, b) => s + b.seats * connTimeWeight(b.s_dep - a.s_arr, P), 0);
+      if (!w) continue;
+      for (const b of cands) {
+        const n = nConn * b.seats * connTimeWeight(b.s_dep - a.s_arr, P) / w;
+        // slack = how much inbound delay this connection survives if the outbound leaves on time
+        if (n > 0.05) bundles.push({ from: a.id, to: b.id, n, schedSlack: b.s_dep - a.s_arr - P.connections.misconnectBelowMin });
+      }
+    }
+    return bundles;
+  }
+  // Passengers prefer shorter connections: weight decays with layover.
+  function connTimeWeight(layover, P) { return Math.exp(-(layover - P.connections.mctSellMin) / P.connections.layoverDecayMin); }
+
+  /* ---------- 3. GDP planning ---------- */
+  function planGDP(ctx, P, weather, scheme, opts) {
+    const { F, hub } = ctx;
+    const g = P.gdp;
+    const issue = g.issueAt;
+    const inbound = F.filter(f => f.dst === hub && !f.cxl && f.s_arr != null);
+
+    // earliest runway time of arrival, from the filed schedule
+    for (const f of inbound) f.erta = f.s_dep + P.taxi.outNominal + f.ete;
+
+    const inProgram = f => g.enabled !== false && f.erta >= g.start && f.erta <= g.end;
+    const exemptReason = f => {
+      if (f.s_dep + P.taxi.outNominal <= issue) return "airborne at issue";
+      if (f.s_dep <= issue + g.exemptDepartingWithinMin) return "departing soon after issue";
+      if (f.intl && !g.includeAirports.includes(f.org)) return "international";
+      if (f.distNm == null || f.distNm > g.scopeNm) {
+        if (!g.includeAirports.includes(f.org)) return "outside scope";
+      }
+      return null;
+    };
+
+    // slot grid: program rate inside the window, planned post-program rate after
+    const slots = [];
+    let t = g.start;
+    while (t < g.end + g.slotHorizonAfterMin) {
+      const rate = t <= g.end ? g.programRate : g.postProgramRate;
+      slots.push({ t, flight: null });
+      t += 60 / rate;
+    }
+
+    // background (non-reporting carriers, GA, pop-ups): occupy slots as exempt
+    const bg = backgroundArrivals(P, ctx);
+    const controlled = [], exempt = [];
+    for (const f of inbound) {
+      f.exempt = null; f.controlled = false; f.cta = null; f.edct = null; f.gdpDelay = 0;
+      if (!inProgram(f)) continue;
+      const why = exemptReason(f);
+      if (why) { f.exempt = why; exempt.push(f); } else { f.controlled = true; controlled.push(f); }
+    }
+    // exempt traffic and background take the first free slot at or after their ERTA
+    const occupants = exempt.map(f => ({ t: f.erta, f })).concat(bg.filter(b => b.t >= g.start && b.t <= g.end).map(b => ({ t: b.t, f: null })));
+    occupants.sort((a, b) => a.t - b.t);
+    for (const o of occupants) {
+      const s = slots.find(s => !s.flight && s.t >= o.t - 0.001);
+      if (s) s.flight = o.f ? o.f.id : "bg";
+    }
+
+    // features for the weighted scheme and cost model
+    computeFeatures(ctx, controlled, P, opts);
+
+    const alloc = ALLOCATORS[scheme];
+    if (!alloc) throw new Error("unknown scheme " + scheme);
+    const free = slots.filter(s => !s.flight);
+    const assign = alloc(controlled, free, P, ctx);
+    for (const f of controlled) {
+      const st = assign.get(f.id);
+      f.cta = st != null ? st : f.erta;
+      f.gdpDelay = Math.max(0, f.cta - f.erta);
+      f.edct = f.cta - f.ete - P.taxi.outNominal;
+    }
+    return { slots, controlled, exempt, background: bg };
+  }
+
+  /* Background arrivals not in the BTS file. Profile is per hour of day
+     (count), spread evenly within the hour. */
+  function backgroundArrivals(P, ctx) {
+    const out = [];
+    const prof = P.background.arrivalsPerHour || {};
+    for (const [h, n] of Object.entries(prof)) {
+      for (let i = 0; i < n; i++) out.push({ t: +h * 60 + (i + 0.5) * 60 / n });
+    }
+    return out;
+  }
+
+  function computeFeatures(ctx, controlled, P, opts) {
+    const special = (opts && opts.special) || new Set();
+    const tau = P.weighted.tightnessTauMin;
+    const conns = ctx.conns;
+    const byFrom = new Map();
+    for (const c of conns) (byFrom.get(c.from) || byFrom.set(c.from, []).get(c.from)).push(c);
+    for (const f of controlled) {
+      const cs = byFrom.get(f.id) || [];
+      f.connPax = cs.reduce((s, c) => s + c.n, 0);
+      f.feat = {
+        special: special.has(f.id) ? 1 : 0,
+        connRisk: cs.reduce((s, c) => s + c.n * Math.exp(-Math.max(0, c.schedSlack) / tau), 0),
+        downstream: f.downstream.reduce((s, d) => s + d.pax * Math.exp(-d.slack / tau), 0),
+        pax: f.pax,
+      };
+    }
+    // normalise each feature to 0..1 across the controlled set
+    for (const k of ["connRisk", "downstream", "pax"]) {
+      const mx = Math.max(1e-9, ...controlled.map(f => f.feat[k]));
+      for (const f of controlled) f.feat[k + "N"] = f.feat[k] / mx;
+    }
+  }
+
+  /* ---------- allocators ---------- */
+  const ALLOCATORS = {
+    /* Ration by schedule: flights in original scheduled-arrival order,
+       each takes the earliest free slot at or after its ERTA. */
+    rbs(flights, free, P) {
+      const order = flights.slice().sort((a, b) => a.s_arr - b.s_arr || a.id - b.id);
+      const taken = new Set(), res = new Map();
+      for (const f of order) {
+        const s = free.find(s => !taken.has(s) && s.t >= f.erta - 0.001);
+        if (s) { taken.add(s); res.set(f.id, s.t); }
+      }
+      return res;
+    },
+
+    /* Weighted priority (Shu's scheme): walk the slots in time order; each
+       slot goes to the eligible flight (ERTA <= slot) with the highest
+       score. Score = sum of weighted, normalised features plus an aging
+       term that grows with time already waited (schedule-order fallback). */
+    weighted(flights, free, P) {
+      const w = P.weighted.weights;
+      const left = new Set(flights);
+      const res = new Map();
+      for (const s of free) {
+        let best = null, bestScore = -Infinity;
+        for (const f of left) {
+          if (f.erta > s.t + 0.001) continue;
+          const waited = (s.t - f.erta) / P.weighted.agingHorizonMin;
+          const score = w.special * f.feat.special + w.connections * f.feat.connRiskN +
+            w.downstream * f.feat.downstreamN + w.passengers * f.feat.paxN +
+            w.schedule * Math.min(1, waited);
+          if (score > bestScore + 1e-12 || (Math.abs(score - bestScore) <= 1e-12 && best && f.s_arr < best.s_arr)) { best = f; bestScore = score; }
+        }
+        if (best) { res.set(best.id, s.t); left.delete(best); }
+        if (!left.size) break;
+      }
+      return res;
+    },
+
+    /* Cost-optimal benchmark: minimum-cost assignment of flights to slots
+       under the cost model, solved exactly (Hungarian algorithm). */
+    optimal(flights, free, P, ctx) {
+      const n = flights.length, m = free.length;
+      if (!n) return new Map();
+      const BIG = 1e12;
+      const C = flights.map(f => free.map(s => s.t < f.erta - 0.001 ? BIG : expectedCost(f, s.t - f.erta, P, ctx)));
+      const col = hungarian(C, n, m);
+      const res = new Map();
+      flights.forEach((f, i) => { if (col[i] >= 0 && C[i][col[i]] < BIG) res.set(f.id, free[col[i]].t); });
+      return res;
+    },
+  };
+
+  // Expected cost ($) of delaying flight f by d minutes at planning time.
+  function expectedCost(f, d, P, ctx) {
+    const v = P.costs;
+    let c = f.pax * v.paxValuePerHour / 60 * d + v.airlineGroundPerMin[f.cls] * d;
+    for (const b of (ctx.connsByFrom.get(f.id) || [])) if (d > b.schedSlack) c += b.n * (v.misconnectPerPax + v.paxValuePerHour / 60 * P.connections.reaccomDefaultMin);
+    for (const ds of f.downstream) c += ds.pax * v.paxValuePerHour / 60 * Math.max(0, d - ds.slack);
+    return c;
+  }
+
+  // Hungarian algorithm for an n x m cost matrix (n <= m). Returns row->col.
+  function hungarian(C, n, m) {
+    const INF = 1e18, u = new Float64Array(n + 1), v = new Float64Array(m + 1);
+    const p = new Int32Array(m + 1), way = new Int32Array(m + 1);
+    for (let i = 1; i <= n; i++) {
+      p[0] = i; let j0 = 0;
+      const minv = new Float64Array(m + 1).fill(INF), used = new Uint8Array(m + 1);
+      do {
+        used[j0] = 1; const i0 = p[j0]; let delta = INF, j1 = 0;
+        for (let j = 1; j <= m; j++) if (!used[j]) {
+          const cur = C[i0 - 1][j - 1] - u[i0] - v[j];
+          if (cur < minv[j]) { minv[j] = cur; way[j] = j0; }
+          if (minv[j] < delta) { delta = minv[j]; j1 = j; }
+        }
+        for (let j = 0; j <= m; j++) { if (used[j]) { u[p[j]] += delta; v[j] -= delta; } else minv[j] -= delta; }
+        j0 = j1;
+      } while (p[j0] !== 0);
+      do { const j1 = way[j0]; p[j0] = p[j1]; j0 = j1; } while (j0);
+    }
+    const col = new Array(n).fill(-1);
+    for (let j = 1; j <= m; j++) if (p[j]) col[p[j] - 1] = j - 1;
+    return col;
+  }
+
+  /* ---------- 4. physical simulation ---------- */
+  function simulate(ctx, plan, P, weather) {
+    const { F, byId, hub } = ctx;
+    const g = P.gdp;
+    const T0 = P.sim.startMin, T1 = P.sim.endMin;
+    const ev = new Map();                     // minute -> [events]
+    const push = (t, e) => { const k = Math.max(T0, Math.ceil(t)); (ev.get(k) || ev.set(k, []).get(k)).push(e); };
+
+    for (const f of F) {
+      f.r = { ready: null, gate: null, off: null, fix: null, on: null, in: null, hold: 0, gateHold: 0, depQueue: 0, released: false };
+    }
+    // a leg is "driven" (simulated) if it is a hub leg or downstream of one;
+    // legs before the hub in the rotation replay their observed times.
+    const driven = new Set();
+    for (const f of F) if (f.core) { let c = f; while (c) { driven.add(c.id); c = c.next != null ? byId.get(c.next) : null; } }
+    for (const f of F) {
+      if (f.cxl) continue;
+      if (!driven.has(f.id)) {
+        // replayed leg: observed times
+        if (f.a_dep == null || f.a_arr == null) continue;
+        f.r.gate = f.a_dep; f.r.off = f.a_dep + f.taxiOut; f.r.on = f.a_arr - f.taxiIn; f.r.in = f.a_arr; f.r.replayed = true;
+        continue;
+      }
+      const prev = f.prev != null ? byId.get(f.prev) : null;
+      if (!prev || !driven.has(prev.id)) {
+        // first driven leg: ready from schedule plus exogenous delay, but not
+        // before the observed arrival of a replayed previous leg
+        let ready = f.s_dep + f.exog;
+        if (prev && prev.r.in != null) ready = Math.max(ready, prev.r.in + f.minTurn);
+        scheduleGate(f, ready);
+      }
+    }
+    function scheduleGate(f, ready) {
+      f.r.ready = ready;
+      let gate = ready;
+      if (f.controlled && f.edct != null) gate = Math.max(ready, f.edct);
+      f.r.plannedGate = gate;
+      push(gate, { type: "gate", f });
+    }
+
+    const arrQ = [], depQ = [];
+    let arrTokens = 0, depTokens = 0;
+    const bg = plan.background.map(b => ({ fixT: b.t - 0.0001, bg: true }));
+    for (const b of bg) push(b.fixT, { type: "fix", bg: b });
+    const landings = [];   // for charts: {t, id|bg}
+    const cancelAt = g.cancelAt != null ? g.cancelAt : Infinity;
+    let cancelled = false;
+
+    for (let t = T0; t <= T1; t++) {
+      // GDP cancellation releases flights still waiting for their EDCT
+      if (!cancelled && t >= cancelAt) {
+        cancelled = true;
+        for (const f of F) if (f.controlled && f.r.gate == null && f.r.plannedGate != null && f.r.plannedGate > t) {
+          f.r.released = true;
+          const g2 = Math.max(t + P.gdp.releaseResponseMin, f.r.ready);
+          f.r.plannedGate = g2; push(g2, { type: "gate", f });
+        }
+      }
+      const list = ev.get(t) || [];
+      for (const e of list) {
+        if (e.type === "gate") {
+          const f = e.f;
+          if (f.r.gate != null || Math.ceil(f.r.plannedGate) !== t) continue;   // superseded
+          f.r.gate = t;
+          f.r.gateHold = Math.max(0, t - f.r.ready);
+          if (f.org === hub) { push(t + f.taxiOut, { type: "rwyq", f }); }
+          else { f.r.off = t + f.taxiOut; push(f.r.off + f.ete, { type: "fix", f }); }
+        } else if (e.type === "rwyq") {
+          depQ.push({ f: e.f, t });
+        } else if (e.type === "fix") {
+          if (e.bg) { arrQ.push({ bg: e.bg, t: e.bg.fixT }); continue; }
+          const f = e.f;
+          f.r.fix = t;
+          if (f.dst === hub) arrQ.push({ f, t });
+          else land(f, t);
+        }
+      }
+      // runway service with weather-driven capacity (token bucket)
+      arrTokens = Math.min(arrTokens + arrivalRate(P, weather, t) / 60, P.capacity.burst);
+      arrQ.sort((a, b) => a.t - b.t);
+      while (arrQ.length && arrQ[0].t <= t && arrTokens >= 1) {
+        const q = arrQ.shift(); arrTokens -= 1;
+        if (q.bg) { landings.push({ t, bg: true }); continue; }
+        q.f.r.hold = t - q.f.r.fix;
+        land(q.f, t); landings.push({ t, id: q.f.id });
+      }
+      if (!arrQ.length) arrTokens = Math.min(arrTokens, 1);
+      depTokens = Math.min(depTokens + departureRate(P, weather, t) / 60, P.capacity.burst);
+      while (depQ.length && depQ[0].t <= t && depTokens >= 1) {
+        const q = depQ.shift(); depTokens -= 1;
+        q.f.r.depQueue = t - q.t; q.f.r.off = t;
+        push(t + q.f.ete, { type: "fix", f: q.f });
+      }
+      if (!depQ.length) depTokens = Math.min(depTokens, 1);
+    }
+    function land(f, t) {
+      f.r.on = t; f.r.in = t + f.taxiIn;
+      const nx = f.next != null ? byId.get(f.next) : null;
+      if (nx && driven.has(nx.id) && !nx.cxl) scheduleGate(nx, Math.max(nx.s_dep + nx.exog, f.r.in + nx.minTurn));
+    }
+    return { landings };
+  }
+
+  /* ---------- 5. passenger outcomes and metrics ---------- */
+  function score(ctx, P) {
+    const { F, byId, conns, hub } = ctx;
+    const fam = f => P.families[f.mkt] || f.mkt;
+    const arrDelay = f => (f.r.in == null || f.s_arr == null) ? null : Math.max(0, f.r.in - f.s_arr);
+    const out = { paxMin: 0, paxMinLocal: 0, paxMinConnect: 0, paxMinDownstream: 0, misconnectPax: 0,
+      gateHoldMin: 0, airborneHoldMin: 0, gateHoldCost: 0, airborneHoldCost: 0, cost: {}, byCarrier: {}, flights: {} };
+
+    // which outbound flights can re-accommodate a misconnected passenger
+    const outByDest = new Map();
+    for (const f of F) if (f.org === hub && !f.cxl && f.r.gate != null) {
+      const k = fam(f) + ">" + f.dst; (outByDest.get(k) || outByDest.set(k, []).get(k)).push(f);
+    }
+    for (const v of outByDest.values()) v.sort((a, b) => a.r.gate - b.r.gate);
+
+    const connIn = new Map(), connOut = new Map();
+    for (const c of conns) { connIn.set(c.to, (connIn.get(c.to) || 0) + c.n); connOut.set(c.from, (connOut.get(c.from) || 0) + c.n); }
+
+    const add = (carrier, k, v) => { const b = out.byCarrier[carrier] || (out.byCarrier[carrier] = { paxMin: 0, misconnectPax: 0, flights: 0, gdpDelay: 0, gateHold: 0 }); b[k] += v; };
+
+    for (const f of F) {
+      if (f.cxl || f.r.in == null) continue;
+      const d = arrDelay(f);
+      const touches = f.core || f.r.replayed !== true;
+      if (!touches) continue;
+      // passengers ending their trip on this leg: everyone except those
+      // connecting onward at the hub
+      const local = Math.max(0, f.pax - (f.dst === hub ? (connOut.get(f.id) || 0) : 0) - 0);
+      // passengers who joined this leg by connecting are scored at the end
+      const joined = f.org === hub ? (connIn.get(f.id) || 0) : 0;
+      const ending = Math.max(0, local - joined);
+      const pm = ending * d;
+      out.paxMin += pm;
+      if (f.core) out.paxMinLocal += pm; else out.paxMinDownstream += pm;
+      add(f.mkt, "paxMin", pm);
+      if (f.dst === hub || f.org === hub) add(f.mkt, "flights", 1);
+      out.gateHoldMin += f.r.gateHold || 0; out.airborneHoldMin += f.r.hold || 0;
+      out.gateHoldCost += (f.r.gateHold || 0) * P.costs.airlineGroundPerMin[f.cls];
+      out.airborneHoldCost += (f.r.hold || 0) * P.costs.airlineAirbornePerMin[f.cls];
+      if (f.controlled) { add(f.mkt, "gdpDelay", f.gdpDelay); }
+      add(f.mkt, "gateHold", f.r.gateHold || 0);
+      out.flights[f.id] = { arrDelay: d, gateHold: f.r.gateHold, hold: f.r.hold, gdpDelay: f.gdpDelay || 0 };
+    }
+
+    // connecting passengers: scored at their final destination
+    const misByFlight = {};
+    for (const c of conns) {
+      const a = byId.get(c.from), b = byId.get(c.to);
+      if (!a || !b || a.r.in == null || b.r.gate == null) continue;
+      const made = a.r.in + P.connections.misconnectBelowMin <= b.r.gate;
+      let delay;
+      if (made) delay = Math.max(0, b.r.in - b.s_arr);
+      else {
+        out.misconnectPax += c.n; add(a.mkt, "misconnectPax", c.n);
+        misByFlight[a.id] = (misByFlight[a.id] || 0) + c.n;
+        // next same-family flight to the same destination after MCT
+        const alts = (outByDest.get(fam(b) + ">" + b.dst) || []).filter(x => x.r.gate >= a.r.in + P.connections.mctSellMin && x.id !== b.id);
+        delay = alts.length ? Math.max(0, alts[0].r.in - b.s_arr) + P.connections.reaccomSeatPenaltyMin
+                            : P.connections.reaccomDefaultMin;
+      }
+      out.paxMin += c.n * delay; out.paxMinConnect += c.n * delay;
+      add(a.mkt, "paxMin", c.n * delay);
+    }
+    out.misByFlight = misByFlight;
+
+    const v = P.costs;
+    out.cost.passengerTime = out.paxMin / 60 * v.paxValuePerHour;
+    out.cost.airlineGround = out.gateHoldCost;
+    out.cost.airlineAirborne = out.airborneHoldCost;
+    out.cost.misconnect = out.misconnectPax * v.misconnectPerPax;
+    out.cost.total = out.cost.passengerTime + out.cost.airlineGround + out.cost.airlineAirborne + out.cost.misconnect;
+    return out;
+  }
+
+  /* ---------- top-level run ---------- */
+  function run(caseData, P, weather, scheme, opts) {
+    const ctx = prepare(caseData, P);
+    ctx.connsByFrom = new Map();
+    for (const c of ctx.conns) (ctx.connsByFrom.get(c.from) || ctx.connsByFrom.set(c.from, []).get(c.from)).push(c);
+    const plan = planGDP(ctx, P, weather, scheme, opts);
+    const sim = simulate(ctx, plan, P, weather);
+    const metrics = score(ctx, P);
+    return { scheme, ctx, plan, sim, metrics };
+  }
+
+  const API = { run, prepare, planGDP, simulate, score, arrivalRate, pairedAt, ceilingAt, gcNm, hungarian, ALLOCATORS };
+  if (typeof module !== "undefined" && module.exports) module.exports = API; else root.GDPSim = API;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+{
+const E = window.GDPSim, PARAMS = window.GDPParams.PARAMS, WEATHER = window.GDPParams.WEATHER;
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString("en-US");
+const hhmm = m => { m = Math.round(m); const h = Math.floor(m / 60), mm = ((m % 60) + 60) % 60; return String(h % 24).padStart(2, "0") + ":" + String(mm).padStart(2, "0"); };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const NAMES = { rbs: "Today's rule", weighted: "Shu's weighted", optimal: "Cost-optimal" };
+const probe = document.createElement("span"); probe.style.display = "none"; document.body.appendChild(probe);
+const css = v => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };
+let CASE = null, RES = {}, scheme = "weighted", T = 300, playing = false, special = new Set(), selFlight = null;
+const P = JSON.parse(JSON.stringify(PARAMS));
+const W0 = Object.assign({}, P.weighted.weights);
+
+const SLIDERS = [
+  ["special", "Special flights", 0, 5, 0.1],
+  ["connections", "Connections at risk", 0, 3, 0.05],
+  ["downstream", "Downstream legs", 0, 3, 0.05],
+  ["passengers", "Passengers on board", 0, 3, 0.05],
+  ["schedule", "Time already waited", 0, 3, 0.05],
+];
+const PRESETS = {
+  shu: W0,
+  pax: { special: 3, connections: 0, downstream: 0, passengers: 1, schedule: 0 },
+  conn: { special: 3, connections: 1, downstream: 0, passengers: 0, schedule: 0 },
+  flat: { special: 0, connections: 0, downstream: 0, passengers: 0, schedule: 1 },
+};
+
+function runAll(which) {
+  for (const s of which) {
+    try { RES[s] = E.run(CASE, P, WEATHER, s, { special }); }
+    catch (e) { console.error(e); }
+  }
+}
+
+/* ---------- header figures ---------- */
+function heads() {
+  const a = RES.rbs.metrics, b = RES.weighted.metrics;
+  const ph = (a.paxMin - b.paxMin) / 60, mc = a.misconnectPax - b.misconnectPax, dc = a.cost.total - b.cost.total;
+  const sign = x => x >= 0 ? "" : "+";
+  $("heads").innerHTML = [
+    [(ph >= 0 ? "" : "+") + fmt(Math.abs(ph)), ph >= 0 ? "passenger-hours saved vs today's rule" : "passenger-hours lost vs today's rule"],
+    [(mc >= 0 ? "" : "+") + fmt(Math.abs(mc)), mc >= 0 ? "fewer missed connections" : "more missed connections"],
+    [(dc >= 0 ? "$" : "+$") + fmt(Math.abs(dc / 1000)) + "k", dc >= 0 ? "lower total cost of delay" : "higher total cost of delay"],
+  ].map(([v, l]) => `<div class="head"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+}
+
+/* ---------- scoreboard ---------- */
+function kpi() {
+  const rows = [
+    ["Passenger delay, hours", s => RES[s].metrics.paxMin / 60, 0],
+    ["  of which connecting passengers", s => RES[s].metrics.paxMinConnect / 60, 0],
+    ["  of which later legs of the same planes", s => RES[s].metrics.paxMinDownstream / 60, 0],
+    ["Missed connections, passengers", s => RES[s].metrics.misconnectPax, 0],
+    ["Total cost of delay, $k", s => RES[s].metrics.cost.total / 1000, 0],
+    ["Held flights: average delay, min", s => avg(RES[s].plan.controlled.map(f => f.gdpDelay)), 1],
+    ["Held flights: worst delay, min", s => Math.max(...RES[s].plan.controlled.map(f => f.gdpDelay)), 0],
+    ["Airborne holding, plane-minutes", s => RES[s].metrics.airborneHoldMin, 0],
+  ];
+  const S = ["rbs", "weighted", "optimal"];
+  let h = `<tr><th></th>${S.map(s => `<th class="${s === scheme ? "cur" : ""}"><span class="sw" style="background:var(--${s === "rbs" ? "rbs" : s === "weighted" ? "w" : "opt"})"></span> ${NAMES[s]}</th>`).join("")}</tr>`;
+  for (const [label, f, dp] of rows) {
+    const base = f("rbs");
+    h += `<tr><td>${esc(label.trim())}</td>` + S.map(s => {
+      const v = f(s), d = v - base;
+      const dl = s === "rbs" || Math.abs(d) < 0.5 ? "" : `<span class="delta ${d < 0 ? "down" : "up"}">${d > 0 ? "+" : "−"}${Math.abs(d).toFixed(dp).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}</span>`;
+      return `<td class="${s === scheme ? "cur" : ""}">${v.toFixed(dp).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}${dl}</td>`;
+    }).join("") + "</tr>";
+  }
+  $("kpi").innerHTML = h;
+  $("kpiNote").textContent = `Passenger delay counts every traveller on every SFO flight that day and on the later legs of the same aircraft, measured at their final destination. Missed connections and passenger counts are estimates built on real seat and load data; see the method notes.`;
+}
+const avg = a => a.reduce((x, y) => x + y, 0) / Math.max(1, a.length);
+
+/* ---------- map ---------- */
+const cv = $("map"), cx = cv.getContext("2d");
+let base = null, geoScale = 1, ox = 0, oy = 0, nationP, statesP;
+function layout() {
+  const box = $("mapBox"), dpr = window.devicePixelRatio || 1;
+  const w = box.clientWidth, h = box.clientHeight;
+  cv.width = w * dpr; cv.height = h * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const g = CASE.geo;
+  // fit the western two thirds of the country; SFO near the left third
+  const view = { x0: -60, y0: 60, x1: 700, y1: 560 };
+  geoScale = Math.min(w / (view.x1 - view.x0), h / (view.y1 - view.y0));
+  ox = (w - (view.x1 - view.x0) * geoScale) / 2 - view.x0 * geoScale;
+  oy = (h - (view.y1 - view.y0) * geoScale) / 2 - view.y0 * geoScale;
+  base = document.createElement("canvas"); base.width = cv.width; base.height = cv.height;
+  const b = base.getContext("2d"); b.setTransform(dpr, 0, 0, dpr, 0, 0);
+  b.fillStyle = css("--water"); b.fillRect(0, 0, w, h);
+  b.save(); b.translate(ox, oy); b.scale(geoScale, geoScale);
+  b.fillStyle = css("--land"); b.fill(nationP);
+  b.strokeStyle = css("--state"); b.lineWidth = 0.8 / geoScale; b.stroke(statesP);
+  b.restore();
+  // route lines to SFO
+  b.strokeStyle = css("--rule"); b.lineWidth = 1; b.globalAlpha = 0.9;
+  const S = xy("SFO");
+  for (const code of originSet) { const p = xy(code); if (!p) continue; b.beginPath(); b.moveTo(p[0], p[1]); b.lineTo(S[0], S[1]); b.stroke(); }
+  b.globalAlpha = 1;
+  b.font = "12px IBM Plex Sans, sans-serif"; b.fillStyle = css("--muted");
+  for (const code of ["SEA", "PDX", "LAX", "SAN", "LAS", "PHX", "DEN", "SLC", "BOI", "ORD", "DFW", "IAH"]) { const p = xy(code); if (p) { b.beginPath(); b.arc(p[0], p[1], 2, 0, 7); b.fill(); b.fillText(code, p[0] + 5, p[1] - 4); } }
+  draw();
+}
+const xy = code => { const a = CASE.airports[code]; return a && a.xy ? [ox + a.xy[0] * geoScale, oy + a.xy[1] * geoScale] : null; };
+let originSet = new Set();
+
+function stateAt(f, t) {
+  const r = f.r; if (!r || r.gate == null || f.cxl) return null;
+  if (t < r.gate) return (r.ready != null && t >= Math.min(r.ready, f.s_dep) && f.controlled) ? "held" : null;
+  if (r.off == null || t < r.off) return "taxi";
+  if (r.fix == null || t < r.fix) return "air";
+  if (r.on == null || t < r.on) return "circle";
+  if (t < r.on + 3) return "landed";
+  return null;
+}
+function draw() {
+  if (!base) return;
+  const w = cv.clientWidth, h = cv.clientHeight;
+  cx.drawImage(base, 0, 0, w, h);
+  const R = RES[scheme]; if (!R) return;
+  const S = xy("SFO"), col = css(scheme === "rbs" ? "--rbs" : scheme === "weighted" ? "--w" : "--opt");
+  // fog at SFO
+  const paired = E.pairedAt(P, WEATHER, T);
+  if (!paired) { const g = cx.createRadialGradient(S[0], S[1], 4, S[0], S[1], 70); g.addColorStop(0, css("--fog")); g.addColorStop(1, "rgba(0,0,0,0)"); cx.fillStyle = g; cx.beginPath(); cx.arc(S[0], S[1], 70, 0, 7); cx.fill(); }
+  const held = new Map(); let nAir = 0, nCirc = 0, nHeld = 0;
+  const ink = css("--ink"), bad = css("--bad");
+  for (const f of R.ctx.F) {
+    if (f.dst !== "SFO" || !f.core) continue;
+    const st = stateAt(f, T); if (!st) continue;
+    const o = xy(f.org);
+    if (st === "held") { if (o) held.set(f.org, (held.get(f.org) || 0) + 1); nHeld++; continue; }
+    if (st === "taxi") continue;
+    if (st === "air" && o) {
+      const k = Math.min(1, Math.max(0, (T - f.r.off) / Math.max(1, f.r.fix - f.r.off)));
+      const x = o[0] + (S[0] - o[0]) * k, y = o[1] + (S[1] - o[1]) * k;
+      cx.fillStyle = f.controlled ? col : ink; cx.beginPath(); cx.arc(x, y, f.controlled ? 3.2 : 2.3, 0, 7); cx.fill(); nAir++;
+    } else if (st === "circle") {
+      const a = (f.id * 2.399 + T * 0.35) % (Math.PI * 2), rr = 16 + (f.id % 4) * 4;
+      cx.fillStyle = bad; cx.beginPath(); cx.arc(S[0] + Math.cos(a) * rr, S[1] + Math.sin(a) * rr * 0.7, 2.8, 0, 7); cx.fill(); nCirc++;
+    } else if (st === "landed") {
+      cx.strokeStyle = col; cx.globalAlpha = 1 - (T - f.r.on) / 3; cx.beginPath(); cx.arc(S[0], S[1], 6 + (T - f.r.on) * 4, 0, 7); cx.stroke(); cx.globalAlpha = 1;
+    }
+  }
+  for (const [code, n] of held) {
+    const p = xy(code); if (!p) continue;
+    cx.strokeStyle = col; cx.lineWidth = 2; cx.fillStyle = col;
+    cx.beginPath(); cx.arc(p[0], p[1], 4 + Math.sqrt(n) * 4, 0, 7); cx.globalAlpha = .15; cx.fill(); cx.globalAlpha = 1; cx.stroke(); cx.lineWidth = 1;
+    if (n > 1) { cx.fillStyle = col; cx.font = "600 12px IBM Plex Sans"; cx.fillText(String(n), p[0] + 7 + Math.sqrt(n) * 4, p[1] + 4); }
+  }
+  cx.fillStyle = ink; cx.beginPath(); cx.arc(S[0], S[1], 4, 0, 7); cx.fill();
+  cx.font = "600 13px IBM Plex Sans"; cx.fillText("SFO", S[0] + 8, S[1] + 18);
+  // status card
+  const g = P.gdp; let ob = null; for (const o of WEATHER.obs) if (o.t <= T) ob = o;
+  const gdp = T < g.issueAt ? "not yet issued" : T < g.start ? "issued, waiting to start" : T < g.cancelAt ? "in force, 36 arrivals/h" : "cancelled at 11:13";
+  $("status").innerHTML = `<b class="mono">${hhmm(T)} PDT</b><br>Last report ${ob ? hhmm(ob.t) : ""}: <span class="mono">${esc(ob ? ob.raw : "")}</span><br>${paired ? "Side-by-side landings, 54/h" : "One landing stream, 36/h"}<br>Program: ${esc(gdp)}<br><span style="color:${col}">● ${nHeld} held at origin gates</span> · ${nAir} airborne · <span style="color:${bad}">${nCirc} circling</span>`;
+  $("clock").textContent = hhmm(T);
+}
+
+/* ---------- chart ---------- */
+function chart() {
+  const box = $("chart"), Wd = box.clientWidth, H = box.clientHeight, m = { l: 34, r: 12, t: 12, b: 26 };
+  const t0 = 300, t1 = 960, bin = 15, R = RES[scheme];
+  const X = t => m.l + (t - t0) / (t1 - t0) * (Wd - m.l - m.r), Y = v => H - m.b - v / 22 * (H - m.t - m.b);
+  const land = {}; for (const L of R.sim.landings) { const k = Math.floor(L.t / bin) * bin; land[k] = (land[k] || 0) + 1; }
+  const sched = {}; for (const f of R.ctx.F) if (f.dst === "SFO" && !f.cxl && f.s_arr >= t0 && f.s_arr < t1) { const k = Math.floor(f.s_arr / bin) * bin; sched[k] = (sched[k] || 0) + 1; }
+  for (const b of R.plan.background) { const k = Math.floor(b.t / bin) * bin; sched[k] = (sched[k] || 0) + 1; }
+  const col = css(scheme === "rbs" ? "--rbs" : scheme === "weighted" ? "--w" : "--opt");
+  let s = `<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Landings per 15 minutes">`;
+  s += `<rect x="${X(P.gdp.start)}" y="${m.t}" width="${X(P.gdp.cancelAt) - X(P.gdp.start)}" height="${H - m.t - m.b}" fill="${css("--w")}" opacity=".08"/>`;
+  for (const v of [0, 5, 10, 15, 20]) s += `<line x1="${m.l}" x2="${Wd - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css("--rule")}"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+  const bw = (X(t0 + bin) - X(t0)) * 0.78;
+  for (let t = t0; t < t1; t += bin) { const v = land[t] || 0; s += `<rect x="${X(t) + 1}" y="${Y(v)}" width="${bw}" height="${Y(0) - Y(v)}" fill="${col}" opacity=".85"/>`; }
+  let path = ""; for (let t = t0; t <= t1; t += 5) { const c = E.arrivalRate(P, WEATHER, t) / 4; path += (path ? "L" : "M") + X(t) + "," + Y(c); }
+  s += `<path d="${path}" fill="none" stroke="${css("--muted")}" stroke-width="2"/>`;
+  for (let t = t0; t < t1; t += bin) { const v = sched[t] || 0; if (v) s += `<circle cx="${X(t) + bw / 2 + 1}" cy="${Y(v)}" r="2.6" fill="${css("--ink")}"/>`; }
+  const step = Wd < 520 ? 120 : 60;
+  for (let t = t0; t <= t1; t += step) s += `<text x="${X(t)}" y="${H - 6}" text-anchor="middle">${hhmm(t)}</text>`;
+  s += `<line x1="${X(T)}" x2="${X(T)}" y1="${m.t}" y2="${H - m.b}" stroke="${css("--ink")}" stroke-dasharray="3 3"/>`;
+  s += `<text x="${X(P.gdp.start) + 4}" y="${m.t + 12}" text-anchor="start">program 08:30 to 11:13</text></svg>`;
+  box.innerHTML = s;
+  $("chartTitle").textContent = `SFO landings every 15 minutes, ${NAMES[scheme]}`;
+}
+
+/* ---------- weights ---------- */
+function sliders() {
+  $("sliders").innerHTML = SLIDERS.map(([k, l, a, b, st]) => `<div class="sl"><label for="w_${k}">${l}</label><input type="range" id="w_${k}" min="${a}" max="${b}" step="${st}" value="${P.weighted.weights[k]}"><output id="o_${k}">${(+P.weighted.weights[k]).toFixed(2)}</output></div>`).join("");
+  for (const [k] of SLIDERS) $("w_" + k).addEventListener("input", e => { P.weighted.weights[k] = +e.target.value; $("o_" + k).textContent = (+e.target.value).toFixed(2); rerun(); });
+}
+let rt = null;
+function rerun() { clearTimeout(rt); rt = setTimeout(() => { runAll(["weighted"]); refresh(); }, 120); }
+
+/* ---------- table ---------- */
+function table() {
+  const R = RES.rbs, Wt = RES.weighted, O = RES.optimal;
+  const rows = R.plan.controlled.map(f => {
+    const w = Wt.ctx.byId.get(f.id), o = O.ctx.byId.get(f.id);
+    return { f, d0: f.gdpDelay, d1: w.gdpDelay, d2: o.gdpDelay, mis0: R.metrics.misByFlight[f.id] || 0, mis1: Wt.metrics.misByFlight[f.id] || 0 };
+  }).sort((a, b) => (a.d1 - a.d0) - (b.d1 - b.d0));
+  let h = `<tr><th>Flight</th><th>From</th><th>Sched. arr</th><th>Pax</th><th>Connecting</th><th>Later legs</th><th>Today</th><th>Shu</th><th>Optimal</th><th>Special</th></tr>`;
+  for (const r of rows) {
+    const f = r.f, diff = r.d1 - r.d0;
+    h += `<tr data-id="${f.id}" class="${selFlight === f.id ? "sel" : ""}"><td class="mono">${esc(f.fn)}</td><td>${esc(f.org)}</td><td class="mono">${hhmm(f.s_arr)}</td><td>${f.pax}</td><td>${Math.round(f.connPax)}</td><td>${f.downstream.length}</td><td>${Math.round(r.d0)}</td><td>${Math.round(r.d1)} <span class="delta ${diff < -0.5 ? "down" : diff > 0.5 ? "up" : ""}" style="display:inline">${Math.abs(diff) < 0.5 ? "" : (diff > 0 ? "+" : "−") + Math.abs(Math.round(diff))}</span></td><td>${Math.round(r.d2)}</td><td><input type="checkbox" aria-label="Mark ${esc(f.fn)} special" data-sp="${f.id}" ${special.has(f.id) ? "checked" : ""}></td></tr>`;
+  }
+  $("ft").innerHTML = h;
+}
+$("ft").addEventListener("click", e => {
+  const sp = e.target.closest("input[data-sp]");
+  if (sp) { const id = +sp.dataset.sp; sp.checked ? special.add(id) : special.delete(id); runAll(["weighted"]); refresh(); return; }
+  const tr = e.target.closest("tr[data-id]"); if (!tr) return;
+  selFlight = +tr.dataset.id; story(); table();
+});
+function story() {
+  if (selFlight == null) { $("story").innerHTML = ""; return; }
+  const parts = ["rbs", "weighted", "optimal"].map(s => {
+    const f = RES[s].ctx.byId.get(selFlight), r = f.r, mis = RES[s].metrics.misByFlight[selFlight] || 0;
+    const late = Math.max(0, r.in - f.s_arr);
+    return `<div><b>${NAMES[s]}</b><br>Slot ${hhmm(f.cta)} · EDCT ${hhmm(f.edct)}<br>Pushed back ${hhmm(r.gate)}${r.released ? " (released early)" : ""}<br>Landed ${hhmm(r.on)} · at gate ${hhmm(r.in)}<br>${Math.round(late)} min late · ${Math.round(mis)} missed connections</div>`;
+  });
+  const f = RES.rbs.ctx.byId.get(selFlight);
+  $("story").innerHTML = `<p class="note" style="margin-top:14px"><b class="mono">${esc(f.fn)}</b> ${esc(f.org)} to SFO, ${esc(f.tail || "")}, ${f.seats} seats, about ${f.pax} on board, about ${Math.round(f.connPax)} connecting. Scheduled departure ${hhmm(f.s_dep)}, arrival ${hhmm(f.s_arr)} (all times PDT). Actual that day: pushed back ${f.a_dep != null ? hhmm(f.a_dep) : "n/a"}, at gate ${f.a_arr != null ? hhmm(f.a_arr) : "n/a"}.</p><div class="story">${parts.join("")}</div>`;
+}
+
+/* ---------- events and rules ---------- */
+function events() {
+  const ev = [[0, "Overnight ceiling 2,000 to 3,000 ft; marine stratus over the Bay"], [346, "05:46 FAA proposes a ground delay program: 36/h, 08:30 to 11:00, average delay 37 min"],
+    [358, "05:58 Program issued after the planning call, extended to 11:59: 36/h, average 41, max 104, scope 1,000 nm plus Vancouver and Calgary"],
+    [476, "07:56 Ceiling 1,500 ft broken"], [596, "09:56 Ceiling 1,300 ft broken"], [656, "10:56 Deck breaks: scattered at 1,300 ft, no ceiling"],
+    [643, "10:43 National operations plan still lists the program to 11:59"], [673, "11:13 Program cancelled, 46 min early; held flights released"], [716, "11:56 Only a few wisps left"]];
+  ev.sort((a, b) => a[0] - b[0]);
+  $("events").innerHTML = ev.map(([t, s]) => `<li><time>${t ? hhmm(t) : "night"}</time>${esc(s.replace(/^\d\d:\d\d /, ""))}</li>`).join("");
+}
+function rules() {
+  const c = P.capacity, g = P.gdp, k = P.connections, v = P.costs;
+  $("rules").innerHTML = `
+<div><h3>Weather and runways</h3>Side-by-side landings on 28L/28R need a ceiling of ${fmt(c.pairedApproachCeilingFt)} ft or more: ${c.aarPaired}/h. Below that, one stream: ${c.aarSingleStream}/h. A break counts only if the next hourly report is also clear, then ${c.clearTransitionLagMin} min to reconfigure. Departures ${c.adr}/h.</div>
+<div><h3>Ground delay program</h3>Issued ${hhmm(g.issueAt)}, arrivals ${hhmm(g.start)} to ${hhmm(g.end)} at ${g.programRate}/h. Exempt: airborne, departing within ${g.exemptDepartingWithinMin} min of issue, beyond ${fmt(g.scopeNm)} nm (except ${g.includeAirports.join(", ")}). Exempt flights and ${P.background.arrivalsPerHour[9]}/h calibrated background traffic take slots first. Cancelled ${hhmm(g.cancelAt)}; held flights push ${g.releaseResponseMin} min later.</div>
+<div><h3>Today's rule</h3>Ration by schedule: held flights in order of original scheduled arrival, each taking the earliest free slot it can reach.</div>
+<div><h3>Shu's weighted rule</h3>Each slot, in time order, goes to the eligible flight with the highest score: special, connections at risk (connecting passengers weighted by how tight their connection is), later legs of the same plane, passengers on board, and time waited. Features are scaled 0 to 1 across held flights.</div>
+<div><h3>Cost-optimal benchmark</h3>Exact minimum-cost assignment of flights to slots (Hungarian algorithm) using passenger time at $${v.paxValuePerHour}/h, airline gate cost, misconnect cost and downstream delay.</div>
+<div><h3>Passengers</h3>Seats and load factor per route from BTS T-100, September 2023. Connecting share ${Math.round(k.share.UA * 100)}% on United, ${Math.round(k.share._default * 100)} to ${Math.round(k.share.AS * 100)}% on others (estimate). A connection is missed if under ${k.misconnectBelowMin} min remain; the passenger takes the next same-airline flight, or ${k.reaccomDefaultMin} min if none.</div>
+<div><h3>Physics</h3>Minute-by-minute replay: gate hold, taxi, en-route time from each flight's own or route air time, runway queues as token buckets, turn times ${P.minTurn.regional}/${P.minTurn.narrowbody}/${P.minTurn.widebody} min (regional/narrow/wide), later legs of every aircraft.</div>
+<div><h3>Check against reality</h3>Today's rule in the model gives held flights an average departure delay of about 27 min; the real flights averaged 28. Mean arrival delay 07:00 to 13:00: model 7.2, real 7.1 min.</div>`;
+}
+
+function refresh() { heads(); kpi(); table(); story(); chart(); draw(); }
+$("schemeSeg").addEventListener("click", e => { const b = e.target.closest("button[data-s]"); if (!b) return; scheme = b.dataset.s; for (const x of $("schemeSeg").children) x.setAttribute("aria-pressed", x === b); kpi(); chart(); draw(); });
+$("t").addEventListener("input", e => { T = +e.target.value; draw(); chart(); });
+document.querySelectorAll("[data-p]").forEach(b => b.addEventListener("click", () => { Object.assign(P.weighted.weights, PRESETS[b.dataset.p]); for (const [k] of SLIDERS) { $("w_" + k).value = P.weighted.weights[k]; $("o_" + k).textContent = (+P.weighted.weights[k]).toFixed(2); } runAll(["weighted"]); refresh(); }));
+let last = 0;
+function tick(ts) { if (!playing) return; if (last) { T += (ts - last) / 1000 * +$("speed").value; if (T >= 960) { T = 960; playing = false; $("play").textContent = "▶ Play"; } $("t").value = T; draw(); chart(); } last = ts; requestAnimationFrame(tick); }
+$("play").addEventListener("click", () => { playing = !playing; $("play").textContent = playing ? "❚❚ Pause" : "▶ Play"; last = 0; if (playing) { if (T >= 960) T = 300; requestAnimationFrame(tick); } });
+
+fetch("case.json").then(r => r.json()).then(c => {
+  CASE = c;
+  nationP = new Path2D(c.geo.nation); statesP = new Path2D(c.geo.states);
+  for (const f of c.flights) if (f.dst === "SFO" && f.core) originSet.add(f.org);
+  runAll(["rbs", "weighted", "optimal"]);
+  T = 540; $("t").value = T;
+  sliders(); events(); rules(); refresh(); layout();
+  const ro = new ResizeObserver(() => { layout(); chart(); }); ro.observe($("mapBox")); ro.observe($("chart"));
+  matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => { layout(); chart(); });
+}).catch(err => { $("lede").textContent = "Could not load the flight data: " + err; });
+}
+</script>
