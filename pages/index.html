@@ -37,28 +37,29 @@
 <main>
   <p class="kicker">Research project · 2026</p>
   <h1>Who Lands First When Weather Slows an Airport?</h1>
-  <p class="lede">When weather cuts an airport's arrival rate, the FAA holds flights at their origins and hands out landing slots in scheduled order. Would ranking flights by who is hurt most by waiting do better? Two real San Francisco days, replayed flight by flight.</p>
+  <p class="lede">When weather cuts how many planes an airport can land, the FAA holds inbound flights at their departure airports and hands out landing times in schedule order. Would ranking flights by who is hurt most by waiting do better? Two real San Francisco days, replayed flight by flight.</p>
   <p class="by">By Shu</p>
 
   <h2>Storm day, 21 November 2024</h2>
   <div class="stats">
-    <div class="stat"><b>−4.9%</b><span>passenger delay against today's practice (12,379 passenger-hours)</span></div>
+    <div class="stat"><b>−4.9%</b><span>passenger delay against current practice (12,379 passenger-hours)</span></div>
     <div class="stat"><b>−8%</b><span>missed connections</span></div>
     <div class="stat"><b>100 of 100</b><span>simulated versions of the day where the weighted rule wins</span></div>
   </div>
+  <p class="cap"><b>Passenger-hours</b> add up every passenger's lateness at their final destination. <b>Current practice</b> is schedule order, plus the swaps airlines make among their own flights, plus the FAA refilling slots freed by cancellations. The 100 versions vary day-to-day noise such as departure timing and runway rate.</p>
 
-  <h2>What we found</h2>
+  <h2>What the replays show</h2>
   <ol>
-    <li><b>It works when the queue is long.</b> On a 2.7-hour fog program, airline slot swaps already capture most of the gain (−0.6%). On a 17-hour storm program a cross-airline priority saves about 5%.</li>
-    <li><b>As specified, it starves small flights.</b> The waiting term stops growing after two hours, so a nearly empty regional jet can wait all day. A 60-minute cap keeps 84% of the saving and more than halves the worst-hit airline's loss.</li>
+    <li><b>It works when the queue is long.</b> On a 2.7-hour fog program, airlines' own swaps already capture most of the gain (−0.6%). On a 17-hour storm program a priority that works across airlines saves about 5%: about 34 passenger-hours per held flight, against about 2 on the fog day.</li>
+    <li><b>As implemented, it starves small flights.</b> The credit for time already waited stops growing after two hours, so a nearly empty regional jet can wait all day. A 60-minute cap keeps 84% of the saving and more than halves the worst-hit airline's loss.</li>
     <li><b>Real data matters.</b> Ticket samples show only 23% of United's domestic passengers into SFO connect there, not 33%. Using them cut the estimated gain by a quarter.</li>
   </ol>
-  <img src="fig10_fogstorm.png" alt="Bar chart: change in passenger-hours against today's practice. Fog day: weighted −0.6%, capped −0.6%, cost-optimal −1.0%. Storm day: weighted −4.9%, capped −4.1%, cost-optimal −10.3%.">
-  <p class="cap">Passenger delay against today's practice, as a share of today's total, for the weighted rule, the capped version and a cost-optimal benchmark.</p>
+  <img src="fig10_fogstorm.png" alt="Bar chart: passenger-hours saved per held flight against current practice. Fog day: weighted 2.4, capped 2.4, cost-optimal 4.4. Storm day: weighted 34, capped 28, cost-optimal 71.">
+  <p class="cap">Passenger-hours saved per held flight against current practice, for the weighted rule, the capped version and a cost-optimal benchmark.</p>
 
   <h2>Read and explore</h2>
   <div class="links">
-    <a href="reports/who-lands-first-storm-2024.pdf"><b>Report: Who Lands First in a Storm?</b><span>SFO, 21 Nov 2024 · 20 pages (PDF)</span></a>
+    <a href="reports/who-lands-first-storm-2024.pdf"><b>Report: Who Lands First in a Storm?</b><span>SFO, 21 Nov 2024 · 21 pages (PDF)</span></a>
     <a href="reports/who-lands-first-fog-2023.pdf"><b>Report: Who Lands First?</b><span>SFO fog day, 26 Sep 2023 · 16 pages (PDF)</span></a>
     <a href="fog-2023/"><b>Interactive replay, simulator v1</b><span>The fog day, flight by flight, under three rules</span></a>
     <a href="engine-v2/"><b>Interactive replay, simulator v2</b><span>Five rules, airline swaps, Monte Carlo (fog-day flights)</span></a>

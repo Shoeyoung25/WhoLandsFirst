@@ -1,26 +1,26 @@
 # Study 2: SFO storm day, 21 November 2024
 
-A flight-by-flight replay of San Francisco's worst delay day of 2024 under five arrival-slot rules. It runs on a rebuilt simulator (engine v2), calibrated to the real day and fed with real seat counts and real ticket connections.
+A flight-by-flight replay of one of San Francisco's two worst delay days of 2024 under five arrival-slot rules. It runs on a rebuilt simulator (engine v2), calibrated to the real day and fed with real seat counts and real ticket connections.
 
-**Read the report:** [PDF](report/Who%20Lands%20First%20in%20a%20Storm%20-%20SFO%2021%20Nov%202024.pdf) · [Word](report/Who%20Lands%20First%20in%20a%20Storm%20-%20SFO%2021%20Nov%202024.docx) (20 pages, 10 figures)
+**Read the report:** [PDF](report/Who%20Lands%20First%20in%20a%20Storm%20-%20SFO%2021%20Nov%202024.pdf) · [Word](report/Who%20Lands%20First%20in%20a%20Storm%20-%20SFO%2021%20Nov%202024.docx) (21 pages, 10 figures)
 
 ## Result
 
-Change against today's practice, mean of 100 simulated versions of the day (5 to 95% range):
+Change in passenger-hours (every passenger's lateness at their final destination, added up) against **current practice**: schedule order plus airline swaps plus compression. Averages of 100 simulated versions of the day; 5 to 95% range in brackets, covering day-to-day noise only.
 
-| Rule | Passenger-hours | Missed connections | Stranded overnight | Days better than today |
+| Rule | Passenger-hours | Missed connections | Stranded overnight | Days better |
 |---|---|---|---|---|
-| Schedule order only | +18,310 (+14,088 to +21,965) | −130 | +3 | 0% |
-| **Shu's weighted** | **−12,379 (−16,440 to −9,108), −4.9%** | **−134 (−8%)** | **−78** | **100%** |
-| Shu + 60-min cap | −10,382 (−14,083 to −7,222), −4.1% | −83 | −18 | 100% |
+| Schedule order | +18,310 (+14,088 to +21,965) | −130 | +3 | 0% |
+| **Shu's weighted rule** | **−12,379 (−16,440 to −9,108), −4.9%** | **−134 (−8%)** | **−78** | **100%** |
+| Shu's rule + 60-min cap | −10,382 (−14,083 to −7,222), −4.1% | −83 | −18 | 100% |
 | Cost-optimal | −26,215 (−30,146 to −22,354), −10.3% | +40 | −54 | 100% |
 
 - **Real gain, about half the optimum.** Same program, runway and weather; only the order changes.
-- **Small flights get starved.** The aging term stops growing after 2 h, so in a 17-hour queue a 55-seat regional jet never reaches the front. Alaska's held flights wait 192 min on average instead of 65; its passengers' delay roughly doubles.
+- **As implemented, small flights get starved.** The waiting credit stops growing after 2 h (a modelling choice), so in a 17-hour queue a 55-seat regional jet never reaches the front. In a single run, Alaska's held flights wait 192 min on average instead of 65; its passengers' delay roughly doubles.
 - **The cap fixes most of that.** It cuts Alaska's loss by more than half and keeps 84% of the saving.
-- **Other levers are as big.** Airline slot swaps already in use are worth about 22,700 passenger-hours on this day; empty seats for rebooking about 43,300.
+- **Other levers are as big.** In a single run, airline slot swaps already in use are worth about 22,700 passenger-hours on this day; empty seats for rebooking about 43,300.
 
-![Change against today's practice](figures/fig4_compare.png)
+![Change against current practice](figures/fig4_compare.png)
 
 ## The day
 
@@ -38,7 +38,7 @@ Change against today's practice, mean of 100 simulated versions of the day (5 to
 |---|---|
 | Program planned once | Every FAA advisory replayed at its real time; each re-plans only flights still on the ground |
 | Cancelled flights simply absent | Cancellations known 2 h ahead; compression every 30 min refills freed slots, never moves anyone later |
-| Baseline = ration by schedule | Baseline = today's practice: ration by schedule + airline slot swaps + compression |
+| Baseline = schedule order | Baseline = current practice: schedule order + airline slot swaps + compression |
 | | New rule: Shu's weighted with a 60-min fairness cap |
 | Wheels-off exactly at the EDCT | EDCT compliance window ±5 min |
 | Fixed runway rate | Realised rate per runway configuration, calibrated; varies in Monte Carlo runs |

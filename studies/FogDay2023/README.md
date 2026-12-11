@@ -4,13 +4,13 @@ A flight-by-flight replay of a real San Francisco ground delay program under thr
 
 **Read the report:** [PDF](report/Who%20Lands%20First%20-%20SFO%20GDP%20slot%20study.pdf) · [Word](report/Who%20Lands%20First%20-%20SFO%20GDP%20slot%20study.docx) (16 pages) · How it was built: [PDF](report/How%20This%20Was%20Built%20-%20process%20record.pdf) · [Word](report/How%20This%20Was%20Built%20-%20process%20record.docx)
 
-> **Update from study 2.** Rerun on engine v2 against today's real practice (ration by schedule plus airline slot swaps and compression), the weighted rule saves about 106 passenger-hours (0.6%), not 580, and wins on 83% of 30 simulated days. Airline swaps already capture most of the gain on a short program. See [`../StormDay2024/`](../StormDay2024/).
+> **Update from study 2.** Rerun on engine v2 against current practice (schedule order plus airline slot swaps and compression), the weighted rule saves about 106 passenger-hours (0.6%), not 580, and wins on 83% of 30 simulated days. Airline swaps already capture most of the gain on a short program. See [`../StormDay2024/`](../StormDay2024/).
 
-## Result (v1, against pure ration by schedule)
+## Result (v1, against schedule order alone)
 
 On the real day, the weighted rule cut the delay caused by the fog by about a quarter, at the cost of fairness to small regional flights. These are model outputs, calibrated to the real day:
 
-| Caused by the fog day | Today's rule | Weighted | Cost-optimal |
+| Caused by the fog day | Schedule order | Weighted | Cost-optimal |
 |---|---|---|---|
 | Passenger-hours | 2,301 | 1,721 | 1,694 |
 | Missed connections | 60 | 44 | 53 |
@@ -21,7 +21,7 @@ On the real day, the weighted rule cut the delay caused by the fog by about a qu
 - Average ground delay is unchanged (19.9 min): the rule changes who waits, not how much waiting there is.
 - The bigger lever on this day was the program's length. An ideal airborne queue would have cost about 500 passenger-hours, and the program as run cost 2,301.
 
-**Calibration check (today's rule):** held flights' mean departure delay is 27.0 min modelled against 27.7 real; SFO arrivals 07:00 to 13:00 average 7.2 min modelled against 7.1 real.
+**Calibration check (schedule order):** held flights' mean departure delay is 27.0 min modelled against 27.7 real; SFO arrivals 07:00 to 13:00 average 7.2 min modelled against 7.1 real.
 
 ## Case
 

@@ -4,7 +4,7 @@
 [![code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![reports: CC BY 4.0](https://img.shields.io/badge/reports-CC%20BY%204.0-lightgrey.svg)](LICENSE-docs.md)
 
-When bad weather cuts an airport's arrival rate, the FAA holds flights at their origins and hands out landing slots in scheduled order. This project asks whether ranking held flights by who is hurt most by waiting (connections at risk, knock-on to later flights, passengers on board) would do better, and replays real San Francisco days flight by flight to find out.
+When bad weather cuts how many planes an airport can land, the FAA holds inbound flights at their departure airports and hands out landing times (slots) in schedule order. This project asks whether ranking held flights by who is hurt most by waiting (connections at risk, knock-on to later flights, passengers on board) would do better, and replays real San Francisco days flight by flight to find out.
 
 Shu · 2026
 
@@ -12,29 +12,32 @@ Shu · 2026
 
 ## Findings
 
+Results are in **passenger-hours**: every passenger's lateness at their final destination, added up. The baseline is **current practice**: schedule order, plus the swaps airlines make among their own flights, plus compression (the FAA refilling slots freed by cancellations). Ranges and "better on" come from 100 simulated versions of each day that vary day-to-day noise only.
+
 | | Study 1: fog, 26 Sep 2023 | Study 2: storm, 21 Nov 2024 |
 |---|---|---|
-| Program | 2.7 h, about 50 flights held | 17 h, 367 flights held, a revision and a ground stop |
-| Shu's weighted rule vs today's practice | −106 passenger-hours (−0.6%), better on 83% of days | **−12,379 passenger-hours (−4.9%), better on 100% of days** |
+| Program | 2.7 h, 45 flights held | 17 h, 367 flights held, a revision and a ground stop |
+| Shu's weighted rule vs current practice | −106 passenger-hours (−0.6%) | **−12,379 passenger-hours (−4.9%), better on 100% of simulated days** |
+| Saved per held flight | about 2.4 passenger-hours | about 34 passenger-hours |
 | Missed connections | about the same (+5) | −134 (−8%) |
 | Cost-optimal benchmark | −197 passenger-hours (−1.0%) | −26,215 passenger-hours (−10.3%) |
-| Fairness | small regional flights wait longer | small flights starved; a 60-min cap fixes most of it |
+| Fairness | small regional flights wait longer | small flights can wait all day; a 60-min cap fixes most of it |
 
-1. **The rule works when the queue is long.** On a short morning program airline slot swaps already capture most of the gain; on an all-day storm program a cross-airline priority saves about 5% of passenger delay and 8% of missed connections.
-2. **As specified, it starves small flights.** The waiting term stops growing after two hours, so a nearly empty regional jet can wait all day. A cap of 60 minutes past today's slot keeps 84% of the saving and cuts the worst-hit airline's loss by more than half.
-3. **Real data matters.** Ticket data (DB1B) shows only 23% of United's domestic passengers into SFO connect there, not the 33% often assumed; using it cut the estimated gain by a quarter.
+1. **The rule pays off when the queue is long.** On a short morning program, airlines' own swaps already capture most of the gain. On an all-day storm program, a priority that works across airlines saves about 5% of passenger delay and 8% of missed connections.
+2. **As implemented, it starves small flights.** The waiting credit stops growing after two hours (a modelling choice), so a nearly empty regional jet can wait all day. Capping any flight at 60 minutes behind its current-practice slot keeps 84% of the saving and cuts the worst-hit airline's loss by more than half.
+3. **Real data matters.** Ticket samples (DB1B) show only 23% of United's domestic passengers into SFO connect there, not the 33% often assumed; using them cut the estimated gain by a quarter.
 
-![Passenger delay against today's practice, both days](studies/StormDay2024/figures/fig10_fogstorm.png)
+![Passenger-hours saved per held flight against current practice, both days](studies/StormDay2024/figures/fig10_fogstorm.png)
 
 ## The rules compared
 
 | Rule | How slots are given |
 |---|---|
-| Ration by schedule | Earliest scheduled arrival first (FAA baseline) |
-| Today's practice | Ration by schedule, then each airline swaps its own flights inside its own slots, plus compression |
-| Shu's weighted | Each slot to the eligible flight with the highest score: special flights, then connections at risk and knock-on, then passengers, then time waited |
-| Shu + cap | Weighted, but no flight more than 60 min behind its today's-practice slot |
-| Cost-optimal | Exact minimum expected cost (Hungarian algorithm); a benchmark, not a proposal |
+| Schedule order | Earliest scheduled arrival first; the FAA's base rule (ration by schedule) |
+| Current practice | Schedule order, then each airline swaps its own flights inside its own slots, plus compression |
+| Shu's weighted rule | Each slot goes to the waiting flight with the highest score: special flights, then connections at risk and knock-on, then passengers, then a waiting credit |
+| Shu's rule + cap | Weighted, but no flight more than 60 min behind its current-practice slot |
+| Cost-optimal | Exact minimum expected cost (Hungarian algorithm); a benchmark with perfect information, not a proposal |
 
 ## Studies
 
@@ -50,7 +53,7 @@ Each study is self-contained: data, simulator, parameters, figures, report and w
 - **Real days, replayed.** Every flight and every other leg of each aircraft involved, from BTS on-time data; the FAA's own advisories replayed at their real times; weather from airport METARs.
 - **Passengers.** Seats and load factors from BTS T-100; connections from DB1B ticket samples (study 2); missed and cancelled passengers rebooked onto real empty seats or stranded overnight.
 - **Calibrated, then validated.** Unobservable inputs (realised runway rate, traffic missing from the data) are fitted to the real day's hourly landings and delays, then checked against delay percentiles, held flights' departure delays and the tail of long holds.
-- **Uncertainty.** 100 simulated versions of the storm day with common random numbers (EDCT compliance, taxi and flight times, runway rate), so every rule faces identical days.
+- **Uncertainty.** 100 simulated versions of the storm day (departure timing, taxi and flight times, runway rate); every rule faces the same versions, so differences between rules are not luck. Bigger unknowns are tested one at a time in each report's sensitivity section.
 - **Every number tagged** as hard data, estimate or calibrated, in each study's `params.js` and reports.
 
 ## Repository
@@ -82,7 +85,7 @@ Each study's README has the full pipeline, including how to rebuild a case from 
 
 ## Limits
 
-One airport, two days. Itineraries are modelled from ticket shares, not observed bookings. Airline behaviour is stylised. The results describe what these rules would have done on these days under the stated assumptions; they are not a forecast for the national system.
+One airport, two days. Itineraries are modelled from ticket shares, not observed bookings. Airline behaviour is simplified; cancellations do not react to the rule being tested. Each report has a section on where its evidence is weak. The results describe what these rules would have done on these days under the stated assumptions; they are not a forecast for the national system.
 
 ## Data sources
 

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Who lands first? SFO ground delay program simulator</title>
-<meta name="description" content="An interactive, data-driven simulation of real ground delay programs at San Francisco airport: the 21 November 2024 bomb cyclone storm day and the 26 September 2023 fog morning. Replays every flight under five arrival-slot rules (ration by schedule, today's practice with airline swaps, Shu's weighted passenger priority, weighted with a fairness cap, and a cost-optimal benchmark) with revisions, ground stops, compression, diversions, seat-limited rebooking and Monte Carlo uncertainty. Also called an air traffic flow management or slot allocation simulator.">
+<meta name="description" content="An interactive, data-driven simulation of real ground delay programs at San Francisco airport: the 21 November 2024 bomb cyclone storm day and the 26 September 2023 fog morning. Replays every flight under five arrival-slot rules (ration by schedule, current practice with airline swaps, Shu's weighted passenger priority, weighted with a fairness cap, and a cost-optimal benchmark) with revisions, ground stops, compression, diversions, seat-limited rebooking and Monte Carlo uncertainty. Also called an air traffic flow management or slot allocation simulator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE an ops tool a traffic manager or analyst would trust
    IDEA an aeronautical sectional chart: paper ground, chart blue, chart magenta for control
-   COLOUR chart paper and ink; magenta = Shu's rule, blue = optimal, slate = today's practice
+   COLOUR chart paper and ink; magenta = Shu's rule, blue = optimal, slate = current practice
    TYPE IBM Plex Sans for text, Plex Mono for times and flight numbers */
 :root{color-scheme:light dark;
 --bg:light-dark(#fbfaf5,#0e1317);--panel:light-dark(#ffffff,#151c21);--ink:light-dark(#14202b,#e6ebee);--muted:light-dark(#5b6873,#97a4ad);
@@ -137,7 +137,7 @@ details summary{cursor:pointer;font-weight:600}
       <button class="btn" data-p="conn">Connections only</button>
       <button class="btn" data-p="flat">Schedule only</button>
     </div>
-    <p class="note">Each slot goes to the eligible flight with the highest score: weight × feature, features scaled 0 to 1. Time waited grows the schedule term. The fairness cap stops the capped rule from putting any flight more than that many minutes behind where today's practice would land it. Tick a flight below to mark it special.</p>
+    <p class="note">Each slot goes to the eligible flight with the highest score: weight × feature, features scaled 0 to 1. Time waited grows the schedule term. The fairness cap stops the capped rule from putting any flight more than that many minutes behind where current practice would land it. Tick a flight below to mark it special.</p>
   </div>
 </div></section>
 
@@ -151,13 +151,13 @@ details summary{cursor:pointer;font-weight:600}
     <h2>Model against the real day</h2>
     <div class="scroll"><table id="valid"></table></div>
     <div class="chart small" id="vchart"></div>
-    <p class="note">Today's practice in the model against what BTS recorded for the same flights. Bars: real SFO landings per hour (reporting carriers); line: model.</p>
+    <p class="note">Current practice in the model against what BTS recorded for the same flights. Bars: real SFO landings per hour (reporting carriers); line: model.</p>
   </div>
 </div></section>
 
 <section class="band"><div class="wrap panel">
   <h2 id="ftTitle">Flights the program held</h2>
-  <p class="note" style="margin-top:-4px">Click a row for its story. Delay = minutes the program added past the earliest it could land. Sorted by how much Shu's rule changes it against today's practice.</p>
+  <p class="note" style="margin-top:-4px">Click a row for its story. Delay = minutes the program added past the earliest it could land. Sorted by how much Shu's rule changes it against current practice.</p>
   <div class="scroll"><table class="ft" id="ft"></table></div>
   <div id="story"></div>
 </div></section>
@@ -206,7 +206,7 @@ details summary{cursor:pointer;font-weight:600}
       weights: { special: 3.0, connections: 1.0, downstream: 1.0, passengers: 0.6, schedule: 0.3 },
       tightnessTauMin: 60,
       agingHorizonMin: 120,
-      fairnessCapMin: 60,             // wcap scheme: never more than 60 min past today's slot
+      fairnessCapMin: 60,             // wcap scheme: never more than 60 min past current-practice slot
     },
     today: { substitution: true },
     airline: { cancelLeadMin: 120 },  // [E] cancellations become known about 2 h before departure
@@ -326,7 +326,7 @@ details summary{cursor:pointer;font-weight:600}
        flights are re-used, as the FAA's adaptive compression does.
      * Cancellations are announced ahead of departure, not known from
        the start; until then the flight holds its slot.
-     * Today's practice includes airline substitution: each airline may
+     * Current practice includes airline substitution: each airline may
        reorder its own flights inside its own slots (CDM slot swaps).
      * EDCT compliance window: wheels-off anywhere in EDCT -5/+5 min.
      * Realised runway rates vary around the planned rate (15-minute
@@ -585,7 +585,7 @@ details summary{cursor:pointer;font-weight:600}
   const ALLOCATORS = {
     rbs(flights, free) { return rbs(flights, free); },
 
-    /* Today's practice: FAA hands out slots by schedule; each airline then
+    /* Current practice: FAA hands out slots by schedule; each airline then
        reorders its own flights inside the set of slots it was given, to cut
        its own cost (slot substitution). Slots an airline cannot use go back
        to the pool and are compressed by schedule order. */
@@ -626,7 +626,7 @@ details summary{cursor:pointer;font-weight:600}
     },
 
     /* Weighted with a fairness cap: no flight lands more than capMin after
-       the slot today's practice would have given it. A flight whose cap
+       the slot current practice would have given it. A flight whose cap
        deadline is reached takes the slot before any higher scorer. */
     wcap(flights, free, P, ctx) {
       const ref = ALLOCATORS.today(flights, free, P, ctx), cap = P.weighted.fairnessCapMin;
@@ -1074,7 +1074,7 @@ const fmt = n => Math.round(n).toLocaleString("en-US");
 const hhmm = m => { m = Math.round(m); const d = Math.floor(m / 1440), mm = ((m % 1440) + 1440) % 1440; return String(Math.floor(mm / 60)).padStart(2, "0") + ":" + String(mm % 60).padStart(2, "0") + (d > 0 ? "+1" : d < 0 ? "−1" : ""); };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const SCH = ["rbs", "today", "weighted", "wcap", "optimal"];
-const NAMES = { rbs: "Schedule order", today: "Today's practice", weighted: "Shu's weighted", wcap: "Shu + fairness cap", optimal: "Cost-optimal" };
+const NAMES = { rbs: "Schedule order", today: "Current practice", weighted: "Shu's weighted", wcap: "Shu + fairness cap", optimal: "Cost-optimal" };
 const VAR = { rbs: "--rbs", today: "--today", weighted: "--w", wcap: "--wcap", optimal: "--opt" };
 const probe = document.createElement("span"); probe.style.display = "none"; document.body.appendChild(probe);
 const css = v => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };
@@ -1128,7 +1128,7 @@ function kpi() {
     }).join("") + "</tr>";
   }
   $("kpi").innerHTML = h;
-  $("kpiNote").textContent = "One run of the day with no random variation; deltas against today's practice. Passenger delay counts every traveller on every SFO flight and on the later legs of the same aircraft, at their final destination, including rebooked and stranded passengers. Passenger and connection counts are estimates built on real seat and load data.";
+  $("kpiNote").textContent = "One run of the day with no random variation; deltas against current practice. Passenger delay counts every traveller on every SFO flight and on the later legs of the same aircraft, at their final destination, including rebooked and stranded passengers. Passenger and connection counts are estimates built on real seat and load data.";
 }
 
 /* ---------- Monte Carlo and validation (precomputed by sim/analyze.js) ---------- */
@@ -1137,7 +1137,7 @@ function mc() {
   const sg = (x, money) => { const n = Math.round(x), a = fmt(Math.abs(n)); return (n < 0 ? "−" : n > 0 ? "+" : "") + (money ? "$" + a + "k" : a); };
   const row = (s) => { const v = R.mc[s].vsToday; const r = (k, money) => { const sc = money ? 1000 : 1; return `${sg(v[k].mean / sc, money)}<span class="range">${sg(v[k].p5 / sc, money)} to ${sg(v[k].p95 / sc, money)}</span>`; };
     return `<tr><td><span class="sw" style="background:var(${VAR[s]})"></span> ${NAMES[s]}</td><td>${r("paxH")}</td><td>${r("misconnect")}</td><td>${r("cost", true)}</td><td>${Math.round(v.paxH.shareBetter * 100)}%</td></tr>`; };
-  $("mc").innerHTML = `<tr><th>Against today's practice</th><th>Passenger-hours</th><th>Missed connections</th><th>Cost of delay</th><th>Days better</th></tr>` + ["rbs", "weighted", "wcap", "optimal"].map(row).join("");
+  $("mc").innerHTML = `<tr><th>Against current practice</th><th>Passenger-hours</th><th>Missed connections</th><th>Cost of delay</th><th>Days better</th></tr>` + ["rbs", "weighted", "wcap", "optimal"].map(row).join("");
   $("mcNote").textContent = `${R.nMonteCarlo} versions of the same day, each with its own random en-route and taxi times, EDCT compliance within ±5 min and runway rates varying every 15 minutes. Every rule sees the same version of the day, so the difference is the rule alone. Mean, with the 5th to 95th percentile below. Base values use the default weights; the sliders do not change this table.`;
 }
 function valid() {
@@ -1314,9 +1314,9 @@ function rules() {
 <div><h3>Runways</h3>Realised arrival rate: ${esc(caps)}. Departures ${E.rateAt(S.capacity.departure, 720)}/h. Every 15 minutes the realised rate varies by about ±${Math.round(P.noise.capacityCV * 100)}% in the simulated versions of the day.</div>
 <div><h3>The program as it happened</h3>Each advisory is replayed at its real time: issue, revisions, ground stop, re-issue, cancellation. Each one re-plans only flights not yet in the air, from what was known then. Every ${S.compression.everyMin || "–"} min, compression moves flights up into slots freed by cancellations or late aircraft; nobody is moved later. Cancellations become known ${P.airline.cancelLeadMin} min before departure.</div>
 <div><h3>Schedule order</h3>Ration by schedule: held flights in order of scheduled arrival, each taking the earliest slot it can reach.</div>
-<div><h3>Today's practice</h3>Schedule order, then each airline reorders its own flights inside its own slots to cut its own cost (slot substitution), plus compression. This is the fair baseline: airlines already protect their connections inside their own slots.</div>
+<div><h3>Current practice</h3>Schedule order, then each airline reorders its own flights inside its own slots to cut its own cost (slot substitution), plus compression. This is the fair baseline: airlines already protect their connections inside their own slots.</div>
 <div><h3>Shu's weighted rule</h3>One queue across all airlines. Each slot, in time order, goes to the eligible flight with the highest score: special flight, connections at risk, later legs of the plane, passengers on board, time waited.</div>
-<div><h3>Shu + fairness cap</h3>The weighted rule, but no flight lands more than ${P.weighted.fairnessCapMin} min after the slot today's practice would give it.</div>
+<div><h3>Shu + fairness cap</h3>The weighted rule, but no flight lands more than ${P.weighted.fairnessCapMin} min after the slot current practice would give it.</div>
 <div><h3>Cost-optimal</h3>Exact minimum expected cost assignment (Hungarian algorithm) at every planning event, using passenger time at $${v.paxValuePerHour}/h, airline ground cost, missed connections and knock-on delay. It is optimal for the plan, not for the weather that then happens.</div>
 <div><h3>Flying</h3>EDCT is a wheels-off time; aircraft take off within ±${P.gdp.edctWindowMin} min of it. Taxi and en-route times come from each flight's own BTS record or its route, with random spread. Planes hold over the Bay when the runway queue backs up; after ${P.diversion.maxHoldMin} min of holding they divert, refuel and come back ${P.diversion.groundMin + P.diversion.returnFlightMin} min later.</div>
 <div><h3>Passengers</h3>Seats and load factors per route from BTS T-100 where loaded. A connection is missed under ${k.misconnectBelowMin} min. Missed-connection and cancelled-flight passengers are rebooked only onto empty seats on later flights of the same airline, earliest disrupted first; if none are left that day they are stranded overnight.</div>`;

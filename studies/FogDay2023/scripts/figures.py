@@ -14,7 +14,7 @@ plt.rcParams.update({"font.family": FONT, "font.size": 10.5, "axes.spines.top": 
                      "axes.edgecolor": "#9aa0a6", "axes.labelcolor": "#33393f", "xtick.color": "#4b5258", "ytick.color": "#4b5258",
                      "axes.titleweight": "bold", "axes.titlesize": 12.5, "axes.titlelocation": "left", "figure.dpi": 200})
 C = {"rbs": "#9aa5ae", "weighted": "#b3126a", "optimal": "#1d5fa6", "ink": "#1d252c", "muted": "#5b6873", "grid": "#e4e6e8", "fog": "#c9ced3", "cap": "#33393f"}
-NAMES = {"rbs": "Today's rule (ration by schedule)", "weighted": "Shu's weighted priority", "optimal": "Cost-optimal benchmark"}
+NAMES = {"rbs": "Schedule order", "weighted": "Shu's weighted priority", "optimal": "Cost-optimal benchmark"}
 hh = lambda m: f"{int(m)//60:02d}:{int(m)%60:02d}"
 
 
@@ -63,7 +63,7 @@ def fig_demand():
     fig, ax = plt.subplots(figsize=(7.2, 3.0))
     w = 15 * 0.42
     ax.bar(bins + 1, land("noGdpWeather"), width=w, color="#d5d9dd", label="weather, no program (planes queue in the air)", align="edge")
-    ax.bar(bins + 1 + w, R and land_s("rbs", bins), width=w, color=C["rbs"], label="today's rule", align="edge")
+    ax.bar(bins + 1 + w, R and land_s("rbs", bins), width=w, color=C["rbs"], label="schedule order", align="edge")
     ax.plot(bins + 7.5, sched, "o", color=C["ink"], ms=3.2, label="scheduled arrivals")
     cap = [36 / 4 if t < 671 else 54 / 4 for t in bins]
     ax.step(bins, cap, where="post", color=C["cap"], lw=1.6, label="runway capacity")
@@ -83,7 +83,7 @@ def land_s(key, bins):
 # 3. Outcomes: delay caused by the fog day
 def fig_compare():
     nw = R["noWeather"]
-    keys = [("noGdpWeather", "No program (ideal air queue)"), ("rbs", "Today's rule"), ("weighted", "Shu's weighted"), ("optimal", "Cost-optimal")]
+    keys = [("noGdpWeather", "No program (ideal air queue)"), ("rbs", "Schedule order"), ("weighted", "Shu's weighted"), ("optimal", "Cost-optimal")]
     def g(k):
         return R[k] if k in R else R["schemes"][k]
     cols = [C["fog"], C["rbs"], C["weighted"], C["optimal"]]
@@ -116,7 +116,7 @@ def fig_flights():
     ax.set_yticks(range(len(F)))
     ax.set_yticklabels([f'{f["fn"]} {f["org"]} ({f["pax"]} pax, {f["connPax"]:.0f} conn.)' for f in F], fontsize=7.2)
     ax.set_xlabel("Assigned ground delay, minutes"); ax.grid(axis="x", color=C["grid"])
-    ax.plot([], [], "o", color=C["rbs"], label="today's rule"); ax.plot([], [], "o", color=C["weighted"], label="Shu's weighted")
+    ax.plot([], [], "o", color=C["rbs"], label="schedule order"); ax.plot([], [], "o", color=C["weighted"], label="Shu's weighted")
     ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2)
     ax.set_title("Big, well-connected flights move up; small regional flights wait longer", pad=26)
     ax.invert_yaxis(); save(fig, "fig4_flights.png")
@@ -153,7 +153,7 @@ def fig_sens():
         ax.text(v + (25 if v >= 0 else -25), yi - .18, f"{v:,.0f}", va="center", ha="left" if v >= 0 else "right", fontsize=8.5)
     ax.axvline(0, color=C["ink"], lw=.8)
     ax.set_yticks(y); ax.set_yticklabels([s["name"] for s in S], fontsize=9)
-    ax.set_xlabel("Passenger-hours saved vs today's rule"); ax.grid(axis="x", color=C["grid"])
+    ax.set_xlabel("Passenger-hours saved vs schedule order"); ax.grid(axis="x", color=C["grid"])
     ax.legend(frameon=False, fontsize=8.5, loc="lower right")
     ax.set_title("Savings hold across assumptions and grow on harder days")
     save(fig, "fig6_sens.png")
@@ -168,7 +168,7 @@ def fig_valid():
     ax.scatter(a[~c], s[~c], s=12, color="#c4c9ce", label="other arrivals")
     ax.scatter(a[c], s[c], s=14, color=C["rbs"], edgecolor=C["ink"], lw=.4, label="held by the program")
     lim = [-40, 160]; ax.plot(lim, lim, color=C["ink"], lw=.8); ax.set_xlim(lim); ax.set_ylim(lim)
-    ax.set_xlabel("Real arrival delay, min"); ax.set_ylabel("Model, today's rule, min"); ax.legend(frameon=False, fontsize=8)
+    ax.set_xlabel("Real arrival delay, min"); ax.set_ylabel("Model, schedule order, min"); ax.legend(frameon=False, fontsize=8)
     ax.set_title("Per flight, 07:00 to 13:00", fontsize=10.5); ax.grid(color=C["grid"])
     ax = axes[1]
     VC = R["validationCtrl"]

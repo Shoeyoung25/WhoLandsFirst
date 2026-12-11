@@ -76,11 +76,12 @@ const C = [];
 C.push(new Paragraph({ spacing: { before: 600, after: 120 }, children: [run("RESEARCH REPORT · DECEMBER 2026", { size: 18, color: MUTED, characterSpacing: 20 })] }));
 C.push(new Paragraph({ spacing: { after: 160 }, children: [run("Who Lands First?", { size: 60, bold: true, color: NAVY })] }));
 C.push(new Paragraph({ spacing: { after: 240 }, border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: MAG, space: 8 } },
-  children: [run("Re-ranking arrival slots in a real San Francisco fog ground delay program: today's first-scheduled rule against a weighted passenger priority", { size: 28, color: "33393F" })] }));
+  children: [run("Re-ranking arrival slots in a real San Francisco fog ground delay program: the FAA's schedule order against a weighted passenger priority", { size: 28, color: "33393F" })] }));
 C.push(para([b("Author: "), run("Shu, with analysis and simulation by Claude")]));
 C.push(para([b("Case: "), run("San Francisco International (SFO), Tuesday 26 September 2023, marine stratus ground delay program, 08:30 to 11:13 PDT")]));
-C.push(para([b("Companion: "), run("interactive simulation (artifact \"SFO fog day simulator\") and a process log")]));
+C.push(para([b("Code, data and interactive replay: "), link("github.com/Shoeyoung25/WhoLandsFirst", "https://github.com/Shoeyoung25/WhoLandsFirst")]));
 C.push(para([run("Tags used throughout: ", { color: MUTED, size: 19 }), run("[H: source]", { color: BLUE, size: 19 }), run(" hard data read from a cited source; ", { color: MUTED, size: 19 }), run("[E: reasoning]", { color: MAG, size: 19 }), run(" estimate, assumption or model output.", { color: MUTED, size: 19 })]));
+C.push(para([b("Update, December 2026. "), run("This study compares Shu's rule with schedule order alone. Real programs also let airlines swap their own flights and refill freed slots (compression). Study 2 rebuilt the simulator with both and reran this day: against that current practice, Shu's rule saved about 106 passenger-hours, roughly 0.6% of passenger delay, rather than a quarter of the fog's added delay. The results below remain valid as a comparison with schedule order, but schedule order is not what happens today. See study 2, \"Who Lands First in a Storm?\", in the same repository.")], { spacing: { before: 120, after: 200, line: 300 }, keepLines: true, shading: { type: ShadingType.CLEAR, color: "auto", fill: TINT }, border: { left: { style: BorderStyle.SINGLE, size: 18, color: MAG, space: 8 } }, indent: { left: 200, right: 200 } }));
 C.push(sp(200));
 C.push(new Paragraph({ spacing: { after: 100 }, children: [b("Contents")] }));
 for (const t of ["1. Summary of findings", "2. Background: how a ground delay program hands out slots", "3. The case: SFO, 26 September 2023", "4. Data", "5. The model", "6. Does the model reproduce the real day?", "7. Results", "8. Sensitivity", "9. Discussion", "10. Where the evidence is weak", "11. What to test next", "12. Sources", "Appendix A. Parameter register"])
@@ -89,7 +90,8 @@ C.push(new Paragraph({ children: [new PageBreak()] }));
 
 // 1 summary
 C.push(h1("1. Summary of findings"));
-C.push(para([run("The question: in a weather ground delay program, would ranking flights by who is hurt most by waiting (special flights, connecting passengers and later legs of the same aircraft, then passengers on board, then schedule order) beat the FAA's current rule of first-scheduled, first-served? We replayed one real, typical day flight by flight under both rules and under a cost-optimal benchmark. All figures below are model outputs calibrated to the real day "), tagE("Section 6")]));
+C.push(para([run("Read with the update on the cover: the comparison below is with schedule order, not with current practice.", { color: MUTED, size: 19, italics: true })]));
+C.push(para([run("The question: in a weather ground delay program, would ranking flights by who is hurt most by waiting (special flights, connecting passengers and later legs of the same aircraft, then passengers on board, then schedule order) beat the FAA's base rule, schedule order (first scheduled, first served)? We replayed one real, typical day flight by flight under both rules and under a cost-optimal benchmark. All figures below are model outputs calibrated to the real day "), tagE("Section 6")]));
 C.push(num([b(`Shu's weighted rule cut the delay the fog day caused by about a quarter. `), run(`Measured against the same day without fog, passenger delay fell from ${f0(fogPH("rbs"))} to ${f0(fogPH("weighted"))} passenger-hours (${pct(fogPH("rbs"), fogPH("weighted"))}%), missed connections from ${f0(fogMis("rbs"))} to ${f0(fogMis("weighted"))} (${pct(fogMis("rbs"), fogMis("weighted"))}%) and the cost of delay from $${f0(fogCost("rbs"))}k to $${f0(fogCost("weighted"))}k (${pct(fogCost("rbs"), fogCost("weighted"))}%). The program and the arrival rate were identical; only the order of the 52 held flights changed.`)]));
 C.push(num([b(`It captured ${Math.round(100 * savePH / saveOptPH)}% of what a perfect allocation could save. `), run(`A cost-optimal assignment solved exactly saved ${f0(saveOptPH)} passenger-hours against ${f0(savePH)} for the weighted rule. The simple score is close to the ceiling for this day.`)]));
 C.push(num([b("The price is fairness for small flights. "), run(`The worst-held flight waited ${f0(S.weighted.gdpMax)} minutes instead of ${f0(S.rbs.gdpMax)}. Flights under 90 passengers waited about 10 minutes longer on average while larger ones gained about 10. Alaska's held flights, mostly 76-seat regional jets, averaged 29 minutes instead of 21.`)]));
@@ -102,7 +104,7 @@ C.push(h1("2. Background: how a ground delay program hands out slots"));
 C.push(para([run("When an airport's arrival capacity drops below demand, the FAA's Command Center can issue a ground delay program (GDP). Instead of letting aircraft circle, it holds them at their departure airports with an expected departure clearance time (EDCT) so that they arrive at the reduced rate "), tagH("FAA JO 7210.3, 18-10")]));
 C.push(bullet([b("Slots. "), run("The program rate (for example 36 arrivals an hour) is turned into a grid of arrival slots across the program window.")]));
 C.push(bullet([b("Exemptions first. "), run("Flights already airborne, flights departing beyond a distance scope, international flights and flights departing very soon after issue are exempt; they keep their times and take slots first "), tagH("MITRE 2012; FSM guide")]));
-C.push(bullet([b("Ration by schedule (RBS). "), run("Every other flight, in order of originally scheduled arrival, takes the earliest free slot it can physically reach. Its EDCT is the slot time minus its flying time "), tagH("Ball, Vossen & Hoffman")]));
+C.push(bullet([b("Schedule order. "), run("Formally ration by schedule (RBS). Every other flight, in order of originally scheduled arrival, takes the earliest free slot it can physically reach. Its EDCT is the slot time minus its flying time "), tagH("Ball, Vossen & Hoffman")]));
 C.push(bullet([b("Airline swaps and compression. "), run("Airlines may swap or cancel within their own slots; the FAA periodically compresses the schedule, giving vacated slots first to the airline that released them "), tagH("Schummer & Vohra 2013")]));
 C.push(bullet([b("Cancellation. "), run("When weather improves the program is cancelled and held flights are released.")]));
 C.push(para([run("RBS is defended because it is simple and equitable: it treats a 50-seat regional jet and a 300-seat widebody the same and gives each airline delay in proportion to its schedule. Its known weakness is that it ignores what a minute of delay costs on each flight. Studies of passenger-weighted rules report passenger-delay reductions of 15 to 23% at New York airports "), tagH("Manley 2008"), run(", and passenger-centric optimisation of 20 to 60% in poor weather "), tagH("Jacquillat 2022"), run(". Compression can erode up to about 30% of the apparent gains of such rules "), tagH("Fearing & Barnhart 2010"), run(".")]));
@@ -112,6 +114,7 @@ C.push(h1("3. The case: SFO, 26 September 2023"));
 C.push(para([run("SFO lands on two parallel runways only 750 ft apart. In clear weather aircraft land in side-by-side pairs; when marine stratus sits below about 3,500 ft, pairs stop and the arrival rate roughly halves "), tagH("MIT Lincoln Lab, Clark 2009"), run(". Stratus threatens 75 to 100 days a year and is the cause of close to 90% of SFO ground delay programs "), tagH("NASA Ames, Wang & Kulkarni"), run(". This is the most common kind of program at the US airport that runs among the most programs (181 in 2019) "), tagH("Liu & Hansen 2022"), run(".")]));
 C.push(para([run("A 2023 day was chosen deliberately: on 30 March 2026 the FAA withdrew SFO's waiver for side-by-side visual approaches, cutting its clear-weather rate from 54 to 36 an hour, so 2026 days are not typical "), tagH("Travelers Today, Aug 2026"), run(".")]));
 C.push(h2("3.1 Timeline"));
+C.push(para([run("KSFO METAR is SFO's routine weather report; ADVZY is an FAA advisory, the public notice that issues or changes a program. Ceiling is the height of the lowest cloud layer covering more than half the sky.", { size: 20, color: MUTED })]));
 C.push(table(["Time (PDT)", "Source", "Event"], [
   ["Overnight", "KSFO METAR", "Ceiling 2,200 to 2,800 ft broken or overcast"],
   ["05:46", "ADVZY 035", "Proposed program: arrivals 08:30 to 10:59 at 36/h, average delay 37, max 88 min"],
@@ -138,7 +141,7 @@ C.push(table(["Dataset", "What it gives", "How it was obtained"], [
   [[b("BTS T-100 Segment"), run(" Sep 2023", { size: 19 })], "Seats, passengers and departures by carrier and route for the month", "Download form replayed in the browser; 947 matching routes. Gives seats per flight and route load factor"],
   [b("FAA ATCSCC advisories"), "Program parameters, revisions and cancellation", "Advisory database, advisories 035, 036, 062 and 069 of 26 Sep 2023"],
   [b("KSFO METAR"), "Hourly ceiling and visibility", "Iowa Environmental Mesonet ASOS archive"],
-  [b("Literature"), "Program rules, connection rates, costs, value of time", "Two parallel research agents: 62 web searches, 125 pages read across 59 sites; see Section 12"],
+  [b("Literature"), "Program rules, connection rates, costs, value of time", "Published FAA rules, academic studies and FAA cost guidance; see Section 12"],
 ], [2200, 3400, 3760]));
 C.push(para([b("Not in any public dataset: "), run("how many passengers were on each flight, how many were connecting and to which flight, and whether anyone aboard was a priority traveller. These are estimated (Section 5.5). No special flights (medical, military, team charters) appear in the data; the simulation lets a user mark any flight as special.")], { spacing: { before: 140, after: 140 } }));
 
@@ -150,7 +153,7 @@ C.push(para([run("Side-by-side landings need a ceiling of 3,500 ft or more: 54 a
 C.push(h2("5.2 The program planner"));
 C.push(para([run("At 05:58 the planner builds slots at 36 an hour from 08:30 to 11:59 and 54 an hour after. A flight's earliest runway time of arrival (ERTA) is its scheduled departure plus 15 minutes of taxi plus its en-route time. Flights whose ERTA falls in the window are exempt if airborne, departing within 45 minutes of issue "), tagE("our reading of the comment TIME +45"), run(", or more than 1,000 nm away (Vancouver and Calgary included). Of 105 flights in the window, 53 were exempt (35 airborne, 11 departing soon, 7 beyond scope) and 52 were held. Exempt flights and a background stream of 3 arrivals an hour representing traffic missing from the US data take their slots first "), tagE("calibrated, Section 6"), run(". The allocation rule then hands out the remaining slots, and EDCT = slot minus en-route time minus taxi. At 11:13 the program is cancelled; held flights still at the gate push back 15 minutes later.")]));
 C.push(h2("5.3 Three allocation rules"));
-C.push(bullet([b("Today's rule (RBS). "), run("Held flights in order of original scheduled arrival, each taking the earliest free slot at or after its ERTA.")]));
+C.push(bullet([b("Schedule order (RBS). "), run("Held flights in order of original scheduled arrival, each taking the earliest free slot at or after its ERTA.")]));
 C.push(bullet([b("Shu's weighted rule. "), run("Slots are filled in time order. Each slot goes to the eligible flight (ERTA at or before the slot) with the highest score:")]));
 C.push(eqImg("figures/eq_score.png", 5.6))
 C.push(para([run("where each feature is scaled to 0 to 1 across the held flights. "), i("Special"), run(" is 0 or 1. "), i("Connections at risk"), run(" weights each group of connecting passengers by how little slack their connection has, with τ = 60 min:")]));
@@ -177,20 +180,20 @@ C.push(para([run(`Built this way, ${f0(R.counts.connPax)} of the day's SFO arriv
 
 // 6 validation
 C.push(h1("6. Does the model reproduce the real day?"));
-C.push(para([run("Before comparing rules, the model was run with today's rule and checked against what actually happened. One quantity cannot be observed: traffic missing from the US data (foreign airlines, cargo, general aviation). A sweep of seven variants showed it is the decisive calibration knob. With 3 extra arrivals an hour the model reproduces both checks at once "), tagE("calibration")]));
+C.push(para([run("Before comparing rules, the model was run with schedule order and checked against what actually happened. One quantity cannot be observed: traffic missing from the US data (foreign airlines, cargo, general aviation). A sweep of seven variants showed it is the decisive calibration knob. With 3 extra arrivals an hour the model reproduces both checks at once "), tagE("calibration")]));
 C.push(table(["Check", "Real", "Model"], [
   ["Held flights: mean departure delay, min", f1(R.validationCtrl.reduce((a, v) => a + v.act, 0) / R.validationCtrl.length), f1(R.validationCtrl.reduce((a, v) => a + v.sim, 0) / R.validationCtrl.length)],
   ["SFO arrivals 07:00 to 13:00: mean arrival delay, min", f1(R.validation.reduce((a, v) => a + v.act, 0) / R.validation.length), f1(R.validation.reduce((a, v) => a + v.sim, 0) / R.validation.length)],
   ["Per-flight arrival delay: mean absolute error, min", "", f1(R.validation.reduce((a, v) => a + Math.abs(v.act - v.sim), 0) / R.validation.length)],
 ], [5560, 1900, 1900], { numeric: true }));
-C.push(...img("figures/fig7_valid.png", 6.3, "Figure 2. Today's rule in the model against the real day. Averages agree; individual flights scatter by about 12 minutes, reflecting EDCT compliance, swaps and compression that the model does not reproduce."));
+C.push(...img("figures/fig7_valid.png", 6.3, "Figure 2. Schedule order in the model against the real day. Averages agree; individual flights scatter by about 12 minutes, reflecting EDCT compliance, swaps and compression that the model does not reproduce."));
 C.push(para([run(`One mismatch remains: with this calibration the planned average delay of held flights is ${f1(S.rbs.gdpAvg)} minutes, below the 41 minutes the FAA's tool predicted at issue. The FAA's figure includes reserve slots held back for unscheduled flights ("MED POP-UPS") that are later compressed away; the model calibrates to what flights actually experienced instead `), tagE("interpretation")]));
 
 // 7 results
 C.push(h1("7. Results"));
 C.push(...img("figures/fig2_demand.png", 6.4, "Figure 3. Scheduled arrivals, runway capacity and landings in 15-minute bins. The 09:00 bank exceeded the single-stream rate; the program spread it out until 11:13."));
 C.push(h2("7.1 The three rules on the real day"));
-C.push(table(["Measure", "No program (ideal air queue)", "Today's rule", "Shu's weighted", "Cost-optimal"], [
+C.push(table(["Measure", "No program (ideal air queue)", "Schedule order", "Shu's weighted", "Cost-optimal"], [
   ["Passenger-hours caused by the fog day", f0(fogPH("nogdp")), f0(fogPH("rbs")), f0(fogPH("weighted")), f0(fogPH("optimal"))],
   ["Missed connections caused", f0(fogMis("nogdp")), f0(fogMis("rbs")), f0(fogMis("weighted")), f0(fogMis("optimal"))],
   ["Cost caused, $ thousands", f0(fogCost("nogdp")), f0(fogCost("rbs")), f0(fogCost("weighted")), f0(fogCost("optimal"))],
@@ -203,19 +206,19 @@ C.push(para([run(`"Caused by the fog day" subtracts a run of the same day with s
 C.push(...img("figures/fig3_compare.png", 6.5, "Figure 4. Delay, missed connections and cost attributable to the fog day under each regime."));
 C.push(para([run("The average ground delay of held flights is identical under all three rules: the same slots are handed out, so the same total flight-minutes of waiting exist. What changes is "), i("who"), run(" waits. Moving 27 flights earlier and 19 later lowers passenger-minutes because the flights moved up carry more people, more connecting passengers and more later legs. Airborne holding rises slightly (301 to 343 plane-minutes) because the reordering lands some flights at times when exempt traffic is bunched.")]));
 C.push(h2("7.2 Flight by flight"));
-C.push(...img("figures/fig4_flights.png", 6.0, "Figure 5. Assigned ground delay for each of the 52 held flights under today's rule (grey) and Shu's rule (magenta), sorted by the change."));
-C.push(para([run("The largest winner was United 1734 from San Diego (133 passengers, about 44 connecting): 50 minutes under today's rule, 0 under Shu's. The largest loser was United Express 4797 from Eugene, a 64-passenger regional jet that the schedule rule held only 1 minute; under the weighted rule larger flights kept outranking it until the time-waited term lifted it, at 81 minutes. That single case is the fairness cost in miniature.")]));
+C.push(...img("figures/fig4_flights.png", 6.0, "Figure 5. Assigned ground delay for each of the 52 held flights under schedule order (grey) and Shu's rule (magenta), sorted by the change."));
+C.push(para([run("The largest winner was United 1734 from San Diego (133 passengers, about 44 connecting): 50 minutes under schedule order, 0 under Shu's. The largest loser was United Express 4797 from Eugene, a 64-passenger regional jet that the schedule rule held only 1 minute; under the weighted rule larger flights kept outranking it until the time-waited term lifted it, at 81 minutes. That single case is the fairness cost in miniature.")]));
 C.push(h2("7.3 Airlines"));
 C.push(...img("figures/fig5_airlines.png", 6.4, "Figure 6. Average ground delay of each airline's held flights."));
 C.push(para([run("United's average is unchanged because its gains on mainline flights offset losses on its regional flights. Southwest, JetBlue, Frontier and Delta, whose held flights were larger aircraft, gain. Alaska loses because 7 of its 10 held flights were regional jets. Under today's equity norm, an airline's share of delay roughly follows its share of the schedule; a weighted rule breaks that link, which is the main political obstacle.")]));
 
 // 8 sensitivity
 C.push(h1("8. Sensitivity"));
-C.push(...img("figures/fig6_sens.png", 6.4, "Figure 7. Passenger-hours saved against today's rule when one assumption is changed at a time."));
+C.push(...img("figures/fig6_sens.png", 6.4, "Figure 7. Passenger-hours saved against schedule order when one assumption is changed at a time."));
 const sRows = R.sens.map(s => [s.name, f0((s.rbs.paxMin - s.weighted.paxMin) / 60), f0((s.rbs.paxMin - s.optimal.paxMin) / 60), f0(s.rbs.mis - s.weighted.mis), f0((s.rbs.cost - s.weighted.cost) / 1000), f0(s.rbs.max) + " / " + f0(s.weighted.max)]);
-C.push(table(["Case", "Shu saves, pax-h", "Optimal saves, pax-h", "Fewer misconnects", "Shu saves, $k", "Worst delay, today / Shu"], sRows, [2860, 1200, 1300, 1200, 1100, 1700], { numeric: true }));
+C.push(table(["Case", "Shu saves, pax-h", "Optimal saves, pax-h", "Fewer misconnects", "Shu saves, $k", "Worst delay, schedule order / Shu"], sRows, [2860, 1200, 1300, 1200, 1100, 1700], { numeric: true }));
 C.push(sp());
-C.push(bullet([b("Robust: "), run("the saving stays between about 520 and 590 passenger-hours across connection shares and with no aging term.")]));
+C.push(bullet([b("Robust: "), run("the saving stays between about 520 and 590 passenger-hours across connection shares and with no waiting credit.")]));
 C.push(bullet([b("Scales with severity: "), run("roughly doubles on a tougher day and nearly triples at 30 an hour. The worst-case delay rises faster, to 147 to 158 minutes, so a fairness cap matters more on bad days.")]));
 C.push(bullet([b("Connections alone is a trap: "), run("it prevents the most missed connections (32) but loses passenger time overall, because it promotes flights with a few tight connections over full aircraft.")]));
 C.push(bullet([b("The weighted rule beats the optimum in one case: "), run("when misconnects are judged at 35 minutes, because the optimiser's cost model still assumes 15. Optimal is only as good as its inputs.")]));
@@ -223,11 +226,11 @@ C.push(bullet([b("The weighted rule beats the optimum in one case: "), run("when
 // 9 discussion
 C.push(h1("9. Discussion"));
 C.push(h3("Why the simple score does so well"));
-C.push(para("Within one program, the cost of delaying a flight is dominated by how many people are on it and how many of them have somewhere to be next. A score built on those quantities approximates the optimiser's marginal cost closely, which is why it reached about 95% of the optimum. The aging term is what keeps it from starving small flights entirely."));
+C.push(para("Within one program, the cost of delaying a flight is dominated by how many people are on it and how many of them have somewhere to be next. A score built on those quantities approximates the optimiser's marginal cost closely, which is why it reached about 95% of the optimum. The waiting credit (a small score for time already waited) is what keeps it from starving small flights entirely."));
 C.push(h3("What would stop this from working in practice"));
 C.push(bullet([b("Data. "), run("The FAA does not know passenger counts or connections. Airlines do, and already exchange data with the FAA under Collaborative Decision Making, but they would have to share it in time for each program.")]));
 C.push(bullet([b("Gaming. "), run("Any score an airline can influence invites inflation. Counts would need auditing against reported traffic after the fact.")]));
-C.push(bullet([b("Equity. "), run("Small communities served by regional jets would wait longer on every bad day. A cap such as \"no flight more than 30 minutes worse than its RBS slot\" would limit this at some cost in savings; this was not tested here.")]));
+C.push(bullet([b("Equity. "), run("Small communities served by regional jets would wait longer on every bad day. A cap such as \"no flight more than 30 minutes worse than its schedule-order slot\" would limit this at some cost in savings; this was not tested here.")]));
 C.push(bullet([b("Airlines can already do part of it. "), run("Inside its own slots an airline may swap flights, so United can already move a full connecting flight ahead of its own regional jet. The new value of a cross-airline rule comes from trades between airlines.")]));
 C.push(bullet([b("Special flights. "), run("Air ambulances already get priority when they declare MEDEVAC "), tagH("FAA JO 7110.65, 2-1-4"), run(". Pro sports charters have no such status, and giving it to them across airlines would be hard to defend; no charter appears in this day's data.")]));
 C.push(h3("The larger lever"));
@@ -249,10 +252,10 @@ for (const t of [
 // 11 next
 C.push(h1("11. What to test next"));
 for (const t of [
-  "Add a fairness cap to the weighted rule and measure how much saving it keeps.",
-  "Add compression and airline swaps, then rerun the comparison to see how much of the gain survives.",
+  "Add a fairness cap to the weighted rule and measure how much saving it keeps (done in study 2).",
+  "Add compression and airline swaps, then rerun the comparison to see how much of the gain survives (done in study 2: about 0.6% remains on this day).",
   "Run more days: other stratus days at SFO, and wind and thunderstorm programs at Newark or Chicago.",
-  "Test a shorter, forecast-driven program with today's rule and with the weighted rule.",
+  "Test a shorter, forecast-driven program with schedule order and with the weighted rule.",
 ]) C.push(num(t, "num2"));
 
 // 12 sources
@@ -315,7 +318,7 @@ C.push(table(["Module", "Parameter", "Value", "Tag"], [
   ["Passengers", "Seats, load factor", "T-100 route values", "H"], ["Passengers", "Connecting share", "UA 33%, AS 8%, DL/AA 7%, others 5%", "E"],
   ["Passengers", "Connection window, misconnect threshold", "35 to 240 min, 15 min", "H"], ["Passengers", "Rebooking fallback", "320 min", "H"],
   ["Costs", "Value of time", "$60.5/h", "E"], ["Costs", "Airborne $/min (regional, narrow, wide)", "51, 85, 175", "H"], ["Costs", "At-gate $/min", "25, 43, 88", "E"], ["Costs", "Misconnect handling", "$50", "E"],
-  ["Weights", "Special, connections, downstream, passengers, waited", "3.0, 1.0, 1.0, 0.6, 0.3", "Shu"], ["Weights", "Tightness τ, aging horizon", "60 min, 120 min", "E"],
+  ["Weights", "Special, connections, downstream, passengers, waiting credit", "3.0, 1.0, 1.0, 0.6, 0.3", "Shu"], ["Weights", "Tightness τ, waiting credit horizon", "60 min, 120 min", "E"],
 ], [1500, 3900, 2960, 1000]));
 
 // ---------- document ----------

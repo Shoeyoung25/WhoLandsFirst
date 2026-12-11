@@ -16,8 +16,8 @@ plt.rcParams.update({"font.family": "Carlito", "font.size": 10.5, "axes.spines.t
                      "axes.titleweight": "bold", "axes.titlesize": 12, "axes.titlelocation": "left", "figure.dpi": 200})
 C = {"rbs": "#c4c9ce", "today": "#6b7680", "weighted": "#b3126a", "wcap": "#e07fb0", "optimal": "#1d5fa6",
      "ink": "#1d252c", "muted": "#5b6873", "grid": "#e4e6e8", "obs": "#1d252c", "cap": "#33393f", "gs": "#f2c14e"}
-NAMES = {"rbs": "Schedule order only", "today": "Today's practice", "weighted": "Shu's weighted",
-         "wcap": "Shu + 60-min cap", "optimal": "Cost-optimal"}
+NAMES = {"rbs": "Schedule order", "today": "Current practice", "weighted": "Shu's weighted rule",
+         "wcap": "Shu's rule + cap", "optimal": "Cost-optimal"}
 hh = lambda m: f"{int(m) // 60 % 24:02d}:{int(m) % 60:02d}"
 T0, T1 = 300, 1560   # 05:00 to 02:00 next day
 
@@ -49,12 +49,12 @@ def fig_day():
     a1.set_ylim(0, 40); a1.grid(axis="y", color=C["grid"]); a1.legend(frameon=False, fontsize=8, ncol=3, loc="upper left")
     a1.set_title("South-east gales and rain all day; the program ran from 07:00 to 23:51")
     hrs = sorted(int(h) for h in V if int(h) >= 5)
-    a2.bar([h * 60 + 3 for h in hrs], [V[str(h)] for h in hrs], width=54, align="edge", color="#c4c9ce", label="real landings per hour (BTS carriers)")
+    a2.bar([h * 60 + 3 for h in hrs], [V[str(h)] for h in hrs], width=54, align="edge", color="#c4c9ce", label="real landings per hour (airlines in the data)")
     # program rate as advised
-    a2.step([420, 840, 1080, 1440], [28, 22, 28, 28], where="post", color=C["weighted"], lw=1.8, label="program rate as advised")
+    a2.step([420, 840, 1080, 1440], [28, 22, 28, 28], where="post", color=C["weighted"], lw=1.8, label="landing rate set by the FAA")
     cal = R["cal"]
     xs = [f if f > 0 else T0 for f in cal["from"]] + [T1]
-    a2.step(xs, cal["rates"] + [cal["rates"][-1]], where="post", color=C["cap"], lw=1.4, ls="--", label="realised rate, fitted")
+    a2.step(xs, cal["rates"] + [cal["rates"][-1]], where="post", color=C["cap"], lw=1.4, ls="--", label="rate the runway managed (fitted)")
     gs_span(a2); a2.text(18 * 60 + 45, 36, "ground stop", fontsize=8.5, color="#8a6d00")
     for tt, lab in [(320, "05:20 issued"), (802, "13:22 revised to 22/h"), (1174, "19:34 re-issued"), (1431, "23:51 cancelled")]:
         a2.axvline(tt, color=C["muted"], lw=.7, ls=":"); a2.text(tt + 4, 41, lab, fontsize=7.8, color=C["muted"], rotation=0)
@@ -69,7 +69,7 @@ def fig_landings():
     hs = list(range(6, 27))
     fig, ax = plt.subplots(figsize=(7.3, 2.7))
     ax.bar([h * 60 for h in hs], [O.get(str(h), 0) for h in hs], width=52, align="edge", color="#d5d9dd", label="real")
-    ax.plot([h * 60 + 26 for h in hs], [M.get(str(h), 0) for h in hs], "o-", color=C["today"], ms=3.5, lw=1.3, label="model, today's practice")
+    ax.plot([h * 60 + 26 for h in hs], [M.get(str(h), 0) for h in hs], "o-", color=C["today"], ms=3.5, lw=1.3, label="model, current practice")
     gs_span(ax); xaxis(ax); ax.set_xlim(330, 1640)
     ax.set_ylabel("Landings per hour"); ax.grid(axis="y", color=C["grid"])
     ax.legend(frameon=False, fontsize=8.5, ncol=2, loc="upper left")
@@ -107,7 +107,7 @@ def fig_compare():
         ax.set_title(title, fontsize=10); ax.tick_params(axis="x", labelsize=8); ax.grid(axis="x", color=C["grid"])
         lim = max(abs(G(s, k)[q]) * sc for s in keys for q in ("p5", "p95")) * 1.15
         ax.set_xlim(-lim, lim)
-    fig.suptitle("Change against today's practice, 100 simulated versions of the storm day (bar: mean; line: 5 to 95%)", x=0.01, ha="left", fontweight="bold", fontsize=11.5)
+    fig.suptitle("Change against current practice, 100 simulated versions of the storm day (bar: average; line: 5 to 95%)", x=0.01, ha="left", fontweight="bold", fontsize=11.5)
     fig.tight_layout(); save(fig, "fig4_compare.png")
 
 
@@ -121,12 +121,12 @@ def fig_fair():
         a1.plot(pq, H[s]["holdQ"], color=C[s], lw=1.5, label=NAMES[s])
     a1.set_yscale("symlog", linthresh=60); a1.set_yticks([0, 30, 60, 120, 240, 480, 960]); a1.set_yticklabels(["0", "30", "60", "120", "240", "480", "960"])
     a1.set_xlabel("Percentile of held flights"); a1.set_ylabel("Time held at the gate, min"); a1.grid(color=C["grid"])
-    a1.legend(frameon=False, fontsize=7.6, loc="upper left"); a1.set_title("Most flights wait less; the tail grows", fontsize=10.5)
+    a1.legend(frameon=False, fontsize=7.6, loc="upper left"); a1.set_title("Short waits shrink; the longest waits grow", fontsize=10.5)
     keys = ["rbs", "today", "weighted", "wcap", "optimal"]
     a2.bar(range(5), [H[s]["over4h"] for s in keys], color=[C[s] for s in keys])
     for i, s in enumerate(keys): a2.text(i, H[s]["over4h"] + .6, str(H[s]["over4h"]), ha="center", fontsize=8.5)
     a2.axhline(O["over4h"], color=C["obs"], ls=":", lw=1); a2.text(4.45, O["over4h"] + .6, f'real: {O["over4h"]}', ha="right", fontsize=8, color=C["obs"])
-    a2.set_xticks(range(5)); a2.set_xticklabels(["Sched.", "Today", "Shu", "Shu+cap", "Optimal"], fontsize=8.5)
+    a2.set_xticks(range(5)); a2.set_xticklabels(["Schedule", "Current", "Shu", "Shu+cap", "Optimal"], fontsize=8.5)
     a2.set_ylabel("Held flights waiting over 4 h"); a2.grid(axis="y", color=C["grid"]); a2.set_ylim(0, 42); a2.set_title("Flights held over 4 hours", fontsize=10.5)
     fig.tight_layout(); save(fig, "fig5_fair.png")
 
@@ -152,7 +152,8 @@ def fig_airlines():
 # 7. Sensitivity
 def fig_sens():
     IDX = {"today": 1, "weighted": 2, "wcap": 3, "optimal": 4}
-    S = [{"name": r[0], **{k: {"paxH": r[i][0]} for k, i in IDX.items()}} for r in R["sens"]]
+    REN = {"No airline substitution in today": "No airline swaps in current practice", "Weights: no aging term": "Weights: no waiting credit"}
+    S = [{"name": REN.get(r[0], r[0]), **{k: {"paxH": r[i][0]} for k, i in IDX.items()}} for r in R["sens"]]
     fig, ax = plt.subplots(figsize=(7.3, 4.2))
     y = np.arange(len(S))[::-1]
     for off, k in [(.27, "optimal"), (0, "wcap"), (-.27, "weighted")]:
@@ -160,16 +161,16 @@ def fig_sens():
         ax.barh(y + off, v, height=.25, color=C[k], label=NAMES[k])
     ax.axvline(0, color=C["ink"], lw=.8)
     ax.set_yticks(y); ax.set_yticklabels([s["name"] for s in S], fontsize=8.8)
-    ax.set_xlabel("Thousand passenger-hours saved against today's practice"); ax.grid(axis="x", color=C["grid"])
+    ax.set_xlabel("Thousand passenger-hours saved against current practice"); ax.grid(axis="x", color=C["grid"])
     ax.legend(frameon=False, fontsize=8.5, loc="upper left")
-    ax.set_title("Savings survive every assumption except ranking on connections alone")
+    ax.set_title("Savings hold under every assumption except ranking on connections alone")
     save(fig, "fig7_sens.png")
 
 
 # 8. Counterfactuals: is the order or the program the bigger lever?
 def fig_cf():
     cf = R["cf"]; base = R["schemes"]["today"]["paxH"]
-    rows = [("Today's practice (as run)", base, C["today"]), ("Shu's weighted (as run)", R["schemes"]["weighted"]["paxH"], C["weighted"]),
+    rows = [("Current practice (as run)", base, C["today"]), ("Shu's weighted rule", R["schemes"]["weighted"]["paxH"], C["weighted"]),
             ("No ground stop", cf["noGroundStop"]["paxH"], "#8fa3b5"), ("Program as first issued only", cf["issuedOnly"]["paxH"], "#8fa3b5"),
             ("No compression", cf["noCompression"]["paxH"], "#8fa3b5"), ("No airline swaps", cf["noSubstitution"]["paxH"], "#8fa3b5"),
             ("No empty seats for rebooking", cf["noEmptySeats"]["paxH"], "#8fa3b5"), ("No program at all (air queue)", cf["noProgram"]["paxH"], "#8fa3b5")]
@@ -179,7 +180,7 @@ def fig_cf():
         d = (v - base) / 1000
         ax.barh(yi, d, color=c, height=.6); ax.text(d + (1 if d >= 0 else -1), yi, f"{d:+.1f}k", va="center", ha="left" if d >= 0 else "right", fontsize=8.5)
     ax.axvline(0, color=C["ink"], lw=.8); ax.set_yticks(y); ax.set_yticklabels([r[0] for r in rows], fontsize=9)
-    ax.set_xlabel("Change in passenger-hours against today's practice, thousands"); ax.grid(axis="x", color=C["grid"])
+    ax.set_xlabel("Change in passenger-hours against current practice, thousands"); ax.grid(axis="x", color=C["grid"])
     lim = max(abs(r[1] - base) for r in rows) / 1000 * 1.3; ax.set_xlim(-lim, lim)
     save(fig, "fig8_counterfactual.png")
 
@@ -190,7 +191,7 @@ def fig_valid():
     hs = sorted(int(h) for h in H if H[h][2] >= 5)
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.3, 2.9), gridspec_kw={"width_ratios": [1.6, 1]})
     a1.plot([h for h in hs], [H[str(h)][0] for h in hs], "o-", color=C["obs"], ms=3.5, lw=1.2, label="real")
-    a1.plot([h for h in hs], [H[str(h)][1] for h in hs], "s--", color=C["today"], ms=3.5, lw=1.2, label="model, today's practice")
+    a1.plot([h for h in hs], [H[str(h)][1] for h in hs], "s--", color=C["today"], ms=3.5, lw=1.2, label="model, current practice")
     a1.set_xticks(hs[::2]); a1.set_xticklabels([f"{h % 24:02d}" for h in hs[::2]])
     a1.set_xlabel("Scheduled arrival hour"); a1.set_ylabel("Mean arrival delay, min"); a1.grid(color=C["grid"]); a1.legend(frameon=False, fontsize=8.5)
     a1.set_title("Arrival delay by hour", fontsize=10.5)
@@ -208,15 +209,16 @@ def fig_valid():
 # 10. Fog day vs storm day
 def fig_fogstorm():
     keys = ["weighted", "wcap", "optimal"]
-    fig, ax = plt.subplots(figsize=(7.3, 2.6))
+    fh, sh = FOG["schemes"]["today"]["controlled"], R["schemes"]["today"]["controlled"]
+    fv = [-FOG["mc"][k]["vsToday"]["paxH"]["mean"] / fh for k in keys]
+    sv = [-R["mc"][k]["vs"]["paxH"][0] / sh for k in keys]
+    fig, ax = plt.subplots(figsize=(7.3, 2.7))
     x = np.arange(len(keys)); w = .36
-    fv = [100 * FOG["mc"][k]["vsToday"]["paxH"]["mean"] / FOG["mc"]["today"]["paxH"]["mean"] for k in keys]
-    sv = [100 * R["mc"][k]["vs"]["paxH"][0] / R["mc"]["today"]["abs"]["paxH"][0] for k in keys]
-    ax.bar(x - w / 2, fv, width=w * .92, color="#c4c9ce", label="fog day, 26 Sep 2023 (2.7 h program)")
-    ax.bar(x + w / 2, sv, width=w * .92, color=C["weighted"], label="storm day, 21 Nov 2024 (17 h program)")
-    for xi, v in zip(list(x - w / 2) + list(x + w / 2), fv + sv): ax.text(xi, v - .25, f"{v:.1f}%", ha="center", va="top", fontsize=8.5)
-    ax.axhline(0, color=C["ink"], lw=.8); ax.set_xticks(x); ax.set_xticklabels([NAMES[k] for k in keys])
-    ax.set_ylim(-12, 1); ax.set_ylabel("Passenger-hours vs today, %"); ax.grid(axis="y", color=C["grid"]); ax.legend(frameon=False, fontsize=8.5, loc="lower left")
+    ax.bar(x - w / 2, fv, width=w * .92, color="#c4c9ce", label=f"fog day, 26 Sep 2023 ({fh} held flights, 2.7 h program)")
+    ax.bar(x + w / 2, sv, width=w * .92, color=C["weighted"], label=f"storm day, 21 Nov 2024 ({sh} held flights, 17 h program)")
+    for xi, v in zip(list(x - w / 2) + list(x + w / 2), fv + sv): ax.text(xi, v + 1, f"{v:.1f}" if v < 10 else f"{v:.0f}", ha="center", va="bottom", fontsize=9)
+    ax.set_xticks(x); ax.set_xticklabels([NAMES[k] for k in keys])
+    ax.set_ylabel("Passenger-hours saved\nper held flight"); ax.set_ylim(0, max(sv) * 1.25); ax.grid(axis="y", color=C["grid"]); ax.legend(frameon=False, fontsize=8.5, loc="upper left")
     save(fig, "fig10_fogstorm.png")
 
 
@@ -227,7 +229,7 @@ def eqs():
         save(fig, name)
     eq(r"$\mathrm{score}_f = 3\,s_f + 1.0\,\hat{c}_f + 1.0\,\hat{d}_f + 0.6\,\hat{p}_f + 0.3\,\hat{w}_f$", "eq_score.png")
     eq(r"$c_f = \sum_{j} n_{fj}\,\exp\!\left(-\,\frac{\max(0,\ \sigma_{fj})}{\tau}\right),\qquad \tau = 60\ \mathrm{min}$", "eq_conn.png", 6.2)
-    eq(r"$\mathrm{slot}^{\,\mathrm{cap}}_f \;\leq\; \mathrm{slot}^{\,\mathrm{today}}_f + 60\ \mathrm{min}$", "eq_cap.png", 5.0)
+    eq(r"$\mathrm{slot}^{\,\mathrm{cap}}_f \;\leq\; \mathrm{slot}^{\,\mathrm{current}}_f + 60\ \mathrm{min}$", "eq_cap.png", 5.0)
     eq(r"$\min_{x}\ \sum_{f}\sum_{k} x_{fk}\left[\,v\,p_f\,L_{fk} + c^{g}_f\,G_{fk} + \sum_{j} n_{fj}\,\mathbf{1}[L_{fk} > \sigma_{fj}]\,(m + v\,r)\right]$", "eq_cost.png", 7.4, 0.6, 14)
     eq(r"$\mathrm{share}_{o\to d} = \frac{\mathrm{passengers\ ticketed}\ o \to \mathrm{SFO} \to d}{\mathrm{all\ passengers\ on}\ o \to \mathrm{SFO}}\quad(\mathrm{DB1B},\ \mathrm{same\ airline})$", "eq_share.png", 7.0, 0.7, 14)
 
