@@ -152,7 +152,7 @@ def fig_sens():
     for yi, v in zip(y, w_):
         ax.text(v + (25 if v >= 0 else -25), yi - .18, f"{v:,.0f}", va="center", ha="left" if v >= 0 else "right", fontsize=8.5)
     ax.axvline(0, color=C["ink"], lw=.8)
-    ax.set_yticks(y); ax.set_yticklabels([s["name"] for s in S], fontsize=9)
+    ax.set_yticks(y); ax.set_yticklabels([s["name"].replace("no aging term", "no waiting credit") for s in S], fontsize=9)
     ax.set_xlabel("Passenger-hours saved vs schedule order"); ax.grid(axis="x", color=C["grid"])
     ax.legend(frameon=False, fontsize=8.5, loc="lower right")
     ax.set_title("Savings hold across assumptions and grow on harder days")
