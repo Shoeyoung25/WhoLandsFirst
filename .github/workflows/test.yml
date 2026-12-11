@@ -16,9 +16,9 @@ jobs:
       - name: Mechanics checks (engine v2)
         run: npm test
       - name: Fog day on engine v2 reproduces the saved results
-        working-directory: studies/02-sfo-storm-2024
+        working-directory: studies/StormDay2024
         run: |
-          node sim/run_study.js fog2023 ../01-sfo-fog-2023/data/build/case.json --mc 30 --no-calibrate --out /tmp/fog-v2
+          node sim/run_study.js fog2023 ../FogDay2023/data/build/case.json --mc 30 --no-calibrate --out /tmp/fog-v2
           node -e '
             const a = require("/tmp/fog-v2/results_full.json"), b = require("./data/build/results_fog2023_v2.json");
             for (const s of ["rbs", "weighted", "wcap", "optimal"]) {

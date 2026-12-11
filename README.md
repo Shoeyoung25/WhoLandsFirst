@@ -1,14 +1,14 @@
-# Who Lands First?
+# Delay Triage: Who Should Land First When Weather Slows an Airport?
 
-[![tests](https://github.com/Shoeyoung25/atc-slot-allocation/actions/workflows/test.yml/badge.svg)](https://github.com/Shoeyoung25/atc-slot-allocation/actions/workflows/test.yml)
+[![tests](https://github.com/Shoeyoung25/WeatherDelayStudy/actions/workflows/test.yml/badge.svg)](https://github.com/Shoeyoung25/WeatherDelayStudy/actions/workflows/test.yml)
 [![code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![reports: CC BY 4.0](https://img.shields.io/badge/reports-CC%20BY%204.0-lightgrey.svg)](LICENSE-docs.md)
 
-**Arrival-slot allocation in FAA ground delay programs.** When bad weather cuts an airport's arrival rate, the FAA holds flights at their origins and hands out landing slots in scheduled order. This project asks whether ranking held flights by who is hurt most by waiting (connections at risk, knock-on to later flights, passengers on board) would do better, and replays real San Francisco days flight by flight to find out.
+When bad weather cuts an airport's arrival rate, the FAA holds flights at their origins and hands out landing slots in scheduled order. This project asks whether ranking held flights by who is hurt most by waiting (connections at risk, knock-on to later flights, passengers on board) would do better, and replays real San Francisco days flight by flight to find out.
 
 Shu · 2026
 
-**Site with reports and interactive replays:** <https://shoeyoung25.github.io/atc-slot-allocation/>
+**Site with reports and interactive replays:** <https://shoeyoung25.github.io/WeatherDelayStudy/>
 
 ## Findings
 
@@ -24,7 +24,7 @@ Shu · 2026
 2. **As specified, it starves small flights.** The waiting term stops growing after two hours, so a nearly empty regional jet can wait all day. A cap of 60 minutes past today's slot keeps 84% of the saving and cuts the worst-hit airline's loss by more than half.
 3. **Real data matters.** Ticket data (DB1B) shows only 23% of United's domestic passengers into SFO connect there, not the 33% often assumed; using it cut the estimated gain by a quarter.
 
-![Passenger delay against today's practice, both days](studies/02-sfo-storm-2024/figures/fig10_fogstorm.png)
+![Passenger delay against today's practice, both days](studies/StormDay2024/figures/fig10_fogstorm.png)
 
 ## The rules compared
 
@@ -40,8 +40,8 @@ Shu · 2026
 
 | Study | Case | Simulator | Report |
 |---|---|---|---|
-| [`01-sfo-fog-2023`](studies/01-sfo-fog-2023/) | SFO marine stratus, Tue 26 Sep 2023 | v1: one plan, three rules | [PDF](studies/01-sfo-fog-2023/report/Who%20Lands%20First%20-%20SFO%20GDP%20slot%20study.pdf) · [process record](studies/01-sfo-fog-2023/report/How%20This%20Was%20Built%20-%20process%20record.pdf) |
-| [`02-sfo-storm-2024`](studies/02-sfo-storm-2024/) | SFO atmospheric river and gales, Thu 21 Nov 2024 | v2: advisory replay, airline swaps, compression, diversions, rebooking, Monte Carlo | [PDF](studies/02-sfo-storm-2024/report/Who%20Lands%20First%20in%20a%20Storm%20-%20SFO%2021%20Nov%202024.pdf) |
+| [`FogDay2023`](studies/FogDay2023/) | SFO marine stratus, Tue 26 Sep 2023 | v1: one plan, three rules | [PDF](studies/FogDay2023/report/Who%20Lands%20First%20-%20SFO%20GDP%20slot%20study.pdf) · [process record](studies/FogDay2023/report/How%20This%20Was%20Built%20-%20process%20record.pdf) |
+| [`StormDay2024`](studies/StormDay2024/) | SFO atmospheric river and gales, Thu 21 Nov 2024 | v2: advisory replay, airline swaps, compression, diversions, rebooking, Monte Carlo | [PDF](studies/StormDay2024/report/Who%20Lands%20First%20in%20a%20Storm%20-%20SFO%2021%20Nov%202024.pdf) |
 
 Each study is self-contained: data, simulator, parameters, figures, report and work log.
 
@@ -57,8 +57,8 @@ Each study is self-contained: data, simulator, parameters, figures, report and w
 
 ```
 studies/
-  01-sfo-fog-2023/      study 1: data, simulator v1, figures, report, process record
-  02-sfo-storm-2024/    study 2: simulator v2, analysis pipeline, results, figures, report
+  FogDay2023/      study 1: data, simulator v1, figures, report, process record
+  StormDay2024/    study 2: simulator v2, analysis pipeline, results, figures, report
 pages/                  landing page of the project site (GitHub Pages)
 .github/workflows/      tests on every push; site deployment
 package.json            Node dependency for the report builders (docx) and shortcuts
@@ -90,7 +90,7 @@ BTS TranStats (On-Time Reporting, T-100 Segment, DB1B Market) · FAA ATCSCC advi
 
 ## How this was made
 
-The research question, the weighted rule and the direction of each study are Shu's. The data work, simulators, analysis and reports were built with Claude (Anthropic) as an AI collaborator; study 1's [process record](studies/01-sfo-fog-2023/report/How%20This%20Was%20Built%20-%20process%20record.pdf) and both work logs (`journal.tsv`) show how.
+The research question, the weighted rule and the direction of each study are Shu's. The data work, simulators, analysis and reports were built with Claude (Anthropic) as an AI collaborator; study 1's [process record](studies/FogDay2023/report/How%20This%20Was%20Built%20-%20process%20record.pdf) and both work logs (`journal.tsv`) show how.
 
 ## License and citation
 

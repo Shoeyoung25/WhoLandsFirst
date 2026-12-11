@@ -86,7 +86,7 @@ C.push(new Paragraph({ spacing: { after: 240 }, border: { bottom: { style: Borde
   children: [run("Arrival-slot rules on San Francisco's worst delay day of 2024, replayed flight by flight on a rebuilt, calibrated simulator with real seats and real ticket connections", { size: 28, color: "33393F" })] }));
 C.push(para([b("Author: "), run("Shu, with analysis and simulation by Claude")]));
 C.push(para([b("Case: "), run("San Francisco International (SFO), Thursday 21 November 2024, atmospheric river and south-east gales; ground delay program 07:00 to 23:51 PST, one revision, one ground stop")]));
-C.push(para([b("Follows: "), run("\"Who Lands First?\" (study 1, SFO fog day of 26 September 2023). Code: repository atc-slot-allocation, folder 02-sfo-storm-2024")]));
+C.push(para([b("Follows: "), run("\"Who Lands First?\" (study 1, SFO fog day of 26 September 2023). Code: repository WeatherDelayStudy, folder StormDay2024")]));
 C.push(para([run("Tags used throughout: ", { color: MUTED, size: 19 }), run("[H: source]", { color: BLUE, size: 19 }), run(" hard data read from a cited source; ", { color: MUTED, size: 19 }), run("[E: reasoning]", { color: MAG, size: 19 }), run(" estimate, assumption or model output; ", { color: MUTED, size: 19 }), run("[C]", { color: MAG, size: 19 }), run(" calibrated to the real day.", { color: MUTED, size: 19 })]));
 C.push(sp(200));
 C.push(new Paragraph({ spacing: { after: 100 }, children: [b("Contents")] }));

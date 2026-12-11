@@ -24,7 +24,7 @@ CASES = [
      "events": [[0, "Atmospheric river and southeast gales; arrivals on 19L/19R, departures 10L/10R"], [1 * 60 + 56, "Rain, ceilings 1,500 to 1,800 ft"],
                 [13 * 60 + 56, "Gusts to 31 kt from the south; peak 35 kt"], [18 * 60 + 35, "FAA: airborne holding up to 30 min into SFO, compacted demand"]]},
     {"id": "fog2023", "scenario": "fog2023", "label": "Fog · 26 Sep 2023",
-     "case": os.path.join(STUDY, "../01-sfo-fog-2023/data/build/case.json"), "results": os.path.join(STUDY, "data/build/results_fog2023_v2.json"),
+     "case": os.path.join(STUDY, "../FogDay2023/data/build/case.json"), "results": os.path.join(STUDY, "data/build/results_fog2023_v2.json"),
      "kicker": "KSFO · Tuesday 26 September 2023 · marine stratus ground delay program",
      "headline": "Who should land first when fog closes SFO's second runway?",
      "lede": "The common case: morning stratus stops side-by-side landings, the FAA holds SFO to 36 arrivals an hour from 08:30 and cancels the program at 11:13. The same engine as the storm day, for comparison.",
